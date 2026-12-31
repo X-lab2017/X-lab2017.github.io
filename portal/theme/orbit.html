@@ -1,0 +1,6 @@
+<div class="universe" id="universe" aria-label="{{t('项目星图，拖动旋转，选择项目探索关联~Project globe. Drag to spin or choose a project.')}}">
+<canvas id="globe" aria-hidden="true"></canvas>
+{% for i,n,x,y,s in [('rank','OpenRank',40,22,'l'),('digger','OpenDigger',69,33,'r'),('dipper','OpenDipper',32,61,'l'),('gosd','GOSD',70,68,'r'),('aios','AIOS101',49,84,'l')] %}
+<a class="pin {{s}} n{{loop.index}}" href="{{url('atlas#'+i)}}" style="--x:{{x}}%;--y:{{y}}%"><i></i><b>{{n}}</b></a>{% endfor %}
+<div class="space-tools"><button id="motion" class="icon" aria-label="{{t('暂停旋转~Pause rotation')}}"><span>{{ic('pause',15)}}</span><span hidden>{{ic('play',16)}}</span></button><a class="icon" href="{{url('atlas')}}" aria-label="{{T.atlas}}">{{ic('expand',16)}}</a></div>
+</div>

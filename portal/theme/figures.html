@@ -1,0 +1,28 @@
+{% macro plate(full=false) %}
+<figure class="scientific {% if full %}full{% endif %}">
+<div class="drawing">
+<canvas id="plate" width="1200" height="720" aria-label="{{t('5,777 个模型版本和 5,111 条直接派生关系。点击标注探索。~5,777 models, 5,111 direct derivations. Select a label to explore.')}}"></canvas>
+<svg viewBox="0 0 900 540" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1" opacity=".69" fill="none">
+<path d="M406 266 330 47H222"/><path d="M634 157 713 75H865"/><path d="M604 386 695 475H846"/><path d="M198 355 133 469H26"/>
+</g>
+</svg>
+{% for i,x,y in [(0,31,8.7),(1,87,13.9),(2,85,88),(4,9.5,86.85)] %}
+<a href="{{url('lineage#base'+(i+1)|string) if not full else '#base'+(i+1)|string}}" class="annotation" data-hub="{{i}}" style="left:{{x}}%;top:{{y}}%" aria-label="{{hubs[i][1]}} · {{hubs[i][2]}} {{t('个直接派生版本~direct derivatives')}}">{{hubs[i][1].split('/')[1]}}</a>
+{% endfor %}
+</div>
+{% if not full %}<figcaption><a href="{{url('lineage')}}"><b>{{t('图 01~FIG. 01')}} </b> {{t('开放模型派生网络~Model derivation network')}} <span>·</span> {{t('5,777 个版本，5,111 条关系~5,777 models, 5,111 links')}} <svg width="15" height="15" class="miniarr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 17 16 4H5m11 0v11"/></svg></a></figcaption>{% endif %}
+</figure>
+{% endmacro %}
+
+{% macro ornament(key) %}<svg viewBox="0 0 300 146" aria-hidden="true" preserveAspectRatio="xMidYMid slice" fill="none" class="art {{key}}">
+{% if key=='modelrank' %}
+<g stroke="currentColor" stroke-width=".86">{% for j in range(5) %}{% set y=13+j*30 %}<path d="M34 73 C68 73 56 {{y}} 98 {{y}}"/><circle cx="98" cy="{{y}}" r="4.2" fill="var(--paper)"/>
+{% for a in range(3) %}{% set z=y-9+a*9 %}<path d="M102 {{y}} C159 {{y}} 135 {{z}} 179 {{z}}" opacity=".78"/><circle cx="180" cy="{{z}}" r="2.5" fill="currentColor"/>
+{% for b in [-3,0,3] %}<path d="M182 {{z}} C220 {{z}} 206 {{z+b}} 264 {{z+b}}" opacity=".36"/><circle cx="264" cy="{{z+b}}" r="1.45" stroke="none" fill="currentColor"/>{% endfor %}{% endfor %}{% endfor %}</g>
+<circle cx="34" cy="73" r="7" fill="currentColor"/><circle cx="34" cy="73" r="12" stroke="currentColor"/>
+{% elif key=='cosp' %}
+{% for i in range(23) %}<path d="M22 {{33+i*3.3}} Q95 {{4+i*3.1}} 150 {{48+i*3.0}} Q205 {{4+i*3.1}} 278 {{33+i*3.3}} L278 {{32+i*3.3}} Q216 {{ -5+i*3.5}} 150 {{48+i*3.0}} Q84 {{ -5+i*3.5}} 22 {{32+i*3.3}}" stroke-width=".9" opacity="{{0.36+i*0.026}}" stroke="currentColor"/>{% endfor %}
+{% else %}
+{% for i in range(25) %}<ellipse cx="150" cy="74" rx="85" ry="37" transform="rotate({{i*7.2}} 150 74)" stroke="currentColor" stroke-width=".85" opacity=".77"/>{% endfor %}<ellipse cx="150" cy="74" rx="133" ry="44" transform="rotate(-16 150 74)" stroke="currentColor" stroke-dasharray="2 3"/><circle cx="246" cy="18" r="3" fill="currentColor"/><circle cx="150" cy="74" r="4" fill="currentColor"/>
+{% endif %}</svg>{% endmacro %}

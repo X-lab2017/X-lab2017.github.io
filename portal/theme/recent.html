@@ -1,0 +1,16 @@
+<section>{{bar('REPOSITORY OBSERVATORY　/　2026.12.31',t('近期公开工作~Recent public work'),'projects',T.projects)}}
+<div class="stats fresh">
+{% for n,l in [(inventory|length,'公开仓库样本~Public repositories'),(independent|length,'剔除分叉与归档后~Excluding forks and archives'),(cohorts['2026']|length,'2026 年新建~Created in 2026'),(independent|selectattr('pushed','ge','2026-12')|list|length,'12 月有推送~Pushed in December')] %}
+<div><strong>{{n}}</strong><span>{{t(l)}}</span></div>
+{% endfor %}</div>
+<p class="note">{{t('取自 X-lab2017 组织的公开仓库快照，日期采用 UTC。后两项仅统计未归档的非分叉仓库。仓库可能由外部转入，创建时间不等于项目启动时间。推送包括数据自动更新、网站和文档维护。~Snapshot of public repositories in X-lab2017, in UTC. The last two figures exclude archived repositories and forks. Transferred repositories retain their creation dates. Pushes include automated data updates, website and documentation changes.')}}</p>
+<div class="part">{{bar('01',t('研究材料何时开始入库？~When were repositories created?'))}}</div>
+<div class="yearbars">{% for year,itemsInYear in cohorts|dictsort %}<div><b>{{itemsInYear|length}}</b><span style="height:{{72*(itemsInYear|length)/(cohorts.values()|map('length')|max)}}%"></span><small>{{year}}</small></div>{% endfor %}</div>
+<p class="note">{{t('按保留样本的创建年份分组。2026 年的 13 个新仓库均建于第四季度，涉及开放模型、年度报告、通识教育与知识传播等工作。~Grouped by creation year after exclusions. All 13 new repositories in 2026 date to the final quarter, including work on reports, education and public knowledge.')}}</p>
+<div class="part">{{bar('02',t('近期项目与持续维护的基础设施~Recent projects and maintained infrastructure'),gh+'/X-lab2017.github.io/blob/main/portal/data/repos.json',t('完整快照~Snapshot'))}}</div>
+<div class="tablewrap"><table><thead><tr><th>{{t('公开仓库~Repository')}}</th><th>{{t('创建日期~Created')}}</th><th>{{t('最近推送~Last push')}}</th><th>{{t('样本依据~Evidence')}}</th></tr></thead><tbody>
+{% for entry in (cohorts['2026']+[repo_info['open-digger'],repo_info['open-digger-website']])|sort(attribute='pushed',reverse=true) %}
+<tr><td><a href="{{gh}}/{{entry.repo}}">{{entry.repo}}</a></td><td>{{entry.created[:10]}}</td><td>{{entry.pushed[:10]}}</td><td><a href="{{gh}}/{{entry.repo}}/commit/{{entry.commit}}">{{entry.commit[:7]}} ↗</a></td></tr>{% endfor %}
+</tbody></table></div><p class="note">{{t('表中列出当年新建仓库和两个长期维护的 OpenDigger 仓库。末列引用采集时默认分支的最近提交。最近推送也可能来自其他分支。~This table lists the new repositories and two long-running OpenDigger repositories. Each reference points to the default branch head when sampled. A later push can be on a different branch.')}}</p></section>
+<div class="part">{{bar('COLLABORATION ARCHIVE　/　2020–2026',t('回看公开议题与合并请求~Looking back at issues and pull requests'))}}
+<p class="intro">{{t('以下使用另一组固定样本，观察 12 个仓库之间的参与关系。它覆盖了多门早期课程，未纳入近期全部报告、著作和课程。~A separate sample of 12 repositories illustrates participation across projects. It includes early classes and omits some recent reports, books and courses.')}}</p></div>

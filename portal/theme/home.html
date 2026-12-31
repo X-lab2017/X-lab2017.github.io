@@ -1,29 +1,34 @@
-<section class="hero">
-<div class="wrap lead">
-<div class="copy">
-<a class="epoch" href="{{url('decade')}}"><span class="beam"></span><span>2017 — 2027</span><i></i>{{t('迈向十周年~Towards a decade')}} {{ic('next',13)}}</a>
-<h1>{% if en %}Exploring <br>open source.<br><em>Understanding <br>innovation.</em>{% else %}探索开源世界<br><em>理解创新未来</em>{% endif %}</h1>
-<p>{{t('X-lab 开放实验室汇聚研究者、开发者与学习者。我们用开源的方法研究开源，探索人工智能如何拓展个人能力，让每一次创造成为他人创新的起点。~X-lab is an open community of researchers, developers and learners. We study how people create knowledge together and how AI expands our capacity to innovate.')}}</p>
-<div class="herocta"><a class="btn primary" href="{{url('atlas')}}">{{ic('atlas',22)}} {{t('探索创新星图~Explore the atlas')}}</a><a class="btn border" href="{{url('about')}}">{{t('了解实验室~About the lab')}} {{ic('right',18)}}</a></div>
+<section class="hero academic">
+<div class="wrap front">
+<div class="statement">
+<a class="folio" href="{{url('about')}}"><i></i> X-LAB AI <b>/</b> {{t('开放实验室~OPEN LABORATORY')}}</a>
+<h1>{% if en %}How does open source<br> change the way <em>we innovate?</em>{% else %}开源如何改变<br>人类创新的方式<span>？</span>{% endif %}</h1>
+<p>{{t('我们研究人工智能如何拓展个人的创造力，开源协作又如何让一个人的知识与经验，成为更多人创新的起点。~We study how AI expands individual creativity and how open collaboration turns one person’s knowledge into a starting point for others.')}}</p>
+<div class="herocta">{{link('research',t('研究议程~Research agenda'),'btn primary')}}{{link('about#neo',t('迈向 Neo Lab~Towards a Neo Lab'),'textlink','out')}}</div>
 </div>
-<div class="universe" id="universe" aria-label="{{t('项目星图，拖动旋转，选择项目探索关联~Project globe. Drag to spin or choose a project.')}}">
-<canvas id="globe" aria-hidden="true"></canvas>
-{% for i,n,x,y,s in [('rank','OpenRank',40,22,'l'),('digger','OpenDigger',69,33,'r'),('dipper','OpenDipper',32,61,'l'),('gosd','GOSD',70,68,'r'),('aios','AIOS101',49,84,'l')] %}
-<a class="pin {{s}} n{{loop.index}}" href="{{url('atlas#'+i)}}" style="--x:{{x}}%;--y:{{y}}%"><i></i><b>{{n}}</b></a>{% endfor %}
-<div class="space-tools"><button id="motion" class="icon" aria-label="{{t('暂停旋转~Pause rotation')}}"><span>{{ic('pause',15)}}</span><span hidden>{{ic('play',16)}}</span></button><a class="icon" href="{{url('atlas')}}" aria-label="{{T.atlas}}">{{ic('expand',16)}}</a></div>
+{{plate()}}
 </div>
+</section>
+<section class="wrap latest">{{bar('SELECTED WORK',t('近期研究成果~Recent publications'),'publications',t('全部学术成果~All publications'))}}
+<div class="highlights">
+{% for id,title,caption,tag in [
+('modelrank','ModelRank 如何识别模型复用的技术起点~Identifying the models that others build on','从下载到派生，理解开放模型如何影响后续开发。~Tracing influence through successive generations of models.','ACM TOSEM · 2026'),
+('gosd26','从全球到中国，观察开源生态的演变~Open source in China and across the world','对读全球与中国开源发展报告，从数据回到协作现场。~Two reports connect global trends to local communities.','GOSD & COSD · 2026'),
+('cosp','开源通识读本的两条阅读路径~Two paths through China’s Open Source Primer','讲读版从实践入手，研读版深入开源创新的基本原理。~From policy and practice to the principles of open innovation.','COSP · 2026')] %}
+<a class="highlight" href="{{url('insights' if id=='gosd26' else 'publications#'+id)}}"><div class="engrave">{{ornament(id)}}</div>
+<small>{{tag}} {{ic('out',15)}}</small><h3>{{t(title)}}</h3><p>{{t(caption)}}</p></a>
+{% endfor %}</div>
+</section>
+<section class="wash"><div class="wrap paperblock workareas">
+<div>{{bar('RESEARCH AGENDA',t('研究议程~Research agenda'))}}<p>{{t('知识的积累，怎样转化为社会创新能力的积累？~When does the accumulation of knowledge expand society’s capacity to innovate?')}}</p>{{link('research',t('阅读研究议程~Explore the agenda'))}}</div>
+<div class="questions">{% for r in agenda %}<a href="{{url('research#'+r.id)}}"><small>0{{loop.index}}</small><div><h3>{{r.topic}}</h3><p>{{r.q}}</p></div>{{ic('right',21)}}</a>{% endfor %}</div>
 </div></section>
-<section class="ribbon"><div class="wrap line"><a class="bulletin" href="{{url('news')}}">{{ic('news',20)}}{{t('最新动态~Latest')}}</a><div id="newsline" aria-live="polite">{% for date,title,i in news %}<a href="{{items[i].link}}" {% if not loop.first %}hidden{% endif %}><time>{{date|replace('-','.')}}</time><span>{{title}}</span>{{ic('out',15)}}</a>{% endfor %}</div><div class="controls"><button class="icon" id="prev" aria-label="{{t('上一条~Previous')}}">{{ic('prev',15)}}</button><button class="icon" id="next" aria-label="{{t('下一条~Next')}}">{{ic('next',15)}}</button></div><a class="allnews" href="{{url('news')}}">{{t('全部动态~All news')}} {{ic('right',16)}}</a></div></section>
-<div class="wrap pad featured">
-{{bar('SPOTLIGHT',t('精选成果~Selected work'),'projects',t('全部项目~All projects'))}}
-<div class="features">
-{% for i,headline,description in [('digger','OpenDigger','开源数据分析平台~Open data for open source'),('dipper','OpenDipper','开源北斗 · 全球开源生态观测~An observatory for open collaboration'),('gosd','GOSD 2026','全球开源发展报告 · 预览版~Global development report · Preview')] %}
-<a class="feature" href="{{items[i].link}}"><div class="cover {{i}}"><img width="720" height="378" src="{{asset(i+'.svg')}}" alt=""></div><div class="feattext"><strong>{{headline}}</strong>{{ic('out',21)}}<p>{{t(description)}}</p></div></a>{% endfor %}</div>
+<div class="wrap paperblock">{{bar('OPEN INFRASTRUCTURE',t('开放研究平台~Research infrastructure'),'projects',t('查看开放项目~All projects'))}}
+<div class="labgrid">{% for i in ['digger','dipper','library'] %}{{smallcard(i)}}{% endfor %}</div>
+<div class="pair">{{link('atlas',T.atlas,'more','atlas')}}{{link('numbers',T.numbers)}}{{link('learn',T.learn)}}{{link(items.all.link,t('AI 普惠宣言~AI for All manifesto'),'more','out')}}</div></div>
+<section class="wash"><div class="wrap paperblock dates">{{bar('LAB NOTES',T.news,'news',t('更多动态~All news'))}}
+{% for date,name,i in news[:6] %}{{stack(date,name,items[i].link)}}{% endfor %}</div></section>
+<div class="wrap paperblock historyhome">
+<div>{{bar('2017 — 2027',t('迈向十周年~Towards a decade'))}}<p>{{t('从一门云计算课、一次社区讨论，到开放模型的全球复用研究。循着论文、课程与项目的原始记录，回看问题怎样变化。~From a cloud computing course to global research on model reuse, follow our evolving questions through their original records.')}}</p></div>
+<div>{{link('decade',T.decade)}}{{link('stories',T.stories)}}{{link('archive',T.archive)}}</div>
 </div>
-<section class="wash"><div class="wrap pad">{{bar('RESEARCH IN PRACTICE',t('从想法到影响~From idea to impact'),'stories',t('全部故事~All stories'))}}
-<div class="storylist">{% for id,title,q,body,ch,ref,refname in stories[:4] %}<a href="{{url('stories#'+id)}}"><small>0{{loop.index}}</small><b>{{title}}</b><span>{{q}}</span>{{ic('right')}}</a>{% endfor %}</div></div></section>
-<div class="wrap pad">{{bar('OPEN COLLABORATION',T.numbers,'numbers',t('查看统计与方法~Data and methods'))}}{{miniStats()}}<p class="note">{{stats.years[0].year}}–{{stats.years[-1].year}}{{t(' 年，选取 12 个公开仓库，按发起 Issue 或 PR 的 GitHub 用户账号去重。~ · A sample of 12 public repositories. Accounts are distinct GitHub users who opened issues or pull requests.')}}</p></div>
-<section class="decadeband"><div class="wrap pad">{{bar('2017 — 2027',T.decade,'decade',t('浏览十年档案~Browse the archive'))}}
-<div class="yearpicker">{% for y,a,b,u,i in history %}<button data-year="{{y}}" aria-pressed="{{'true' if y=='2026' else 'false'}}">{{y}}</button>{% endfor %}</div>
-{% for y,a,b,u,i in history %}<div class="yearstory" data-story="{{y}}" {% if y!='2026' %}hidden{% endif %}><strong>{{y}}</strong><div><h3>{{a}}</h3><p>{{b}}</p>{{link('decade#y'+y,t('查看档案~View entry'))}}</div></div>{% endfor %}</div></section>
-<div class="wrap pad">{{banner()}}</div>

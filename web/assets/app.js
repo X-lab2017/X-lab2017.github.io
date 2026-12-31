@@ -17,7 +17,7 @@ const alt=$('.language'),altBase=alt.href;
 function localize(){alt.href=altBase+location.search+location.hash}
 localize();window.addEventListener('hashchange',localize);
 const entries=all('#newsline a');
-if(entries.length){
+if(entries.length && $('#next')){
  let n=0;
  function move(d){n=(n+d+entries.length)%entries.length;entries.forEach((a,i)=>a.hidden=i!==n)}
  $('#next').onclick=()=>move(1);$('#prev').onclick=()=>move(-1);
@@ -62,6 +62,21 @@ if($('#hist')){
  };
  if(['accounts','first','issues','prs'].includes(params.get('series')))change(params.get('series'));
 }
+if($('#works')){
+ const choose=k=>{
+   const btns=all('[data-kind]');
+   if(!btns.some(b=>b.dataset.kind===k))k='all';
+   btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===k)));
+   all('[data-type]').forEach(c=>c.hidden=k!=='all'&&c.dataset.type!==k);
+ };
+ const fromURL=()=>choose(location.hash?'all':new URLSearchParams(location.search).get('type'));
+ fromURL();window.addEventListener('hashchange',fromURL);
+ for(const b of all('[data-kind]'))b.onclick=()=>{
+   let k=b.dataset.kind;choose(k);const uri=new URL(location.href);uri.hash='';
+   if(k==='all')uri.searchParams.delete('type');else uri.searchParams.set('type',k);
+   history.replaceState(null,'',uri);localize()
+ }
+}
 // Local retrieval only. The search text never goes to a server.
 const dialog=$('#searchbox'),q=$('#query'),result=$('#results'),summary=$('#queryinfo'),index=window.LAB.index;
 const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -75,7 +90,7 @@ function search(){
  else{
  const scored=corpus.map(([a,b,c,d],i)=>{
   let val=0;
-  const isGuide=i<8;
+  const isGuide=i<window.LAB.faq;
   if(a.replaceAll(' ','')===compact)val=220;
   else if(a.includes(term))val=80;
   else if((d+' '+c).includes(term))val=44;
@@ -113,10 +128,10 @@ if($('#chart')){
  const net=window.LAB.nodes,chart=$('#chart'),pick=$('#pick'),panel=$('#detail');
  const svgNS='http://www.w3.org/2000/svg';
  function attrs(tag,obj){const x=document.createElementNS(svgNS,tag);for(let [k,v] of Object.entries(obj))x.setAttribute(k,v);return x}
- const short={gosd:'GOSD',cosd:'COSD',lecture:tr('COSP 讲读','COSP Lectures'),primer:tr('COSP 研读','COSP Study'),future:tr('乱弹星图','Podcast'),annual:tr('年度报告','Annual report'),hours:tr('小时归档','GitHub archive'),paper:tr('ICSE 论文','ICSE paper'),tags:tr('标签库','Labels'),book:tr('开源评价学','Evaluatology'),standards:tr('治理标准','Standards'),mcp:'MCP',npm:'npm'};
+ const short={lineage:tr('派生网络','Derivations'),gauge:'OpenGauge',atom:'AtomGit',library:tr('知识库','Library'),class:tr('交互课','LLM class'),sound:tr('乱弹声纹','Soundprint'),gosd:'GOSD',cosd:'COSD',lecture:tr('COSP 讲读','COSP Lectures'),primer:tr('COSP 研读','COSP Study'),future:tr('乱弹星图','Podcast'),annual:tr('年度报告','Annual report'),hours:tr('小时归档','GitHub archive'),paper:tr('ICSE 论文','ICSE paper'),tags:tr('标签库','Labels'),book:tr('开源评价学','Evaluatology'),standards:tr('治理标准','Standards'),mcp:'MCP',npm:'npm'};
  const name=k=>short[k]||net[k].name;
  function render(){
-  const hash=location.hash.slice(1),current=Object.hasOwn(net,hash)?hash:'digger',obj=net[current];
+  const hash=location.hash.slice(1),current=Object.hasOwn(net,hash)?hash:'model',obj=net[current];
   pick.value=current;panel.replaceChildren();chart.replaceChildren();
   const svg=attrs('svg',{viewBox:'0 0 1000 1000',preserveAspectRatio:'none','aria-hidden':'true'});
   chart.append(svg);
@@ -143,7 +158,7 @@ if($('#chart')){
    }
   })
  }
- pick.onchange=()=>location.hash=pick.value;$('#reset').onclick=()=>location.hash='digger';
+ pick.onchange=()=>location.hash=pick.value;$('#reset').onclick=()=>location.hash='model';
  window.addEventListener('hashchange',()=>{render();if(chart.getBoundingClientRect().bottom<180)chart.scrollIntoView({block:'center'})});render()
 }
 })();

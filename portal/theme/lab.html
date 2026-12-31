@@ -1,0 +1,50 @@
+{% if key=='about' %}
+<section class="thesis" id="neo">
+<div class="kicker">X-LAB AI　/　NEO LAB</div>
+<h2>{{t('让更多人有能力发起创新~More people should be able to initiate innovation')}}</h2>
+<p>{{t('X-lab 开放实验室始于 2017 年。我们把开源世界当作研究人类创新的一个窗口。一次修改从哪里来，谁在其上继续工作，什么条件让陌生人能够接力？这些公开可查的关系，让宏大的问题有了可以观察和检验的对象。~X-lab began in 2017. We study human innovation through open source. Where did a change come from? Who built on it? Under what conditions can strangers continue one another’s work? Public records turn these questions into subjects for empirical research.')}}</p>
+<p>{{t('我们希望把 X-lab 建设成一间前沿实验室（Neo Lab）。围绕少数值得长期追问的问题，让师生、工程师和社区伙伴一起组织研究。智能体可以辅助搜集证据、编写程序和复算结果，研究者对问题的价值、证据的解释与发表的结论负责。~Our ambition is to build a Neo Lab, a frontier research laboratory organised around a few enduring questions. Students, researchers, engineers and community partners work together. Agents can assist with evidence gathering, programming and replication. People take responsibility for the questions, interpretations and published claims.')}}</p>
+{{link('research',T.research)}}
+</section>
+<section class="part">{{bar('THE QUESTION',t('一个长期的学术命题~Our long-term question'))}}
+<article class="manifesto"><h2>{{t('知识积累与创新能力~Knowledge and capacity')}}</h2><div>
+<p>{{t('一篇论文、一段代码或一组模型参数，都会增加人们可以接触到的知识。可是，后来者能否看懂、验证、修改，再去尝试原作者没有想到的用途？这决定了一项成果能在多大程度上扩展社会的创新能力。~A paper, a codebase or a set of weights adds to the knowledge people can access. Can others understand, verify and adapt that work for purposes its creators never imagined? That determines how far it expands society’s capacity to innovate.')}}</p>
+<p>{{t('我们想检验一个判断。在需求、资源和既有组织能力相近时，成果越容易被继承和独立验证，越可能有更多人同时探索不同的技术路径。要检验这一判断，需要看后来的复用、改进、失败和替代，也要考察许可、治理和教育创造的条件。~We want to test a proposition. Given similar needs, resources and organisational capabilities, easier reuse and independent verification may allow more people to pursue different approaches in parallel. Testing this requires tracing adaptations, failures and alternatives as well as licensing, governance and education.')}}</p>
+{{link(gh+'/COSP-Book/blob/main/book/current/methods.md',t('读本中的基本原理与方法~Principles and methods in the primer'),'more','out')}}
+</div></article></section>
+<section class="part">{{bar('LONG-TERM GOALS',t('我们想做成的三件事~What we aim to build'))}}
+<div class="goals">
+{% for title,detail,to,label in [
+('让开放创新可以被持续观察~Continuous observation','围绕 OpenDigger 2.0，逐步把代码、模型、数据与组织之间的关系接入同一套观测体系。希望不同团队能从公开记录出发，重做一张图、解释一次变化。~The OpenDigger 2.0 research agenda aims to connect code, models, datasets and organisations. Our goal is for independent teams to recreate a figure and explain a change from public records.','research#observatory','全球开源生态~Ecosystems'),
+('让不同贡献得到恰当评价~Evaluation for different contributions','分清项目影响、个人贡献、模型复用和开放程度。发布评价方法时，同时说明适用场景、对照方法与可能失效的条件。~Distinguish influence, individual contributions, model reuse and openness. Each method should state its intended setting, alternatives and conditions under which it may fail.','research#evaluation','开源评价学~Evaluatology'),
+('让人能把学到的方法带走~Learning that transfers','把研究问题带进课堂和社区。我们希望学生在资源有限时也能作出判断，离开原来的工具后可以重新解决问题，并留下别人能够继续改进的作品。~Bring research into classrooms and communities. Students should be able to make decisions under resource constraints, solve problems with new tools and leave work others can improve.','research#learning','AI 与开放教育~AI and education')
+] %}<article><span class="eyelabel">0{{loop.index}}</span><h3>{{t(title)}}</h3><p>{{t(detail)}}</p>{{link(to,t(label))}}</article>{% endfor %}
+</div></section>
+<section class="part">{{bar('RESEARCH CULTURE',t('我们怎样做研究~How we work'))}}
+{% for title,body,path,label in [
+('沿着关系追问~Follow the connections','读到一个榜单，我们习惯先问它记录了谁与谁的关系。从开发者与项目，到模型与模型，再到机构之间的共同维护。改变观察对象，往往就需要改变评价方法。~When we read a ranking, we ask whose relationships it records. Developer activity, model reuse and institutional maintenance call for different measures.','lineage','从一张图开始~Begin with a figure'),
+('让不同解释接受检验~Test competing explanations','同一组下载数据，可以用来讨论受关注程度。要判断哪些模型成了技术起点，还要追踪后来的开发。如果换一个时间窗口或对照组，结论还成立吗？~Downloads tell us about attention. To identify a technical starting point, we also follow later development. Does the conclusion survive a different observation window or comparison group?','publications#modelrank','比较下载与复用~Compare downloads and reuse'),
+('把研究过程开放出来~Open the process','我们欣赏能把原始材料、推理过程和局限讲清楚的工作。鼓励提交复现记录、反例和勘误。使用智能体时，说明它完成了什么，哪些步骤由人复核，哪些判断仍有疑问。~We value work that explains the evidence, reasoning and limitations. We welcome replications, counterexamples and corrections. For agent-assisted work, describe the agent’s role, the checks people performed and the remaining uncertainties.',gh+'/open-dipper/blob/main/docs/HARNESS.md','查看协作实践~See the workflow'),
+('把难题讲给初学者听~Teach the idea from first principles','把论文写成通识读本，把抽象关系画成可以探索的网络，把一场讨论放回课堂。能让不同背景的人检验同一个观点，也是研究成果的一部分。~We turn research into primers, draw networks people can explore and bring open questions into classrooms. Helping others test an idea is a research contribution in its own right.','learn','开放教育与知识传播~Open education') ] %}
+<article class="manifesto"><h2>{{t(title)}}</h2><div><p>{{t(body)}}</p>{{link(path,t(label))}}</div></article>
+{% endfor %}</section>
+<section class="part">{{bar('AI FOR ALL',t('让 AI 用得起，更用得好~Make AI affordable and help people use it well'))}}
+<article class="manifesto"><h2>{{t('数据、人才与价值~Data, people and value')}}</h2><div><p>{{t('《AI 普惠宣言》把开放技术和人的成长放在一起。以公开数据检验投入的效果，让学习者在真实协作中成长，让有用的成果获得持续维护的资源。我们用这三项长期目标来选择项目，并接受来自使用者的反馈。~Our AI for All manifesto brings open technology and human development together. We aim to test outcomes with open data, help people grow through collaboration and direct sustained support to useful work. These goals guide project selection and invite feedback.')}}</p><div class="pair">{{link(items.all.link,t('宣言全文~Manifesto'),'more','out')}}{{link(gh+'/ai-for-all/blob/main/PROGRESS.md',t('行动记录~Progress'),'more','out')}}</div></div></article>
+<article class="manifesto"><h2>{{t('灯泡右上方的 AI~The AI superscript')}}</h2><div><p>{{t('让 AI 成为认知升级的“指数”。保留灯泡与灯座，是为了记住开源社区的起点。开放、连接、对等、分享，构成我们坚持的 ONES 价值观。~The superscript expresses our hope that AI amplifies human thinking. The light bulb recalls our open source roots and the values we call ONES — Openness, Networking, Equality and Sharing.')}}</p>{{link('https://www.x-lab.info/xlab-ai-brand/',t('品牌故事与短片《指数点亮》~Brand story and film'),'more','out')}}</div></article></section>
+
+{% elif key=='people' %}
+<article class="manifesto person" id="will"><div><span class="kicker">FOUNDER</span><h2>{{t('王伟~Wei Wang')}}</h2><p>{{t('华东师范大学 · 教授~Professor · East China Normal University')}}</p></div>
+<div><h2>{{t('从开源评价到人机协作~From evaluating open source to human–agent collaboration')}}</h2>
+<p>{{t('王伟是 X-lab 开放实验室创始人、华东师范大学数据科学与工程学院教授。研究兴趣包括开源战略、开源评价学、数字生态系统和数据驱动的计算教育学。~Wei Wang founded X-lab and is a professor at the School of Data Science and Engineering, East China Normal University. His research spans open source strategy, evaluatology, digital ecosystems and data-driven computing education.')}}</p>
+<p>{{t('他从社区中的协作记录入手，研究贡献如何被识别、知识怎样沿网络传播。2024 年，他在国际评价科学与工程大会上系统介绍开源评价学框架。近期与合作者研究模型的多代复用，并尝试把 AI 智能体带进研究和教学过程。~His work uses collaboration records to study how contributions are recognised and knowledge travels. At the 2024 international conference on evaluation science and engineering he presented a framework for open source evaluatology. Recent collaborations investigate model reuse across generations and the role of AI agents in teaching and research.')}}</p>
+<p>{{t('他尤其关心人在下一次任务中能独立做什么。这个问题贯穿不同尺度。学生能否从使用工具走向发起项目？企业能否从引入技术走向共同维护？社会又能否从知识的积累走向创新能力的积累？~A recurring question is what someone can do independently next time. Can a student move from using a tool to starting a project? Can a firm become a co-maintainer? When does shared knowledge expand a society’s capacity to innovate?')}}</p>
+<div class="pair">{{link('https://faculty.ecnu.edu.cn/_s37/ww2_11384/main.psp',t('学校主页~Faculty profile'),'more','out')}}{{link('https://github.com/will-ww','GitHub','more','out')}}{{link('mailto:wwang@dase.ecnu.edu.cn',t('学术联系~Contact'),'more','out')}}</div></div></article>
+<section class="part">{{bar('CURRENT COLLABORATIONS',t('从近期作品认识研究者~Meet researchers through their work'),'publications',T.publications)}}
+<p class="intro">{{t('以下按公开署名列出合作作者，包含校外研究者。作者顺序沿用原作。~Collaborators are listed in publication order, including colleagues at other institutions.')}}</p>
+{% for i,tag in [('modelrank','模型复用 · ACM TOSEM~Model reuse · ACM TOSEM'),('ose','开源评价学 · 英文专著~Open Source Evaluatology · Monograph'),('dynamics','OpenRank 动力学~OpenRank dynamics'),('annotation','大语言模型与项目标注~Project annotation with language models')] %}
+<a class="stack" href="{{url('publications#'+i)}}"><strong>{{t(tag)}}</strong><span>{{pubs[i].authors}}</span>{{ic('right',18)}}</a>{% endfor %}</section>
+<section class="part">{{bar('RESEARCH COMMUNITY',t('在大学与社区之间~University and community'))}}
+{{stack('2025.10.17',t('华东师大 X-lab AI 开源社区入选上海市 AI 开源奖励计划~ECNU’s X-lab AI community selected for Shanghai’s AI open source incentive programme'),'https://www.ecnu.edu.cn/info/1094/70562.htm')}}
+{{stack('2024.12.11',t('开源评价学框架与华东师大国际（开源）评价科学与工程研究中心~The research centre at ECNU and the framework for open source evaluatology'),'https://www.ecnu.edu.cn/info/1094/68313.htm')}}
+{{stack(t('个人教学实践~Teaching practice'),t('王伟 · 大模型原理交互课堂~Wei Wang · Interactive introduction to language models'),items['class'].link)}}</section>
+{% endif %}

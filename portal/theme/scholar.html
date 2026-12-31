@@ -1,0 +1,55 @@
+{% if key=='publications' %}
+<div class="filters" aria-label="{{t('按类型浏览~Browse by type')}}"><button data-kind="all" aria-pressed="true">{{t('全部~All')}} · {{pubs|length}}</button>{% for i in ['paper','book','report'] %}<button data-kind="{{i}}">{{labels[i]}} · {{pubs.values()|selectattr('kind','equalto',i)|list|length}}</button>{% endfor %}{{link('insights',T.insights)}}</div>
+<section id="works">
+{% for p in pubs.values() %}
+<article class="record" id="{{p.id}}" data-type="{{p.kind}}">
+<div class="recmeta"><strong>{{p.year}}</strong><span>{{labels[p.kind]}}</span></div>
+<div class="recbody"><span class="eyelabel">{{p.journal}}</span><h2><a href="{{p.url}}">{{p.title}}</a></h2>
+<div class="byline">{{p.authors}}</div><p>{{p.summary}}</p>
+<div class="pair">{{link(p.url,t('论文原文~Paper') if p.kind=='paper' else (t('讲读版全文~Lecture edition') if p.id=='cosp' else t('查阅原文~Read the work')),'more','out')}}
+{% if p.second %}{{link(p.second,p.label,'more','out')}}{% endif %}
+{% if p.id=='modelrank' %}{{link('lineage',t('图解模型派生~Explore derivations'))}}{% elif p.id=='cosp' %}{{link('learn',T.learn)}}{% elif p.id=='ose' %}{{link('stories#monograph',t('写作缘起~Origin story'))}}{% endif %}</div>
+</div></article>{% endfor %}</section>
+<p class="note">{{t('此处选录实验室成员参与的论文、著作和合作研究资料。报告以各自列明的编制与发布机构为准。链接可能指向不同语言的原始版本。~Selected publications and collaborative research. Please consult the original editions for institutional credits. Some sources are available in Chinese only.')}}</p>
+<div class="pair endlinks">{{link('archive',T.archive)}}{{link(gh+'/open-research/blob/main/publication.md',t('早期论文目录~Earlier publications'),'more','out')}}</div>
+
+{% elif key=='lineage' %}
+<div class="figroom" id="sample">{% for h in hubs %}<span class="spot" id="base{{loop.index}}" aria-hidden="true"></span>{% endfor %}
+<div>{{plate(true)}}
+<div class="chooser" aria-label="{{t('选择基座模型~Choose a base model')}}"><button data-focus="-1">{{t('完整样本~Full sample')}}</button>{% for v,name,n,s,g,r in hubs %}<button data-focus="{{loop.index0}}">{{name.split('/')[1]}}</button>{% endfor %}</div></div>
+<aside id="relations" aria-live="polite">
+<div data-group="-1"><span class="eyelabel">HUGGING FACE · 2026.10.16</span><h2>{{t('一个点，一个模型版本~One dot per model version')}}</h2>
+<p>{{t('连线从基座通向声明使用它的派生版本。选择下方六个基座之一，高亮它的所有下游版本。~Links run from a base to versions declaring it as a parent. Select one of the six bases to highlight all descendants.')}}</p>
+<dl>{% for a,b in [('5,777','模型版本~Model versions'),('5,111','直接派生关系~Direct derivations'),('727','相互分离的模型群~Connected components')] %}<div><dt>{{t(b)}}</dt><dd>{{a}}</dd></div>{% endfor %}</dl>
+</div>
+{% for v,name,n,s,g,r in hubs %}<div data-group="{{loop.index0}}" hidden><span class="eyelabel">{{t('基座模型~BASE MODEL')}} · 0{{loop.index}}</span><h2>{{name.split('/')[1]}}</h2><p>{{t('样本中有 ~In this sample, ')}}{{n}}{{t(' 个版本直接声明沿用这个基座。继续向下追踪，还能找到 ~ versions declare this base directly. Following those links reveals another ')}}{{s-n}}{{t(' 个未计入直接派生的版本。~ distinct versions beyond the first generation.')}}</p>
+<dl>{% for a,b in [(n,'直接派生~Direct derivatives'),(s-n,'更远的下游~Further descendants'),(s,'下游合计（去重）~All distinct descendants')] %}<div><dt>{{t(b)}}</dt><dd>{{a}}</dd></div>{% endfor %}</dl>
+{{link('https://huggingface.co/'+name,t('查阅模型卡~Open model card'),'more','out')}}</div>{% endfor %}
+</aside></div>
+<p class="note">{{t('图 01　颜色区分相连的模型群，部分颜色重复使用。点越大，样本中直接派生版本越多。图中距离只为排布服务。~Fig. 01 · Colours help separate connected groups and are reused. Larger dots have more direct descendants in the sample. Distances are for layout only.')}}</p>
+<section class="part">{{bar('READING THE FIGURE',t('怎样读这张图~Reading this figure'))}}
+<article class="manifesto"><h2>{{t('先读一次沿用~Start with one link')}}</h2><div>
+<p>{{t('先看一条可以独立查证的路径。千问数学版沿用千问通用版，英伟达团队又以数学版为基础继续开发。对于第一代通用模型，第二代是直接派生，第三代是通过数学版传递的复用。~Consider a separately documented example. A mathematics model was developed from a general Qwen model. NVIDIA then built on the maths variant. The first link is direct reuse of the original. The next is a further generation.')}}</p>
+<div class="lineage-example"><span>Qwen2.5-7B</span> → <a href="https://huggingface.co/Qwen/Qwen2.5-Math-7B/blob/b101308fe89651ea5ce025f25317fea6fc07e96e/README.md">Qwen2.5-Math-7B ↗</a> → <a href="https://huggingface.co/nvidia/OpenMath-Nemotron-7B/blob/ae96272a10a973161ce1e9940d10b920ced87da1/README.md">OpenMath-Nemotron-7B ↗</a></div>
+</div></article>
+<article class="manifesto"><h2>{{t('再读研究边界~What the sample covers')}}</h2><div>
+<p>{{t('本图依据《2026 中国开源发展报告》评审稿第五章图 5-8 的数据重绘，取自 2026 年 10 月 16 日的 Hugging Face 快照。上游按数据集次序连续取 12,000 条模型记录，保留两端均在样本内、由模型卡明确声明的基座关系。样本没有随机抽取，不能据此推算全平台的分布。~This redraw uses the data from Figure 5-8 of the China report review draft, based on a Hugging Face snapshot dated 16 October 2026. The source took 12,000 consecutive model records in dataset order. Both endpoints of each retained declaration are in the sample. This non-random selection cannot establish platform-wide shares.')}}</p>
+<p>{{t('我们按直接派生数选出六个基座，沿有向边逐层追踪并按版本去重。下游合计不含起点。这里只计可追踪的派生，不能推断模型能力或实际部署量。~The six highlighted bases have the most direct derivatives. Descendants are unique reachable versions along directed edges, excluding the base itself. These links do not measure capability or deployment.')}}</p>
+<div class="pair">{{link(gh+'/2026-COSD-Report/blob/main/report/v1.0/reading/05.md#p-90',t('原报告第 90 页~Report p. 90'),'more','out')}}{{link(gh+'/2026-COSD-Report/tree/3dde766fa1e74dec1fff56aef6a995b7e5f14b5a/data/editions/v1.0/chapters/05',t('节点与关系表~Source tables'),'more','out')}}{{link(gh+'/X-lab2017.github.io/blob/main/portal/lineage.py',t('复现本图~Reproduce the figure'),'more','out')}}</div></div></article>
+<article class="manifesto"><h2>{{t('从派生数到 ModelRank~Beyond counts')}}</h2><div>
+<p>{{t('ModelRank 论文另用 2024 年 7 月至 2026 年 2 月的 20 个月面板，研究影响力如何沿派生关系传递。论文中的累计分析图含 721,364 个模型。上图使用单日样本，图中各项计数都不是 ModelRank 得分。~The ModelRank paper uses a separate 20-month panel from July 2024 to February 2026. Its cumulative analytical graph contains 721,364 models. The diagram above shows counts from a single snapshot and does not report ModelRank scores.')}}</p>
+{{link('publications#modelrank',t('论文与复现材料~Research and replication'))}}</div></article></section>
+{% elif key=='archive' %}
+{{bar('01 · PROJECT ARCHIVE',t('早期工作与研究材料~Earlier work and materials'),'decade',T.decade)}}
+<div class="cards">{% for i in archive %}{{smallcard(i)}}{% endfor %}</div>
+<section class="part">{{bar('02 · OPEN SEMINARS',t('研究组会与交流记录~Seminar archive'))}}
+{% for s,n in [('2025-Spring','2025 · 春季'),('2024-Autumn','2024 · 秋季'),('2024-Spring','2024 · 春季')] %}{{stack('OpenARS',s if en else n,gh+'/open-research/blob/main/OpenARS-'+s+'.md')}}{% endfor %}
+{{stack('2021 — 2024',t('开源研究分享组会~Research seminars'),gh+'/open-research/tree/main/agenda')}}
+{{stack(t('论文目录~Publications'),t('早期论文与引用信息~Earlier papers and citation records'),gh+'/open-research/blob/main/publication.md')}}
+{{stack(t('名录~Directory'),t('2024 年官网存档~2024 directory'),'people#directory')}}</section>
+<section class="part">{{bar('03 · DATA ARCHIVE',t('旧版资料与站点~Historical sources'))}}
+{{stack('2021',t('中国十年开源洞察报告~A decade of open source in China'),'https://developer.aliyun.com/article/795363')}}
+{{stack('2020',t('GitHub 2019 数字年报与分析材料~The 2019 GitHub report and analysis materials'),gh+'/github-analysis-report-2019')}}
+{{stack('2018',t('《云计算原理与实践》课程材料~Cloud computing course materials'),gh+'/ppcloudcomputing')}}
+{{stack('X-lab',t('旧版官网与历史导航~The 2024 website and navigation'),gh+'/X-lab2017.github.io/tree/6ff125ccb46a24c362a98dfb87e54b0c2c65a587/docs')}}</section>
+{% endif %}

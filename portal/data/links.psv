@@ -43,3 +43,22 @@ crx|paper|社区协作观察~Community activity
 cosd|annual|中国开源实践~Open source in China
 hours|research|实证研究数据~Research data
 wonder|lecture|开放协作~Open collaboration
+model|lineage|派生关系示例~Sample derivations
+model|cosd|复用影响力~Reuse influence
+model|gosd|模型生态~Model ecosystem
+model|rank|网络传播方法~Network propagation
+model|gauge|影响与开放分级~Influence and openness
+model|book|评价理论~Evaluation theory
+lineage|cosd|第五章样本~Chapter 5 sample
+lineage|gauge|两种观察维度~Two perspectives
+cosd|gauge|逐版出处~Version index
+all|atom|实践学习~Applied learning
+atom|aios|不同教学路径~Learning pathways
+atom|dipper|生态观察实践~Field exercise
+atom|class|互动教学~Interactive instruction
+class|aios|基础原理~Foundations
+library|primer|知识图谱~Knowledge graph
+library|lecture|原始资料~Source library
+library|gosd|数据与指标~Data and indicators
+future|sound|节目分析~Episode analysis
+sound|library|知识可视化~Knowledge visualisation

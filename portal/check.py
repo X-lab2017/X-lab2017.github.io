@@ -23,7 +23,27 @@ class Page(HTMLParser):
         for k in ['src','href']:
             if k in a: self.urls.append(a[k])
 
+def check_figure():
+    source=(SITE/'assets/lineage-data.js').read_text(encoding='utf-8')
+    fig=json.loads(source.removeprefix('window.XLAB_FIGURE=').strip().removesuffix(';'))
+    assert len(fig['nodes'])==5777*6 and len(fig['edges'])==5111*8
+    out=[set() for _ in range(5777)]
+    for i in range(0,len(fig['edges']),8):
+        chunk=fig['edges'][i:i+8]
+        a,b=int(chunk[:4],16),int(chunk[4:],16)
+        assert 0<=a<len(out) and 0<=b<len(out) and a!=b and b not in out[a]
+        out[a].add(b)
+    for i,name,n,total,component,radius in fig['hubs']:
+        seen={i}
+        pending=[i]
+        for x in pending:
+            for y in out[x]-seen:
+                pending.append(y)
+                seen.add(y)
+        assert n==len(out[i]) and total==len(seen)-1 and total<component,name
+
 def validate():
+    check_figure()
     assert (SITE/'.nojekyll').is_file()
     assert (SITE/'CNAME').read_text().strip()=='www.x-lab.info'
     pages={p:Page(p) for p in SITE.rglob('*.html')}
@@ -35,9 +55,12 @@ def validate():
         home=SITE/('en' if lang=='en' else '')/'index.html'
         pages[home].urls.extend(item[2] for item in data['index'])
         for key,node in data['nodes'].items():
+            pages[home].urls.append(node['link'])
             peers=[target for target,label in node['edges']]
             assert peers and key not in peers and len(peers)==len(set(peers)),key
     assert indexes['zh'].keys()==indexes['en'].keys()
+    for name in indexes['zh']:
+        assert indexes['zh'][name]['scope']==indexes['en'][name]['scope']
     total=0
     for path,page in pages.items():
         for u in page.urls:

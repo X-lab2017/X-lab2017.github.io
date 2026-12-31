@@ -1,0 +1,492 @@
+{
+ "asof": "2026-12-31",
+ "organization": "X-lab2017",
+ "repositories": [
+  {
+   "repo": "Tech-Human-Future",
+   "created": "2026-12-31T12:52:48Z",
+   "pushed": "2026-12-31T15:21:27Z",
+   "commit": "486c521c03fa4ab661e0cb2729a30fc609a9fc25"
+  },
+  {
+   "repo": "COSP-Foundation",
+   "created": "2026-12-25T06:04:53Z",
+   "pushed": "2026-12-31T01:51:57Z",
+   "commit": "afd7f577d1a91f4e52a70c55d7432e7558a4ba3d"
+  },
+  {
+   "repo": "COSP-Book",
+   "created": "2026-12-12T00:15:31Z",
+   "pushed": "2026-12-31T01:51:59Z",
+   "commit": "38d5d7494a7e8218da5b353129675690331aa826"
+  },
+  {
+   "repo": "2026-COSD-Report",
+   "created": "2026-12-07T05:09:26Z",
+   "pushed": "2026-12-10T14:13:44Z",
+   "commit": "3dde766fa1e74dec1fff56aef6a995b7e5f14b5a"
+  },
+  {
+   "repo": "2026-GOSD-Report",
+   "created": "2026-11-04T03:36:40Z",
+   "pushed": "2026-12-06T09:55:52Z",
+   "commit": "8a3679057e20a2e5bfe2a737d71e6a622f9d9064"
+  },
+  {
+   "repo": "open-source-evaluatology",
+   "created": "2026-11-02T02:51:37Z",
+   "pushed": "2026-11-02T05:42:30Z",
+   "commit": "f7d6ffc15a46fa92848404452f42c2faeddd4630"
+  },
+  {
+   "repo": "AIOS101-AtomGit",
+   "created": "2026-10-29T09:25:39Z",
+   "pushed": "2026-10-30T21:48:15Z",
+   "commit": "a45fafc01a296b15dfb8ac064d15edf641d22cfd"
+  },
+  {
+   "repo": "AIOS101",
+   "created": "2026-10-28T01:13:43Z",
+   "pushed": "2026-10-29T00:28:33Z",
+   "commit": "9acf393293ed629cdf1ffd1162d1257814aa57e7"
+  },
+  {
+   "repo": "open-dipper",
+   "created": "2026-10-24T14:56:13Z",
+   "pushed": "2026-12-31T14:55:46Z",
+   "commit": "9cc595cea085f2b5f8e10c8e6f47bb311b63ac99"
+  },
+  {
+   "repo": "OpenGalaxy2026",
+   "created": "2026-10-19T00:55:42Z",
+   "pushed": "2026-10-19T00:57:17Z",
+   "commit": "4c7b2210106d7e46c7ea436b15cbd9a27be195b8"
+  },
+  {
+   "repo": "gosd-web",
+   "created": "2026-10-12T16:27:59Z",
+   "pushed": "2026-10-12T16:53:29Z",
+   "commit": "bd1773c8f1a125bd2705ff30d9f64f6986f106af"
+  },
+  {
+   "repo": "2026-Global-Open-Source-Development-Report",
+   "created": "2026-10-11T00:22:38Z",
+   "pushed": "2026-11-13T03:42:08Z",
+   "archived": true
+  },
+  {
+   "repo": "ai-for-all",
+   "created": "2026-10-08T14:33:30Z",
+   "pushed": "2026-10-11T02:27:23Z",
+   "commit": "0ee3195ec3a4d6ca2dfa5f22ea7e65eed76d8211"
+  },
+  {
+   "repo": "xlab-ai-brand",
+   "created": "2026-10-06T01:33:16Z",
+   "pushed": "2026-10-08T14:39:47Z",
+   "commit": "373d61f0d6e334f0b85af0dd5d8ef9b9095bcc37"
+  },
+  {
+   "repo": "edx-platform",
+   "created": "2025-06-27T09:59:33Z",
+   "pushed": "2025-06-27T09:53:07Z",
+   "fork": true
+  },
+  {
+   "repo": "OpenEnergy",
+   "created": "2025-05-20T12:42:05Z",
+   "pushed": "2025-05-20T12:42:06Z"
+  },
+  {
+   "repo": "ShanAI",
+   "created": "2025-04-14T02:04:25Z",
+   "pushed": "2025-04-14T02:05:54Z"
+  },
+  {
+   "repo": "open-digger-mcp-server",
+   "created": "2025-03-18T09:39:29Z",
+   "pushed": "2025-10-12T03:01:49Z"
+  },
+  {
+   "repo": "MSE-AI",
+   "created": "2025-02-16T11:28:04Z",
+   "pushed": "2025-02-17T01:06:05Z"
+  },
+  {
+   "repo": "open-talent",
+   "created": "2024-09-21T11:37:26Z",
+   "pushed": "2025-10-09T02:27:24Z"
+  },
+  {
+   "repo": "dase-2024-autumn",
+   "created": "2024-09-10T06:57:50Z",
+   "pushed": "2024-12-24T08:01:46Z"
+  },
+  {
+   "repo": "oss101-bok",
+   "created": "2024-07-21T08:12:00Z",
+   "pushed": "2024-10-26T16:22:40Z"
+  },
+  {
+   "repo": "digital-textbooks",
+   "created": "2024-04-23T05:25:27Z",
+   "pushed": "2024-10-29T06:37:28Z"
+  },
+  {
+   "repo": "MSR-2024-npm-OpenRank-material",
+   "created": "2023-12-09T08:21:10Z",
+   "pushed": "2023-12-19T14:44:40Z"
+  },
+  {
+   "repo": "ICSE-OpenRank-material",
+   "created": "2023-10-08T02:56:29Z",
+   "pushed": "2023-10-08T03:36:16Z"
+  },
+  {
+   "repo": "OpenTEA101",
+   "created": "2023-09-26T05:40:02Z",
+   "pushed": "2023-10-24T09:08:47Z"
+  },
+  {
+   "repo": "open-widgets",
+   "created": "2023-09-22T07:41:27Z",
+   "pushed": "2023-09-22T08:18:19Z"
+  },
+  {
+   "repo": "ds-2023-autumn",
+   "created": "2023-09-10T22:32:12Z",
+   "pushed": "2023-11-04T01:03:37Z"
+  },
+  {
+   "repo": "dase-2023-autumn",
+   "created": "2023-09-10T22:28:41Z",
+   "pushed": "2024-01-02T04:45:27Z"
+  },
+  {
+   "repo": "G6VP",
+   "created": "2023-05-30T06:35:25Z",
+   "pushed": "2023-05-29T08:15:40Z",
+   "fork": true
+  },
+  {
+   "repo": "open-digger-cli",
+   "created": "2023-05-16T08:43:55Z",
+   "pushed": "2023-11-29T07:35:20Z"
+  },
+  {
+   "repo": "gi-assets-xlab",
+   "created": "2023-05-12T14:34:17Z",
+   "pushed": "2023-09-06T06:06:20Z"
+  },
+  {
+   "repo": "scripts-for-xlab-ospo-dashboard",
+   "created": "2023-04-25T08:49:43Z",
+   "pushed": "2023-05-08T08:26:40Z"
+  },
+  {
+   "repo": "AccelerateDevOps-1",
+   "created": "2023-02-12T13:12:17Z",
+   "pushed": "2023-02-12T09:55:16Z",
+   "fork": true
+  },
+  {
+   "repo": "AccelerateDevOps",
+   "created": "2023-02-12T13:11:59Z",
+   "pushed": "2023-02-12T09:55:16Z",
+   "fork": true
+  },
+  {
+   "repo": "open-dashboard",
+   "created": "2023-01-09T02:58:32Z",
+   "pushed": "2023-01-09T03:06:16Z"
+  },
+  {
+   "repo": "oss101",
+   "created": "2023-01-03T03:14:29Z",
+   "pushed": "2024-07-15T06:21:55Z"
+  },
+  {
+   "repo": "od-api",
+   "created": "2022-12-01T06:38:53Z",
+   "pushed": "2023-12-11T08:41:54Z"
+  },
+  {
+   "repo": "open-tag-web",
+   "created": "2022-11-01T05:15:32Z",
+   "pushed": "2023-01-04T12:48:43Z"
+  },
+  {
+   "repo": "open-tag",
+   "created": "2022-11-01T05:13:45Z",
+   "pushed": "2022-11-27T02:45:18Z"
+  },
+  {
+   "repo": "OpenBench",
+   "created": "2022-10-31T00:59:38Z",
+   "pushed": "2022-11-07T01:34:23Z"
+  },
+  {
+   "repo": "docker-cli",
+   "created": "2022-10-26T16:59:54Z",
+   "pushed": "2022-10-26T10:08:52Z",
+   "fork": true
+  },
+  {
+   "repo": "HOSAS",
+   "created": "2022-10-26T03:58:54Z",
+   "pushed": "2023-02-28T00:18:50Z"
+  },
+  {
+   "repo": "WIP-feedback",
+   "created": "2022-07-26T02:14:44Z",
+   "pushed": "2023-02-28T00:20:32Z"
+  },
+  {
+   "repo": "oss101-awesome-list",
+   "created": "2022-07-25T12:09:24Z",
+   "pushed": "2022-08-11T08:24:16Z"
+  },
+  {
+   "repo": "X-lab-website",
+   "created": "2022-06-05T15:39:44Z",
+   "pushed": "2022-07-25T03:00:39Z"
+  },
+  {
+   "repo": "2022-SocialComputing",
+   "created": "2022-05-27T08:29:45Z",
+   "pushed": "2022-06-02T08:04:18Z"
+  },
+  {
+   "repo": "DaSE101",
+   "created": "2022-05-16T02:30:56Z",
+   "pushed": "2022-11-29T07:05:41Z"
+  },
+  {
+   "repo": "DesignThinking-LeanStartup",
+   "created": "2022-05-15T02:02:24Z",
+   "pushed": "2022-06-28T00:28:14Z"
+  },
+  {
+   "repo": "OSSDevGov2022",
+   "created": "2022-04-28T07:40:43Z",
+   "pushed": "2022-07-28T09:28:42Z"
+  },
+  {
+   "repo": ".github",
+   "created": "2022-04-26T23:38:54Z",
+   "pushed": "2026-12-31T15:08:49Z"
+  },
+  {
+   "repo": "DaseDevops",
+   "created": "2022-04-16T02:24:52Z",
+   "pushed": "2022-07-27T12:07:57Z"
+  },
+  {
+   "repo": "open-certified",
+   "created": "2022-04-05T01:43:55Z",
+   "pushed": "2022-06-21T04:44:29Z"
+  },
+  {
+   "repo": "open-lecture",
+   "created": "2022-03-24T14:59:24Z",
+   "pushed": "2022-03-24T15:01:27Z"
+  },
+  {
+   "repo": "open-leaderboard",
+   "created": "2022-03-18T05:59:16Z",
+   "pushed": "2026-04-22T07:30:55Z"
+  },
+  {
+   "repo": "hypertrons-crx",
+   "created": "2022-03-17T08:28:35Z",
+   "pushed": "2022-03-17T08:23:22Z",
+   "fork": true
+  },
+  {
+   "repo": "open-wonderland",
+   "created": "2022-03-15T23:29:55Z",
+   "pushed": "2026-12-31T15:08:48Z"
+  },
+  {
+   "repo": "open-perf",
+   "created": "2022-03-09T03:53:50Z",
+   "pushed": "2024-10-12T14:44:39Z"
+  },
+  {
+   "repo": "openrank-neo4j-gds",
+   "created": "2022-03-08T08:01:41Z",
+   "pushed": "2023-07-26T01:58:28Z"
+  },
+  {
+   "repo": "22-Spring-OSDD",
+   "created": "2022-02-28T08:14:04Z",
+   "pushed": "2022-05-31T05:53:29Z",
+   "archived": true
+  },
+  {
+   "repo": "open-digger-jupyterlab-nodejs",
+   "created": "2022-02-27T11:04:58Z",
+   "pushed": "2025-01-04T09:48:35Z"
+  },
+  {
+   "repo": "open-research",
+   "created": "2022-02-20T03:30:26Z",
+   "pushed": "2026-12-31T15:08:51Z"
+  },
+  {
+   "repo": "open-galaxy-backend",
+   "created": "2021-12-17T07:18:43Z",
+   "pushed": "2021-12-25T06:46:36Z"
+  },
+  {
+   "repo": "open-galaxy",
+   "created": "2021-11-16T11:31:03Z",
+   "pushed": "2023-11-23T14:03:01Z"
+  },
+  {
+   "repo": "chinese_decade_open_source_insight_report",
+   "created": "2021-10-18T14:19:10Z",
+   "pushed": "2021-10-23T15:09:33Z"
+  },
+  {
+   "repo": "open-digger-website",
+   "created": "2021-08-12T10:41:35Z",
+   "pushed": "2026-12-31T03:33:28Z",
+   "commit": "dba840733b0d24f0c7f7f9f17e3ce2074c4ddb82"
+  },
+  {
+   "repo": "CCSADP",
+   "created": "2021-05-12T12:16:00Z",
+   "pushed": "2021-12-28T08:02:03Z"
+  },
+  {
+   "repo": "OSSDevGov2021",
+   "created": "2021-02-28T12:07:55Z",
+   "pushed": "2021-08-02T04:40:01Z"
+  },
+  {
+   "repo": "IntroDaSE",
+   "created": "2020-08-30T05:07:59Z",
+   "pushed": "2021-04-17T02:45:49Z"
+  },
+  {
+   "repo": "open-digger",
+   "created": "2020-08-18T11:03:58Z",
+   "pushed": "2026-12-28T15:55:05Z",
+   "commit": "37051cffd69e1c2cd9900c1a1fb6062814f16952"
+  },
+  {
+   "repo": "grimoirelab",
+   "created": "2020-07-21T15:34:38Z",
+   "pushed": "2020-07-23T11:11:26Z",
+   "fork": true
+  },
+  {
+   "repo": "github-push-action",
+   "created": "2020-05-29T09:03:23Z",
+   "pushed": "2020-05-30T14:42:32Z",
+   "fork": true
+  },
+  {
+   "repo": "xlab-website",
+   "created": "2020-05-28T09:23:50Z",
+   "pushed": "2021-07-22T02:10:43Z",
+   "fork": true
+  },
+  {
+   "repo": "grimoirelab-elk-gitee",
+   "created": "2020-05-16T13:59:16Z",
+   "pushed": "2021-06-02T02:23:14Z"
+  },
+  {
+   "repo": "sirmordred",
+   "created": "2020-05-16T13:28:14Z",
+   "pushed": "2020-05-16T13:28:16Z"
+  },
+  {
+   "repo": "X-lab2017.github.io",
+   "created": "2020-05-11T01:28:34Z",
+   "pushed": "2026-12-31T15:08:46Z"
+  },
+  {
+   "repo": "grimoirelab-sirmordred",
+   "created": "2020-04-27T10:43:26Z",
+   "pushed": "2020-07-23T09:07:38Z",
+   "fork": true
+  },
+  {
+   "repo": "grimoirelab-sigils",
+   "created": "2020-04-27T10:36:20Z",
+   "pushed": "2020-07-30T14:26:03Z",
+   "fork": true
+  },
+  {
+   "repo": "grimoirelab-elk",
+   "created": "2020-04-25T09:08:41Z",
+   "pushed": "2020-07-22T13:11:31Z",
+   "fork": true
+  },
+  {
+   "repo": "github-analysis-report-2019",
+   "created": "2020-01-24T20:08:33Z",
+   "pushed": "2022-12-10T16:48:21Z"
+  },
+  {
+   "repo": "data-cat",
+   "created": "2019-10-18T13:40:08Z",
+   "pushed": "2023-01-04T22:57:17Z"
+  },
+  {
+   "repo": "github-graphql-client",
+   "created": "2019-09-03T13:32:52Z",
+   "pushed": "2023-01-04T09:01:31Z"
+  },
+  {
+   "repo": "minicourse-k8s",
+   "created": "2019-06-20T05:16:18Z",
+   "pushed": "2019-06-23T12:14:05Z"
+  },
+  {
+   "repo": "go-study-guide",
+   "created": "2019-06-12T03:38:06Z",
+   "pushed": "2019-06-16T04:35:56Z"
+  },
+  {
+   "repo": "TensorFlow-Getting-Started",
+   "created": "2019-05-13T03:38:45Z",
+   "pushed": "2019-05-25T05:16:01Z"
+  },
+  {
+   "repo": "DaSE_lab",
+   "created": "2019-05-10T06:57:56Z",
+   "pushed": "2019-05-10T09:30:16Z",
+   "fork": true
+  },
+  {
+   "repo": "Deep-Learning-with-TensorFlow",
+   "created": "2019-05-06T05:57:47Z",
+   "pushed": "2019-05-12T10:31:36Z"
+  },
+  {
+   "repo": "pp_cc",
+   "created": "2019-05-05T04:53:26Z",
+   "pushed": "2019-05-19T07:42:00Z"
+  },
+  {
+   "repo": "x-lab-paper_co-read",
+   "created": "2019-04-10T01:42:07Z",
+   "pushed": "2019-06-13T06:59:52Z",
+   "fork": true
+  },
+  {
+   "repo": "git",
+   "created": "2019-04-09T05:56:30Z",
+   "pushed": "2019-04-26T05:54:57Z"
+  },
+  {
+   "repo": "ppcloudcomputing",
+   "created": "2018-07-25T06:57:52Z",
+   "pushed": "2022-10-13T02:50:47Z"
+  }
+ ]
+}

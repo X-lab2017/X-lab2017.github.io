@@ -6,8 +6,9 @@ ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
 GH="https://github.com/X-lab2017"
 PAGES={
- 'home':'首页~Home','research':'科学研究~Research','projects':'开源项目~Projects','insights':'报告与洞察~Insights',
- 'learn':'教育与知识~Education','people':'成员与校友~People','about':'关于我们~About','join':'参与共建~Join us',
+ 'home':'首页~Home','research':'研究议程~Research','publications':'学术成果~Publications','projects':'开放项目~Projects','insights':'报告与洞察~Insights',
+ 'learn':'教育与传播~Education','people':'研究团队~People','about':'关于我们~About','join':'参与合作~Join us',
+ 'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
  'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'创新星图~Innovation atlas',
  'numbers':'数说 X-lab~X-lab in numbers','stories':'从想法到影响~From idea to impact','404':'页面未找到~Page not found'}
 GROUPS=['开放数据~Open data','科学研究~Research','工具与平台~Tools','报告与标准~Reports & standards','教育与知识~Education','社会与未来~Society']
@@ -30,6 +31,16 @@ def build(dest):
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()
         people.append([key,[n.strip().split(' ')[0] for n in names if n.strip()] if key!='Alumni' else [name for n in names for name in n.split('：')[-1].split()]])
+    snapshot=json.loads((ROOT/'data/repos.json').read_text(encoding='utf-8'))
+    inventory=snapshot['repositories']
+    independent=[o for o in inventory if not o.get('archived') and not o.get('fork')]
+    by_name={o['repo']:o for o in inventory}
+    assert len(inventory)==len(by_name) and all(not e.get('private',False) for e in inventory)
+    cohorts={}
+    for item in independent:
+        cohorts.setdefault(item['created'][:4],[]).append(item)
+    figure=json.loads((ROOT.parent/'web/assets/lineage-data.js').read_text().strip().split('=',1)[1].rstrip(';'))
+    assert [a[2] for a in figure['hubs']]==[227,123,118,94,81,66]
     urls=[]
     for lang in ['zh','en']:
         en=lang=='en'
@@ -45,24 +56,37 @@ def build(dest):
         def items(name):
             return [[t(f) for f in row] for row in rows(name)]
         data={}
-        for i,g,name,status,desc,link,repo in items('catalog'):
-            assert i not in data and link.startswith('https://')
-            data[i]=dict(id=i,g=int(g),name=name,status=status,desc=desc,link=link,repo=(GH+'/'+repo if repo else ''),edges=[])
+        for i,g,name,status,desc,link,repo,scope in items('catalog'):
+            assert i not in data and scope in ('current','archive')
+            if link.startswith('@'): link=url(link[1:])
+            path=('https://github.com/'+repo if '/' in repo else GH+'/'+repo) if repo else ''
+            if scope=='archive':status=t('档案 · ~Archive · ')+status
+            assert link.startswith(('https://','/'))
+            data[i]=dict(id=i,g=int(g),name=name,status=status,desc=desc,link=link,repo=path,scope=scope,edges=[])
         for a,b,label in items('links'):
             data[a]['edges'].append([b,label]);data[b]['edges'].append([a,label])
         assert all(node['edges'] for node in data.values())
         history=items('history');news=items('news')
         guided=items('answers'); stories=items('stories');activity=items('activities')
+        agenda=[dict(id=i,topic=s,q=q,reason=why,how=how,plan=plan,ids=ch.split(),url=link,act=act) for i,s,q,why,how,plan,ch,link,act in items('agenda')]
+        pubs={i:dict(id=i,kind=k,year=year,journal=j,title=title,authors=names,summary=ab,url=first,second=second,label=label) for i,k,year,j,title,names,ab,first,second,label in items('publications')}
+        labels={k:t(v) for k,v in [('book','著作~Books'),('report','报告~Reports'),('paper','论文~Papers')]}
+        current=[node['id'] for node in data.values() if node['scope']=='current']
+        archive=[i for i in data if i not in current]
         def target(key):
             return key if key.startswith(('https://','mailto:')) else url(key)
         def local(a):
             return '/assets/'+a+'?v='+ver
-        args=dict(url=url,t=t,lang=lang,en=en,T=titles,home=HOST,gh=GH,groups=groups,items=data,history=history,news=news,stats=stats,stamp=t(stamp),
+        args=dict(copyright_year=snapshot['asof'][:4],url=url,t=t,lang=lang,en=en,T=titles,home=HOST,gh=GH,groups=groups,items=data,history=history,news=news,stats=stats,stamp=t(stamp),
+                  hubs=figure['hubs'],pubs=pubs,agenda=agenda,labels=labels,current=current,archive=archive,repo_info=by_name,inventory=inventory,cohorts=cohorts,independent=independent,
                   roster=people,activity=activity,stories=stories,version=ver,asset=local,target=target,links=items('links'))
         index=[]
         def index_item(name,desc,to,kind,extra=''):
             index.append([name,desc,target(to),kind,extra])
         for title,answer,to,keywords in guided: index_item(title,answer,to,t('常见问题~Guide'),keywords)
+        index_item(t('王伟 · 实验室创始人~Wei Wang · Founder'),t('华东师范大学教授，研究开源评价、数字教育与开放创新。~Professor at East China Normal University. Open source evaluation, education and open innovation.'),'people#will',titles['people'],'Will 王伟 Wei Wang 教授')
+        for p in pubs.values(): index_item(p['title'],p['summary'],'publications#'+p['id'],p['year']+' · '+labels[p['kind']],p['authors']+' '+p['journal'])
+        for item in agenda: index_item(item['topic'],item['q'],'research#'+item['id'],titles['research'],item['how'])
         for key in list(titles)[1:-1]: index_item(titles[key],t('进入实验室栏目~Browse this section'),key,t('栏目~Section'),PAGES[key])
         for node in data.values(): index_item(node['name'],node['desc'],'atlas#'+node['id'],groups[node['g']],node['status']+' '+node['id']+' '+node['repo'])
         for year,title,desc,link,key in history: index_item(title,desc,'decade#y'+year,year)
@@ -71,7 +95,7 @@ def build(dest):
         for kind,names in people:
             for name in names: index_item(name,t('2024 年官网名录~2024 directory'),'people#directory',titles['people'],kind)
         for date,name,node in news: index_item(name,date,data[node]['link'],titles['news'])
-        payload=json.dumps(dict(index=index,nodes=data,groups=groups),ensure_ascii=False,separators=(',',':'))
+        payload=json.dumps(dict(index=index,nodes=data,groups=groups,faq=len(guided)),ensure_ascii=False,separators=(',',':'))
         put(dest/'assets'/('index-'+lang+'.js'),'window.LAB='+payload+';')
         for key in PAGES:
             if key=='404' and en: continue
