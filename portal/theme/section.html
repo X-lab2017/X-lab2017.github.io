@@ -1,0 +1,102 @@
+{% set brief={
+'about':['OPEN LABORATORY','我们用开源的方法研究开源。~We study open source in the open.'],
+'projects':['PROJECT DIRECTORY','从一份数据、一个工具或一门课出发，找到相邻的研究与可以参与的项目。~Start with data, a tool or a course. Follow the connections to related work and ways to contribute.'],
+'decade':['2017 — 2027','从一门云计算课到全球开源观察。这里记录十年间的项目、作品，以及它们最初留下的线索。~From a cloud computing class to global observation, a decade of projects told through their original records.'],
+'stories':['FROM IDEA TO IMPACT','十个问题，十条可以循着原始记录走下去的探索路径。~Ten questions, ten trails through the original records.'],
+'research':['RESEARCH','贡献如何被看见？社区为什么能持续？从真实协作中提出问题，用开放数据检验答案。~What makes work visible, and why do communities last? We test ideas against evidence from real collaborations.'],
+'insights':['REPORTS & INSIGHTS','从全球趋势回到具体社区。选择一份报告，查看发布背景、数据口径与研究材料。~Connect global trends with individual communities. Explore releases, definitions and research materials.'],
+'learn':['OPEN EDUCATION','第一次体验 AI，第一次向项目提交修改，或者围绕一个问题开展研究。这里有不同的学习起点。~Try AI, make a first contribution or design a study. Choose a starting point for your own learning.'],
+'people':['PEOPLE & ALUMNI','一场分享、一次复现、一个共同维护的项目。沿着公开记录，认识让实验室不断成长的人。~Meet people through their seminar talks, research and shared projects.'],
+'join':['JOIN X-LAB','从一个可以说清楚的问题开始。选择适合你的参与方式，直接和对应的团队交流。~Begin with a question you can describe. Choose a path and contact the people working on it.'],
+'atlas':['X-LAB UNIVERSE','选择一个节点，沿连线了解项目、论文、数据与课程之间的关系。~Select a node to follow links between projects, papers, data and courses.'],
+'numbers':['COLLABORATION DATA','一群人怎样从一座仓库走向另一座？我们从 12 个公开仓库里的议题与合并请求开始观察。~How do people work across repositories? Explore issues and pull requests in 12 public repositories.'],
+'news':['NEWS & EVENTS','实验室近期发布的研究、公共服务、课程与社区作品。~Recent research, services, courses and community work.'],
+'404':['404','这个地址没有对应的页面，你可以从首页或项目目录继续。~Try the homepage or project directory to continue.']}[key] %}
+<section class="pagehero"><div class="wrap"><div class="trail"><a href="{{url('home')}}">{{T.home}}</a> {{ic('next',12)}} {{brief[0]}}</div>
+<h1>{{T[key]}}</h1><p>{{t(brief[1])}}</p></div></section>
+<div class="wrap pagebody">
+{% if key=='projects' %}
+<div class="filters" aria-label="{{t('按类型筛选~Filter by area')}}"><button data-filter="all" aria-pressed="true">{{t('全部~All')}} · {{items|length}}</button>{% for g in groups %}<button data-filter="{{loop.index0}}" aria-pressed="false">{{g}}</button>{% endfor %}{{link('atlas',T.atlas,'more','atlas')}}</div>
+<div class="cards" id="catalog">{% for i in items %}{{smallcard(i)}}{% endfor %}</div>
+<p class="note">{{t('目录收录实验室发起、共同参与及生态伙伴的项目。项目归属、许可与发布状态请参见对应原站。~This directory includes lab projects, collaborations and ecosystem partners. See each project for ownership, licensing and releases.')}}</p>
+{% elif key=='atlas' %}
+<div class="atlas"><div class="atlasviz"><div class="atlasbar"><label for="pick">{{t('探索起点~Start from')}}</label><select id="pick">{% for id,v in items.items() %}<option value="{{id}}">{{v.name}}</option>{% endfor %}</select><button class="icon" id="reset" aria-label="{{t('回到 OpenDigger~Back to OpenDigger')}}">{{ic('rotate')}}</button></div>
+<div class="chart" id="chart"><noscript>{{link('projects',T.projects)}}</noscript></div>
+<div class="maphint"><span>{{items|length}} {{t('个节点~nodes')}} · {{links|length}} {{t('条关联~links')}}</span><span>{{t('主题关系图，距离不代表关联强度~Distance does not indicate strength')}}</span></div></div>
+<article id="detail" aria-live="polite"></article></div>
+<div class="atlasguide">{{t('换一条路径~Try another trail')}}{% for i in ['rank','dipper','book','gosd','aios','future'] %}<a href="#{{i}}">{{items[i].name}}</a>{% endfor %}</div>
+{% elif key=='research' %}
+<div class="heading">{{bar('01',t('研究方向~Research questions'),'stories',T.stories)}}</div>
+<div class="directions">{% for name,txt,ids in [
+('开源度量与评价~Measurement and evaluation','同样一次修改，解决的问题、协作对象和使用范围都可能不同。我们研究如何从协作网络识别这些差异。~Changes of similar size can solve different problems and reach different people. We use collaboration networks to study those differences.','rank paper book'),
+('开源生态与治理~Ecosystems and governance','项目如何吸引新的维护者？社区如何分担维护成本？我们结合项目记录、问卷和实证案例检验解释。~How do projects attract maintainers and share costs? We examine repository records, surveys and cases together.','perf npm standards'),
+('AI 与开放创新~AI and open innovation','一方面研究智能工具怎样帮助开发者，另一方面观察开放协作怎样改变模型、数据和知识的流动。~We study how AI supports developers and how collaboration changes the circulation of models, data and knowledge.','mcp gosd all')] %}
+<div><h3>{{t(name)}}</h3><p>{{t(txt)}}</p><div class="chips">{% for i in ids.split() %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div></div>{% endfor %}</div>
+<section class="part" id="archive">{{bar('02',t('论文与复现~Papers and replication'),gh+'/open-research/blob/main/publication.md',t('历史成果目录~Archive'))}}
+{{stack('ICSE 2024 · SEIP','OpenRank Leaderboard: Motivating Open Source Collaborations Through Social Network Evaluation in Alibaba',items.paper.link)}}
+{{stack(t('论文配套材料~Research artifacts'),t('OpenRank 企业实践的数据、问卷与分析脚本~Data, survey and scripts for the Alibaba study'),items.paper.repo)}}
+{{stack('MSR 2024',t('npm 生态中的协作网络、依赖网络和社交网络~Collaboration, dependency and social networks in npm'),items.npm.repo)}}
+{{stack('2025 · '+t('计算机科学~Computer Science'),t('OpenRank 动力学：面向开源生态的影响力评估与动态传播模型~OpenRank dynamics and influence propagation in open source ecosystems'),items.rank.link)}}
+{{stack('2025 · '+t('开源评价学~Evaluatology'),'Open Source Evaluatology','https://www.sciencedirect.com/science/article/pii/S2772485925000031')}}
+{{stack(t('组会研读存档~Seminar reading'),'Using knowledge units of programming languages to recommend reviewers for pull requests',gh+'/X-lab2017.github.io/blob/6ff125ccb46a24c362a98dfb87e54b0c2c65a587/docs/en/Members/blog/Using%20knowledge%20units%20of%20programming%20languages%20to_recommend%20reviewers%20for%20pull%20requests_%20an%20empirical%20study.md')}}
+</section>
+<section class="part">{{bar('03',t('参与研究~Join the research'))}}{{cards('book research perf')}}</section>
+{% elif key=='insights' %}
+{{bar('01',t('年度观察~Annual perspectives'),'stories#geneva',t('年报背后的故事~Behind the report'))}}{{cards('gosd cosd annual')}}
+<section class="part" id="standards">{{bar('02',t('治理标准与产业实践~Standards and industry practice'))}}
+{{stack(t('团体标准 · 第 3 部分~Association standard · Part 3'),t('信息技术 开源治理 · 社区治理框架~Information technology · Open source governance framework for communities'),'https://www.ttbz.org.cn/StandardManage/Detail/101704/')}}
+{{stack(t('团体标准 · 第 5 部分~Association standard · Part 5'),t('信息技术 开源治理 · 开源贡献者评价模型~Information technology · Evaluation model for open source contributors'),'https://www.ttbz.org.cn/StandardManage/Detail/101699/')}}
+{{stack('OpenRank',t('在企业开源项目中跟踪社区贡献榜的应用~Studying a contribution leaderboard in industry'),'stories#impact')}}
+</section><section class="part">{{bar('03',t('历年资料与数据~Earlier work and data'))}}
+{{stack('2021',t('中国十年开源洞察报告~A decade of open source in China'),'https://developer.aliyun.com/article/795363')}}
+{{stack('2020',t('GitHub 2019 数字年报与分析材料~The 2019 GitHub report and analysis materials'),gh+'/github-analysis-report-2019')}}
+{{stack('OpenDigger',t('查看数据覆盖与更新状态~Check data coverage and freshness'),'https://open-digger.cn/data-status/')}}</section>
+{% elif key=='learn' %}
+{{bar('01',t('开放课程~Open courses'))}}{{cards('aios oss research')}}
+<section class="part">{{bar('02',t('开源通识读本~China’s Open Source Primer'),'https://www.x-lab.info/COSP-Book/',t('开源知识库~Open Source Atlas'))}}{{cards('lecture primer book')}}</section>
+<section class="part">{{bar('03',t('课堂之外~Beyond the classroom'))}}{{cards('future all wonder')}}</section>
+{% elif key=='news' %}
+{% for date,name,i in news %}{{stack(date,name,items[i].link)}}{% endfor %}
+<section class="part">{{bar('SEMINARS',t('历年组会~Seminar records'))}}
+{% for s,n in [('2025-Spring','2025 · 春季'),('2024-Autumn','2024 · 秋季'),('2024-Spring','2024 · 春季')] %}{{stack('OpenARS',s if en else n,gh+'/open-research/blob/main/OpenARS-'+s+'.md')}}{% endfor %}
+{{stack('2021 — 2024',t('开源研究分享组会~Research seminar archives'),gh+'/open-research/tree/main/agenda')}}</section>
+{% elif key=='people' %}
+{{bar('OPENARS · 2025',t('从一场组会认识一位分享者~Meet the speakers'),gh+'/open-research/blob/main/OpenARS-2025-Spring.md',t('原始日程~Schedule'))}}
+{% for name,topic,src in activity %}{{stack(name,topic,src)}}{% endfor %}
+<section class="part" id="directory">{{bar('ARCHIVE · 2024',t('师生与校友名录~People and alumni'),gh+'/X-lab2017.github.io/blob/6ff125ccb46a24c362a98dfb87e54b0c2c65a587/docs/zh/Members/members.md',t('原始记录~Source'))}}
+<p class="intro">{{t('以下按 2024 年 7 月官网存档保留当时的分组和姓名。成员身份、学位与任职此后可能已有变化。~Names and groups reflect the July 2024 site archive. Affiliations, roles and degrees may have changed.')}}</p>
+{% for cat,names in roster %}<div class="roll"><strong>{{t({'Faculty':'教师与研究人员~Faculty and staff','PhD':'博士生~Doctoral students','Master':'硕士生~Master’s students','Alumni':'校友~Alumni'}[cat])}}</strong><div>{% for n in names %}<span>{{n}}</span>{% endfor %}</div></div>{% endfor %}
+<p class="note">{{t('欢迎补充个人项目与公开作品。如需更新或移除个人信息，请直接致信实验室。~To add your work, correct a record or request removal, contact the lab directly.')}}</p>{{link('mailto:wwang@dase.ecnu.edu.cn','wwang@dase.ecnu.edu.cn')}}</section>
+{% elif key=='decade' %}
+<div class="archive-nav">{% for y,a,b,u,i in history %}<a href="#y{{y}}">{{y}}</a>{% endfor %}</div>
+{% for y,a,b,u,i in history %}<article class="milestone" id="y{{y}}"><span>{{y}}</span><div><h2>{{a}}</h2><p>{{b}}</p><div class="pair">{{link(u,t('投稿十周年~Send a memory') if y=='2027' else t('查阅原始记录~Source record'),'more','out')}}{% if y!='2027' %}{{link('atlas#'+i,t('延伸探索~Explore further'),'more','atlas')}}{% endif %}</div></div></article>{% endfor %}
+{% elif key=='stories' %}
+{% for id,title,q,body,ch,ref,refname in stories %}<article class="essay" id="{{id}}"><small>{{'%02d'|format(loop.index)}} / 10</small><div><h2>{{title}}</h2><h3>{{q}}</h3><p>{{body}}</p><div class="chips">{% for i in ch.split() %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div>{{link(ref,refname,'more','out')}}</div></article>{% endfor %}
+{% elif key=='numbers' %}
+{{miniStats()}}<p class="note">{{stats.years[0].year}}{{t(' 年至 ~ to ')}}{{stamp}}{{t(' · 统计公开发起记录。~ · Publicly visible openings only.')}}</p>
+<section class="part">{{bar('01',t('公开协作的年度变化~Annual participation'))}}
+<div class="filters" id="series">{% for k,title in [('accounts','发起账号~Authors'),('first','首次出现~First appearances'),('issues','议题~Issues'),('prs','合并请求~Pull requests')] %}<button data-series="{{k}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t(title)}}</button>{% endfor %}</div>
+<div id="hist" aria-live="polite">{% for y in stats.years %}<div data-accounts="{{y.accounts}}" data-first="{{y.first}}" data-issues="{{y.issues}}" data-prs="{{y.prs}}"><b>{{y.accounts}}</b><i style="height:{{y.accounts/(stats.years|map(attribute='accounts')|max)*82}}%"></i><small>{{y.year}}</small></div>{% endfor %}</div>
+<p class="note">{{t('“首次出现”指该账号首次在样本内发起议题或合并请求。课程作业和仓库启用时间会影响年度变化。~First appearances count the year an account first opened an issue or pull request in the sample. Coursework and repository start dates affect comparisons.')}}</p></section>
+<section class="part">{{bar('02',t('哪些仓库有共同参与者？~Which repositories share authors?'))}}<div class="cols">{% for pair in stats.links[:6] %}<div class="pairrow"><div>{{pair.a}} <span>×</span> {{pair.b}}</div><strong>{{pair.shared}}</strong></div>{% endfor %}</div>
+<p class="note">{{t('按两个仓库都出现过的发起账号数排列，展示前六组。同一个账号可能出现在多组中。~Top six repository pairs by shared authors. An account may occur in several pairs.')}}</p></section>
+<section class="part">{{bar('03',t('数据范围与方法~Scope and methods'),gh+'/X-lab2017.github.io/blob/main/portal/activity.json',t('汇总数据~Aggregate data'))}}
+<div class="tablewrap"><table><thead><tr><th>{{t('仓库~Repository')}}</th><th>Issues</th><th>PRs</th><th>{{t('账号~Authors')}}</th></tr></thead><tbody>{% for r in stats.repos %}<tr><td><a href="{{gh}}/{{r.name}}/issues?q=is%3Aissue">{{r.name}}</a></td><td>{{r.issues}}</td><td>{{r.prs}}</td><td>{{r.accounts}}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note">{{t('数据来自 GitHub 公开记录，按创建时间统计，含已关闭记录。仅计 GitHub 标记为 User 的账号，按账号 ID 去重。未计评论、评审和直接提交，未另行识别普通账号的自动化活动。样本不覆盖实验室全部工作，账号数不能用于推断成员人数。~Public GitHub records by creation time, including closed records. Only accounts of type User are counted, deduplicated by account ID. Comments, reviews and direct commits are excluded. Automation on ordinary accounts is not separately identified. The sample does not cover all lab work or measure lab membership.')}}</p>{{link(gh+'/X-lab2017.github.io/blob/main/portal/refresh.py',t('查看统计代码~View analysis code'))}}</section>
+{% elif key=='about' %}
+<div class="manifesto"><h2>{{t('开源点亮未来~Open source lights the future')}}</h2><div><p>{{t('X-lab 开放实验室成立于 2017 年。研究者、工程师与学生在这里一起建项目、做研究、开课程。我们关心一个共同的问题。一个人获得的知识，怎样才能成为更多人创造新事物的起点？~Founded in 2017, X-lab brings researchers, engineers and students together to build projects, teach and investigate a shared question. How can what one person learns become a starting point for others to create?')}}</p>
+<p>{{t('为此，我们把研究中用到的数据、工具和方法尽可能开放出来。同行可以复查结论，学生可以在一份已有的工作上继续探索，社区也可以指出我们没有看到的问题。~We share data, tools and methods wherever possible. Peers can examine results, students can extend earlier work, and communities can point out what we missed.')}}</p>{{link('decade',T.decade)}}</div></div>
+<div class="manifesto"><h2>{{t('灯泡右上方的 AI~Why AI is a superscript')}}</h2><div><p>{{t('X-lab AI 延续了绿色灯泡和蓝色灯座。把 AI 写在右上角，是希望让 AI 成为认知升级的“指数”。人来提出问题，借助 AI 拓展思路，再用证据和实践作出判断。~Our green light bulb and blue base remain. AI sits above the name like an exponent, expressing the hope that it will amplify our ability to think. People frame the questions, explore with AI and test ideas against evidence.')}}</p>{{link('https://www.x-lab.info/xlab-ai-brand/',t('品牌故事与短片~Brand story and film'))}}</div></div>
+<div class="manifesto"><h2>ONES</h2><div><p>{{t('开放、连接、对等、分享。我们鼓励参与者公开交流想法，尊重不同背景和经验，并把可以复用的成果留给后来的人。~Openness, Networking, Equality, Sharing. We encourage public discussion, respect different backgrounds and leave reusable work for those who come next.')}}</p>{{link('numbers',T.numbers)}}</div></div>
+{% elif key=='join' %}
+{% for label,title,detail,u,act in [
+('01 · LEARN','加入学习与讨论~Learn and discuss','选择一篇论文，写下你的疑问或复现计划。在 OpenResearch 推荐论文，也可以先读一份往期分享。~Pick a paper and share a question or replication plan. Recommend a paper on OpenResearch or read an earlier discussion.',gh+'/open-research/issues/new/choose','推荐一篇论文~Recommend a paper'),
+('02 · BUILD','贡献代码和数据~Contribute code or data','核对一个项目的标签，或者报告一个可复现的数据问题。附上仓库地址、日期与观察到的差异。~Check a project label or report a reproducible data problem. Include a repository URL, dates and what differed from your expectation.',gh+'/open-digger/issues','查看 OpenDigger 议题~OpenDigger issues'),
+('03 · REVIEW','共同评审研究成果~Review our research','从《开源评价学》中挑选一处图表或论证，注明章节、证据和建议。欢迎勘误、案例与复现结果。~Choose a figure or argument in Open Source Evaluatology. Include the section, evidence and your suggestion.',gh+'/open-source-evaluatology/blob/main/CONTRIBUTING.md','参与公开评审~Review guide'),
+('04 · COMMUNITY','提出新的共建想法~Propose a collaboration','在论坛说明你观察到的需求、想尝试的方法和希望获得的帮助。已有明确项目时，直接进入对应仓库。~Describe a need, an approach and the help you are looking for. Use the project repository for work with a specific team.','https://github.com/orgs/X-lab2017/discussions','进入社区论坛~Community forum'),
+('05 · CONTACT','联系实验室~Contact the lab','学生交流、课题合作、成果引用或校友信息更新，请写信说明背景和来意。请避免在公开讨论区留下个人资料。~Email us about student opportunities, research, citations or alumni updates. Please keep personal details out of public discussions.','mailto:wwang@dase.ecnu.edu.cn','wwang@dase.ecnu.edu.cn')] %}
+<article class="manifesto" {% if loop.last %}id="contact"{% endif %}><div><span class="kicker">{{label}}</span><h2>{{t(title)}}</h2></div><div><p>{{t(detail)}}</p>{{link(u,t(act),'more','out')}}</div></article>{% endfor %}
+{{link(gh+'/open-wonderland/blob/main/CoC.md',t('社区行为准则~Code of conduct'))}}
+{% else %}{{link('home',T.home,'btn primary')}}{% endif %}
+{% if key in ['people','about','projects','learn','research','insights','decade','stories'] %}<div class="part">{{banner()}}</div>{% endif %}
+</div>

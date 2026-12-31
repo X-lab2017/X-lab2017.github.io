@@ -1,0 +1,45 @@
+# Relations in both directions, phrased as an editorial connection, not a dependency
+digger|hours|公开事件来源~Public event archive
+digger|tags|项目分类~Project classification
+digger|rank|指标计算~Metric production
+digger|dipper|生态观测数据~Observatory data
+digger|crx|仓库指标~Repository metrics
+digger|share|指标应用~Indicator use
+digger|mcp|数据调用~Data access
+digger|gosd|报告数据~Report data
+digger|book|第六章的实践案例~Case in chapter 6
+digger|annual|开源生态分析~Ecosystem analysis
+rank|paper|社区贡献度实证~Contribution study
+rank|book|第五章的方法~Method in chapter 5
+rank|standards|评价方法进入标准~Methods in standards
+rank|npm|影响力计算~Influence scores
+rank|dipper|影响力度量~Influence indicator
+rank|galaxy|项目筛选~Project selection
+rank|share|贡献识别~Contribution recognition
+research|paper|实证研究~Empirical study
+research|book|开放评审~Open review
+research|perf|可复现实验~Reproducible studies
+perf|npm|基准与数据集~Benchmarks and data
+research|wonder|共建议题~Community discussions
+dipper|galaxy|开源星系模块~Galaxy module
+dipper|mcp|面向智能体的数据~Data for agents
+aios|oss|通识课系列~Literacy courses
+aios|all|AI 学习与普惠~Access to AI education
+aios|primer|通识学习~General education
+aios|future|人与技术~People and technology
+primer|lecture|同一读本的两条路径~Two editions
+primer|book|开源研究方法~Research methods
+primer|oss|开源入门~Foundations
+primer|standards|开源治理~Governance
+lecture|cosd|产业实践~Industry practice
+gosd|cosd|全球与中国视角~Global and China perspectives
+gosd|annual|年度观察~Annual perspectives
+gosd|all|全球发展议题~Global development
+all|share|开发者成长~Developer growth
+all|wonder|社区共建~Open participation
+all|future|AI 与社会~AI and society
+tags|galaxy|梳理项目关系~Exploring projects
+crx|paper|社区协作观察~Community activity
+cosd|annual|中国开源实践~Open source in China
+hours|research|实证研究数据~Research data
+wonder|lecture|开放协作~Open collaboration

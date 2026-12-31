@@ -1,30 +1,55 @@
-<meta name="referrer" content="no-referrer"/>
+# X-lab AI · 开放实验室
 
-**<p align="center">X-lab! 👋</p>** 
-![xlab大图.png](https://cdn.nlark.com/yuque/0/2024/png/39023202/1717139608189-5890a1b6-9668-4409-bf3a-0465a26cfd7b.png#averageHue=%2342a860&clientId=ua356d4b6-9589-4&from=drop&id=ubdd08c71&originHeight=603&originWidth=1275&originalType=binary&ratio=2&rotation=0&showTitle=false&size=95701&status=done&style=none&taskId=ub93f1a38-d0ef-4f76-bcc1-5ee9fbf1c5d&title=)
+[中文首页](https://www.x-lab.info/) · [English](https://www.x-lab.info/en/) · [创新星图](https://www.x-lab.info/atlas/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
 
----
+这里维护 X-lab 的双语官网。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
-你好，这里是X-lab官网，X-lab开放实验室定位为一个开源研究与创新的开放群体，是一群由来自国内外著名高校、创业公司、部分互联网与IT企业的专家学者与工程师所构成，聚焦于开源软件产业开放式创新的共同体。
-本文旨在帮助你如何共同参与 X-lab 开放实验室网站的建设。如果有好的想法或创意，欢迎提出你的 issue。另外如果想要帮忙改进现有的文档，你可以直接提出 pr 。下面我将介绍参与贡献的具体方法。
-# 贡献方式
-因为本网站采用的是基于 mkdocs 这一框架，所以网站的网页内容是基于网站建设者提供的 MarkDown 文档来生成的。所以对于网页内容的贡献通常是对其背后 MarkDown 文件的修改。
-下面将针对添加内容和修改内容两种情况进行介绍。
-## 修改内容
-我们建议你将网站仓库 fork 到自己的仓库列表内进行修改。修改方式如下：
+## 参与编辑
 
-1. 选择分支为 main 分支。
-2. 进入 docs 文件夹。
-3. 根据你想修改的内容在对应文件夹下查找。英文版本的文档在 en 文件夹下，中文版本在 zh 文件夹下。
-4. 修改后提交 pr 等待 reviewer 审核通过即可完成修改。
-## 增加内容
-我们仍然建议你将网站仓库 fork 到自己的仓库列表内进行内容的增添。方式如下：
+向 `main` 提交 PR，附原始记录、日期和中英文简介。对涉及个人的信息，请先取得本人同意。未正式发布的报告与书稿请标注实际版本。新增项目时请注明实验室、社区或合作伙伴的角色。
 
-1. 选择分支为 main 分支。
-2. 进入 docs 文件夹。
-3. 根据不同的类别选择你想要增加的内容，这里以 Blog 举例。如果你想将你的 Blog 分享在我们的官网上，你可以在 en 与 zh 的 blog 文件夹分别上传你的 blog 的英文版本与中文版本。如果只提供一个版本，我们建议你提供英文版本，因为我们希望全世界的开源同好们能够更广泛的参与我们的活动。需要说明的是一般情况下，en 与 zh 的文件目录结构是一致的。
-4. 为了将你上传的文章成功的被生成网页，你需要找到 main 分支根目录下的 mkdocs.yml 文件，将文件以如下方式导入
-```python
-- "doc_name" : doc Directory
+| 想更新的内容 | 文件 | 做法 |
+| --- | --- | --- |
+| 项目、论文、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和星图。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |
+| 星图连线 | [links.psv](portal/data/links.psv) | 写入两个已有 ID 和一条可解释的关系。每对只写一次，页面可双向探索 |
+| 动态 | [news.psv](portal/data/news.psv) | 最新在前，填写事件日期、标题和对应项目 ID |
+| 十年历程与故事 | [history.psv](portal/data/history.psv) · [stories.psv](portal/data/stories.psv) | 每条附一手出处。保留旧锚点，区分历史事实与未来邀请 |
+| 组会与人员 | [activities.psv](portal/data/activities.psv) · [roster.txt](portal/data/roster.txt) | 组会链接到公开记录。2024 年历史名录按原分组保留，新增名录请单独标明日期 |
+| Ask X-lab | [answers.psv](portal/data/answers.psv) | 问题、简短回答、站内目标、关键词。搜索索引在构建时生成，查询在浏览器内完成 |
+
+`.psv` 使用 UTF-8，每行一条记录，列之间用 `|`，同一列的中文和英文用 `~` 隔开。相同的内容只写一遍。行首 `#` 是注释。编辑时参考相邻记录。
+
+## 本地预览和检查
+
+使用 Python 3.10 或更新版本，在仓库根目录执行下列命令。
+
+```sh
+python3 -m pip install "mkdocs==1.6.1"
+python3 -m mkdocs build --strict
+python3 portal/check.py
+python3 -m http.server 8000 --directory site
 ```
-![贡献示例图.png](https://cdn.nlark.com/yuque/0/2024/png/39023202/1717143452400-8c459fbe-3d21-40ed-9ed6-23f20af83466.png#averageHue=%23111111&clientId=u1a29891f-3cb5-4&from=paste&height=226&id=u362de96f&originHeight=451&originWidth=2261&originalType=binary&ratio=2&rotation=0&showTitle=false&size=138948&status=done&style=none&taskId=u16fc07f3-3ad9-493f-90f1-d8bd533d2d7&title=&width=1130.5)
+
+从 [本地首页](http://localhost:8000/) 和 [English](http://localhost:8000/en/) 开始预览。构建后检查栏目、旧地址、资源引用、搜索结果、页面锚点、星图关系、站点地图和自定义域名。提交前请试用移动端菜单、语言切换、键盘搜索和深浅色模式。
+
+- [portal/build.py](portal/build.py) 是 MkDocs 的构建钩子，读取双语内容并输出静态 HTML、索引、旧地址跳转和站点地图。
+- [portal/theme](portal/theme) 维护页面和共用组件。[web/assets](web/assets) 存放本地样式、脚本、插图和 [X-lab AI 品牌资源](https://github.com/X-lab2017/xlab-ai-brand)。
+- [web/CNAME](web/CNAME) 保留现有域名。站内路径以域名根目录为起点。
+
+## 更新协作数据
+
+[数说 X-lab](https://www.x-lab.info/numbers/) 使用 [可审阅的汇总快照](portal/activity.json)。需要更新时，在可以访问 GitHub API 的环境中运行下列命令，将截止时间替换为实际采用的 UTC 时间。
+
+```sh
+python3 portal/refresh.py --until 2026-12-31T14:30:00Z
+python3 -m mkdocs build --strict
+python3 portal/check.py
+```
+
+脚本支持从环境读取 `GITHUB_TOKEN`。按创建时间读取 12 个公开仓库的 Issue 和 PR，按 GitHub User 账号去重，只保存分年、分仓库和跨仓库的汇总数。评论、评审、直接提交等未计入。历史记录的编辑、迁移和账号变化可能导致重算结果不同。提交前复核范围与截止时间，勿提交访问令牌、账户清单或原始响应。
+
+## 发布与历史
+
+[现有构建流程](.github/workflows/ci.yml) 在 `main` 推送后运行 MkDocs，输出到 `gh-pages`。发布后核对 [Actions](https://github.com/X-lab2017/X-lab2017.github.io/actions)、中英文首页、原有子站和旧站地址。需要回退时，可在 `main` 上还原相关提交并重新构建。
+
+旧网站的 [docs](docs) 与 [overrides](overrides) 保留供查考。[2024 年原始站点源码](https://github.com/X-lab2017/X-lab2017.github.io/tree/6ff125ccb46a24c362a98dfb87e54b0c2c65a587) 记录了当时的导航与名录。

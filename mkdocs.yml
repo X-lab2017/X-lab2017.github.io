@@ -1,60 +1,11 @@
-site_name: Xlab
-nav:
-  - Home:
-      - "Xlab_Home": Home/index.md
-      - "About us": Home/about.md
-      - "news&events":
-          - "news": Home/news/news.md
-          - "events": Home/events/events.md
-  - Achievements:
-      - Achievements/achievements.md
-      - "Publications":
-          - "Publications": Achievements/publications/publications.md
-      - "Industrial impact":
-          - "Industrial impact": Achievements/industrial_impact/industrial_impact.md
-  - Project&Governance:
-      - Project&Governance/projects/projects.md
-      - "Opendigger": Project&Governance/projects/opendigger README.md
-      - "Hypercrx": Project&Governance/projects/hypercrx README.md
-      - "Governance":
-          - "Governance": Project&Governance/governance/standards.md
-  - Members:
-      - Members/members.md
-      - "Blog":
-          - "Knowledge unit": Members/blog/Using knowledge units of programming languages to_recommend reviewers for pull requests_ an empirical study.md
-
+site_name: X-lab AI · 开放实验室
+site_url: https://www.x-lab.info/
+docs_dir: web
+site_dir: site
 theme:
-  name: material
-  custom_dir: overrides
-  language: en
-  features:
-    - navigation.instant # 无需完全重新加载
-    - navigation.instant.progress # 网页进度条 400ms后显示
-    - navigation.tabs # 头顶式分页
-    - navigation.sections # 侧边栏文章以二级导航格式显示
-    - navigation.path # 显示文章路径
-    - toc.follow # 侧边栏目录跟随
-    - toc.integrate # 侧边栏目录整合
-    - navigation.top # 返回顶部
-    - header.autohide # 标题自动隐藏
+  name: null
+  custom_dir: portal/theme
+  static_templates: []
+plugins: []
+hooks: [portal/build.py]
 
-# extra:
-#   alternate:
-#     - name: English
-#       link: /xlab-github-home-en/
-#       lang: en
-#     - name: 中文
-#       link: /xlab-github-home-zh/
-#       lang: zh
-
-plugins:
-  - i18n:
-      docs_structure: folder
-      languages:
-        - locale: en
-          default: true
-          name: English
-          build: true
-        - locale: zh
-          name: 中文
-          build: true

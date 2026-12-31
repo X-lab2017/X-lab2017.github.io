@@ -1,0 +1,10 @@
+{% macro icon(name,size=20) -%}<svg width="{{size}}" height="{{size}}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+{% if name=='github' %}<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.11-.29-.51-1.46.11-3.04 0 0 .97-.3 3.16 1.18a11.06 11.06 0 0 1 5.76 0c2.19-1.48 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14l-.01 3.15c0 .31.21.66.8.54A11.5 11.5 0 0 0 12 .8Z"/>
+{% elif name=='atlas' %}<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10.8" ry="4.5" transform="rotate(-38 12 12)"/><ellipse cx="12" cy="12" rx="10.8" ry="4.5" transform="rotate(42 12 12)"/>
+{% elif name=='find' %}<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+{% elif name=='time' %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+{% elif name=='sun' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+{% elif name=='news' %}<path d="M3 9h5l12-5v15L8 14H3zM8 9v5m-3 0 2 6h4l-2-5"/>
+{% elif name=='globe' %}<circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.5" ry="9.7"/><path d="M3 12h18"/>
+{% else %}<path d="{{{'right':'M4 12h16m-7-7 7 7-7 7','left':'M20 12H4l7 7m-7-7 7-7','out':'M5 19 19 5H6m13 0v13','moon':'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z','close':'M5 5l14 14M5 19 19 5','menu':'M3 6h18M3 12h18M3 18h18','pause':'M8 5v14M16 5v14','play':'M7 4v16l12-8Z','expand':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6','prev':'m15 5-7 7 7 7','next':'m9 5 7 7-7 7','down':'M5 9l7 7 7-7','up':'M12 20V4m-7 7 7-7 7 7','plus':'M12 4v16M4 12h16','book':'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14','rotate':'M4 5v6h6M4 11a8.4 8.4 0 1 1 2 7'}[name]}}"/>
+{% endif %}</svg>{%- endmacro %}

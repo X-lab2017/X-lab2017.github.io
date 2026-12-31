@@ -1,0 +1,344 @@
+{
+  "until": "2026-12-31T14:30:00Z",
+  "issues": 1234,
+  "prs": 1195,
+  "accounts": 247,
+  "multi": 39,
+  "years": [
+    {
+      "year": 2020,
+      "first": 17,
+      "issues": 38,
+      "prs": 58,
+      "accounts": 17
+    },
+    {
+      "year": 2021,
+      "first": 19,
+      "issues": 95,
+      "prs": 77,
+      "accounts": 28
+    },
+    {
+      "year": 2022,
+      "first": 37,
+      "issues": 325,
+      "prs": 246,
+      "accounts": 50
+    },
+    {
+      "year": 2023,
+      "first": 103,
+      "issues": 384,
+      "prs": 395,
+      "accounts": 124
+    },
+    {
+      "year": 2024,
+      "first": 48,
+      "issues": 269,
+      "prs": 222,
+      "accounts": 70
+    },
+    {
+      "year": 2025,
+      "first": 15,
+      "issues": 72,
+      "prs": 79,
+      "accounts": 35
+    },
+    {
+      "year": 2026,
+      "first": 8,
+      "issues": 51,
+      "prs": 118,
+      "accounts": 14
+    }
+  ],
+  "repos": [
+    {
+      "name": "open-digger",
+      "issues": 525,
+      "prs": 674,
+      "accounts": 125
+    },
+    {
+      "name": "open-wonderland",
+      "issues": 227,
+      "prs": 33,
+      "accounts": 22
+    },
+    {
+      "name": "open-research",
+      "issues": 240,
+      "prs": 107,
+      "accounts": 43
+    },
+    {
+      "name": "open-perf",
+      "issues": 45,
+      "prs": 36,
+      "accounts": 19
+    },
+    {
+      "name": "open-galaxy",
+      "issues": 12,
+      "prs": 26,
+      "accounts": 4
+    },
+    {
+      "name": "open-dipper",
+      "issues": 26,
+      "prs": 34,
+      "accounts": 1
+    },
+    {
+      "name": "open-digger-website",
+      "issues": 27,
+      "prs": 104,
+      "accounts": 10
+    },
+    {
+      "name": "oss101",
+      "issues": 126,
+      "prs": 178,
+      "accounts": 95
+    },
+    {
+      "name": "AIOS101",
+      "issues": 1,
+      "prs": 1,
+      "accounts": 1
+    },
+    {
+      "name": "ai-for-all",
+      "issues": 4,
+      "prs": 1,
+      "accounts": 1
+    },
+    {
+      "name": "open-source-evaluatology",
+      "issues": 0,
+      "prs": 0,
+      "accounts": 0
+    },
+    {
+      "name": "openrank-neo4j-gds",
+      "issues": 1,
+      "prs": 1,
+      "accounts": 2
+    }
+  ],
+  "links": [
+    {
+      "a": "open-digger",
+      "b": "open-research",
+      "shared": 26
+    },
+    {
+      "a": "open-research",
+      "b": "open-wonderland",
+      "shared": 16
+    },
+    {
+      "a": "open-digger",
+      "b": "open-wonderland",
+      "shared": 14
+    },
+    {
+      "a": "open-digger",
+      "b": "oss101",
+      "shared": 12
+    },
+    {
+      "a": "open-research",
+      "b": "oss101",
+      "shared": 8
+    },
+    {
+      "a": "open-digger",
+      "b": "open-digger-website",
+      "shared": 6
+    },
+    {
+      "a": "open-digger-website",
+      "b": "open-research",
+      "shared": 6
+    },
+    {
+      "a": "open-perf",
+      "b": "open-research",
+      "shared": 6
+    },
+    {
+      "a": "open-wonderland",
+      "b": "oss101",
+      "shared": 6
+    },
+    {
+      "a": "open-digger",
+      "b": "open-perf",
+      "shared": 5
+    },
+    {
+      "a": "open-digger",
+      "b": "open-galaxy",
+      "shared": 4
+    },
+    {
+      "a": "open-digger-website",
+      "b": "open-wonderland",
+      "shared": 4
+    },
+    {
+      "a": "open-perf",
+      "b": "open-wonderland",
+      "shared": 4
+    },
+    {
+      "a": "open-digger-website",
+      "b": "open-galaxy",
+      "shared": 2
+    },
+    {
+      "a": "open-galaxy",
+      "b": "open-research",
+      "shared": 2
+    },
+    {
+      "a": "open-galaxy",
+      "b": "open-wonderland",
+      "shared": 2
+    },
+    {
+      "a": "open-perf",
+      "b": "oss101",
+      "shared": 2
+    },
+    {
+      "a": "AIOS101",
+      "b": "ai-for-all",
+      "shared": 1
+    },
+    {
+      "a": "AIOS101",
+      "b": "open-digger",
+      "shared": 1
+    },
+    {
+      "a": "AIOS101",
+      "b": "open-dipper",
+      "shared": 1
+    },
+    {
+      "a": "AIOS101",
+      "b": "open-perf",
+      "shared": 1
+    },
+    {
+      "a": "AIOS101",
+      "b": "open-research",
+      "shared": 1
+    },
+    {
+      "a": "AIOS101",
+      "b": "open-wonderland",
+      "shared": 1
+    },
+    {
+      "a": "AIOS101",
+      "b": "oss101",
+      "shared": 1
+    },
+    {
+      "a": "ai-for-all",
+      "b": "open-digger",
+      "shared": 1
+    },
+    {
+      "a": "ai-for-all",
+      "b": "open-dipper",
+      "shared": 1
+    },
+    {
+      "a": "ai-for-all",
+      "b": "open-perf",
+      "shared": 1
+    },
+    {
+      "a": "ai-for-all",
+      "b": "open-research",
+      "shared": 1
+    },
+    {
+      "a": "ai-for-all",
+      "b": "open-wonderland",
+      "shared": 1
+    },
+    {
+      "a": "ai-for-all",
+      "b": "oss101",
+      "shared": 1
+    },
+    {
+      "a": "open-digger",
+      "b": "open-dipper",
+      "shared": 1
+    },
+    {
+      "a": "open-digger",
+      "b": "openrank-neo4j-gds",
+      "shared": 1
+    },
+    {
+      "a": "open-digger-website",
+      "b": "open-perf",
+      "shared": 1
+    },
+    {
+      "a": "open-digger-website",
+      "b": "openrank-neo4j-gds",
+      "shared": 1
+    },
+    {
+      "a": "open-digger-website",
+      "b": "oss101",
+      "shared": 1
+    },
+    {
+      "a": "open-dipper",
+      "b": "open-perf",
+      "shared": 1
+    },
+    {
+      "a": "open-dipper",
+      "b": "open-research",
+      "shared": 1
+    },
+    {
+      "a": "open-dipper",
+      "b": "open-wonderland",
+      "shared": 1
+    },
+    {
+      "a": "open-dipper",
+      "b": "oss101",
+      "shared": 1
+    },
+    {
+      "a": "open-galaxy",
+      "b": "openrank-neo4j-gds",
+      "shared": 1
+    },
+    {
+      "a": "open-research",
+      "b": "openrank-neo4j-gds",
+      "shared": 1
+    },
+    {
+      "a": "open-wonderland",
+      "b": "openrank-neo4j-gds",
+      "shared": 1
+    }
+  ]
+}
