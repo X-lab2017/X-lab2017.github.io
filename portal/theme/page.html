@@ -17,6 +17,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 {% set heading=t('X-lab 开放实验室~X-lab Open Laboratory') if key=='home' else (declaration.title+' · '+T[key] if key=='neo-lab' else T[key]) %}
+{% if key=='impact' %}{% set heading=t('谁在我们的工作上继续创新？~Who builds on our work?')+' · '+T.impact %}{% endif %}
 <title>{{heading}} | X-lab AI</title>
 <meta name="description" content="{{description}}">
 {% if key!='404' %}
@@ -24,13 +25,14 @@
 <link rel="alternate" hreflang="x-default" href="{{home+url(key,not en)}}">
 <link rel="alternate" hreflang="zh-CN" href="{{home+url(key,en)}}"><link rel="alternate" hreflang="en" href="{{home+url(key,not en)}}">
 <link rel="alternate" type="text/markdown" href="{{home+url(key)}}index.md">
+{% if key=='impact' %}<link rel="alternate" type="application/atom+xml" title="X-lab Impact" href="{{home+impact_feed}}">{% endif %}
 <link rel="describedby" type="text/plain" href="{{home}}/llms.txt">
 <link rel="describedby" type="application/json" href="{{home}}/data/index.json">
 {% if collection %}<link rel="alternate" type="application/json" href="{{home}}/data/{{lang}}/{{collection}}.json">{% endif %}
 <script type="application/ld+json">{{schema|tojson}}</script>
 <meta property="og:url" content="{{home+url(key)}}"><meta property="og:title" content="{{heading}}"><meta property="og:type" content="{{'article' if key=='neo-lab' else 'website'}}"><meta property="og:description" content="{{description}}">
-{% set cover=('anniversary' if key=='neo-lab' else 'xlab')+'-'+lang+'.jpg' %}
-{% set cover_alt=declaration.title+' · '+declaration.line if key=='neo-lab' else t('X-lab 开放实验室 · 一个人的创造，如何成为更多人的起点？~X-lab Open Laboratory · How does innovation build on itself?') %}
+{% set cover=('anniversary' if key=='neo-lab' else 'impact' if key=='impact' else 'xlab')+'-'+lang+'.jpg' %}
+{% set cover_alt=heading if key=='impact' else declaration.title+' · '+declaration.line if key=='neo-lab' else t('X-lab 开放实验室 · 一个人的创造，如何成为更多人的起点？~X-lab Open Laboratory · How does innovation build on itself?') %}
 <meta property="og:site_name" content="X-lab Open Laboratory">
 <meta property="og:locale" content="{{'en_GB' if en else 'zh_CN'}}"><meta property="og:locale:alternate" content="{{'zh_CN' if en else 'en_GB'}}">
 <meta property="og:image" content="{{home+asset(cover)}}"><meta property="og:image:alt" content="{{cover_alt}}">
@@ -41,6 +43,8 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('xlab-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="{{asset('design.css')}}">
 {% if key in ('home','atlas') %}<link rel="stylesheet" href="{{asset('atlas.css')}}"><script defer src="{{asset('map.js')}}"></script>{% endif %}
+{% if key in ('home','impact') %}<link rel="stylesheet" href="{{asset('impact.css')}}">{% endif %}
+{% if key=='impact' %}<script defer src="{{asset('impact.js')}}"></script>{% endif %}
 {% if key!='home' %}<link rel="stylesheet" href="{{asset('research.css')}}">{% endif %}
 {% if key in ['home','neo-lab','people'] %}<link rel="stylesheet" href="{{asset('decade.css')}}">{% endif %}
 <noscript><style>
@@ -67,13 +71,14 @@
 <main id="main">
 {% if key=='home' %}{% include 'home.html' %}
 {% elif key=='neo-lab' %}{% include 'declaration.html' %}
+{% elif key=='impact' %}{% include 'impact.html' %}
 {% else %}{% include 'section.html' %}{% endif %}
 </main>
 <footer><div class="wrap">
 <div class="foot-grid"><div><strong>{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</strong>
 <a href="mailto:wwang@dase.ecnu.edu.cn">wwang@dase.ecnu.edu.cn</a><a href="{{gh}}">GitHub {{ic('out',13)}}</a></div>
 {% for h,ls in [('研究与实践~Work','research publications projects insights impact'),('实验室~Laboratory','learn people will about join'),('十年与未来~Past and future','neo-lab decade stories news archive'),('资料与索引~Resources','atlas lineage numbers agents')] %}
-<div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}{% if loop.last and key!='404' %}<a href="{{url(key)}}index.md">{{t('本页 Markdown~Page Markdown')}}</a>{% endif %}</div>
+<div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}{% if loop.first %}<a href="{{url('impact#engagement')}}">{{t('社会服务与合作~Public service')}}</a>{% endif %}{% if loop.last and key!='404' %}<a href="{{url(key)}}index.md">{{t('本页 Markdown~Page Markdown')}}</a>{% endif %}</div>
 {% endfor %}</div>
 <div class="end"><span>© 2017–{{copyright_year}} X-lab</span><div>
 <a href="https://www.x-lab.info/xlab-ai-brand/">{{t('品牌~Brand')}}</a><a href="{{gh}}/X-lab2017.github.io/tree/main">{{t('网站源码~Source')}}</a>

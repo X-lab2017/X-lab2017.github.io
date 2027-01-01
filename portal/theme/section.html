@@ -1,25 +1,23 @@
 {% set navs={
 'learn':[('learn#undergraduate','本科生~Undergraduate'),('learn#graduate','研究生~Graduate'),('learn#platform','水杉在线~ShuiShan'),('learn#community','社区导师~Mentoring'),('learn#reading','教材与译著~Books'),('learn#open','开放课程~Open courses')],
-'impact':[('impact#public','公共事务~Public interest'),('impact#industry','产业合作~Industry'),('impact#programmes','研究课题~Programmes'),('impact#standards','治理标准~Standards'),('will#service','学术与行业任职~Professional service')],
 'will':[('will#position','学术简介~Profile'),('will#experience','教学与科研~Appointments'),('will#service','社会服务~Service'),('people','师生与校友~People')],
 'people':[('people#will','创始人~Founder'),('people#paths','学生成长~Students'),('people#coauthors','合作研究~Co-authors'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')],
 'about':[('neo-lab','十周年宣言~Declaration'),('decade','十年历程~Our decade'),('stories','实验室故事~Stories'),('news','实验室动态~News'),('numbers','数说 X-lab~In numbers'),('archive','档案~Archives')],
 'projects':[('atlas','主题索引~Topic index'),('numbers','数说 X-lab~In numbers'),('archive','早期项目~Archives')],
 'publications':[('insights','报告与洞察~Reports'),('learn#reading','教材与译著~Textbooks'),('impact#standards','治理标准~Standards'),('archive','研究档案~Archives')],
-'numbers':[('learn','人才培养~Education'),('impact','社会服务~Engagement'),('people','师生与校友~People')],
+'numbers':[('learn','人才培养~Education'),('impact','全球影响力~Impact'),('people','师生与校友~People')],
 'stories':[('stories#wuhan','公益协作~Civic action'),('stories#classroom','开源课堂~Classroom'),('stories#impact','贡献评价~Evaluation'),('stories#geneva','国际交流~International exchange'),('decade','十年历程~Timeline')],
 'join':[('join#international','国际合作~International research'),('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
 'archive':[('decade','十年历程~Timeline'),('stories','实验室故事~Stories'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')]
 } %}
-{% set tone = 1 if key in ['publications','insights','numbers','news','lineage'] else 2 if key in ['people','will','learn','stories','decade'] else 3 if key in ['join','agents','impact','projects'] else 0 %}
+{% set tone = 1 if key in ['publications','insights','numbers','news','lineage'] else 2 if key in ['people','will','learn','stories','decade'] else 3 if key in ['join','agents','projects'] else 0 %}
 <section class="pagehero tone-{{tone}}"><div class="wrap"><div>
-<h1>{{t('社会服务与产业合作~Public service and industry') if key=='impact' else (t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{description}}</p></div>
+<h1>{{(t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{description}}</p></div>
 {% if key!='atlas' %}<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="{{asset('margin-'+tone|string+'.svg')}}"></div>{% endif %}
 </div></section>
 {% if key in navs %}<div class="guidebar"><div class="wrap">{% for dest,tag in navs[key] %}<a href="{{url(dest)}}">{{t(tag)}}</a>{% endfor %}</div></div>{% endif %}
 <div class="wrap pagebody">
 {% if key=='will' %}{% include 'profile.html' %}
-{% elif key=='impact' %}{% include 'impact.html' %}
 {% elif key in ['publications','archive','lineage'] %}{% include "scholar.html" %}{% elif key=='projects' %}
 <div class="filters" aria-label="{{t('按类型筛选~Filter by area')}}"><button data-filter="all" aria-pressed="true">{{t('全部~All')}} · {{current|length}}</button>{% for g in groups %}<button data-filter="{{loop.index0}}" aria-pressed="false">{{g}}</button>{% endfor %}</div>
 <div class="cards" id="catalog">{% for i in current %}{{smallcard(i)}}{% endfor %}</div>

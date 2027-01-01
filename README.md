@@ -2,7 +2,9 @@
 
 **How does innovation build on itself?** At X-lab in Shanghai, we study how AI expands what one person can do and how open source lets others build on that work. Since 2017 we have brought students, researchers, industry partners and open source communities together around this question.
 
-[Website](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Publications](https://www.x-lab.info/en/publications/) · [Research atlas](https://www.x-lab.info/en/atlas/) · [Anniversary essay](https://www.x-lab.info/en/neo-lab/) · [International collaboration](https://www.x-lab.info/en/join/#international) · [Agent guide](https://www.x-lab.info/en/agents/)
+[Website](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Publications](https://www.x-lab.info/en/publications/) · [Impact](https://www.x-lab.info/en/impact/) · [Research atlas](https://www.x-lab.info/en/atlas/) · [Anniversary essay](https://www.x-lab.info/en/neo-lab/) · [International collaboration](https://www.x-lab.info/en/join/#international) · [Agent guide](https://www.x-lab.info/en/agents/)
+
+**[Who builds on our work?](https://www.x-lab.info/en/impact/)** Follow the evidence through other teams’ code, research, teaching and community records. [Suggest or correct a case](https://www.x-lab.info/en/impact/#share) · [Review process](portal/IMPACT.md) · [Case data](https://www.x-lab.info/data/en/impact.json) · [Atom](https://www.x-lab.info/data/en/impact.atom)
 
 To replicate a study, start with the paper and materials linked from its publication record. Download the [BibTeX collection](https://www.x-lab.info/data/en/papers.bib) or follow the [machine-readable index](https://www.x-lab.info/data/index.json). To suggest a correction, open a pull request with the original source, the date and a brief explanation. The public site is built from this branch with MkDocs.
 
@@ -10,7 +12,7 @@ To replicate a study, start with the paper and materials linked from its publica
 
 这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
-[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [社会服务](https://www.x-lab.info/impact/) · [师生与校友](https://www.x-lab.info/people/) · [王伟](https://www.x-lab.info/will/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
+[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [全球影响力](https://www.x-lab.info/impact/) · [社会服务](https://www.x-lab.info/impact/#engagement) · [师生与校友](https://www.x-lab.info/people/) · [王伟](https://www.x-lab.info/will/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
 
 ## 网站内容
 
@@ -38,6 +40,7 @@ To replicate a study, start with the paper and materials linked from its publica
 
 | 想更新的内容 | 文件 | 做法 |
 | --- | --- | --- |
+| 全球影响力 | [案例记录](portal/data/impact.json) · [核查流程](portal/IMPACT.md) | 以使用者的公开材料说明谁在何时做了什么，保留适用范围、变化和更正。可用 [检索工具](portal/review_impact.py) 生成待核查清单 |
 | 十周年宣言 | [中文](portal/data/neo-lab.zh.md) · [English](portal/data/neo-lab.en.md) | 中英文共用六个分节锚点。段落间以空行分隔，保留二级标题前的注释与原始链接 |
 | 栏目简介 | [summaries.psv](portal/data/summaries.psv) | 用一两句话说明页面回答的问题，同时用于页面描述、检索和结构化目录 |
 | 课程与阅读 | [courses.psv](portal/data/courses.psv) · [readings.psv](portal/data/readings.psv) | 课程区分本科和研究生，注明往期材料或延伸阅读。译著保留译者归属 |
@@ -59,7 +62,7 @@ To replicate a study, start with the paper and materials linked from its publica
 
 [双语目录](https://www.x-lab.info/llms.txt) 和 [JSON 目录](https://www.x-lab.info/data/index.json) 支持按语言、页面或专题读取资料。每个主要页面提供静态 HTML、同目录的 `index.md` 和 JSON-LD。Markdown 的 SHA-256 摘要可用于判断内容是否变化。主站以外的项目另行发布。
 
-构建时，[siteexports.py](portal/siteexports.py) 从页面正文和相同的数据源生成目录、Markdown 及中英两份专题记录。编辑者只需维护原始材料。论文、研究议程、项目、课程和动态保留跨语言一致的 ID，`cite_url` 指向站内条目，`source_url` 指向可用的原始资料。引用前核对论文出处、报告版本、统计窗口与项目归属。更新 ModelRank 示例时请同时核对原论文、图注、结构化样本字段和测试。
+构建时，[siteexports.py](portal/siteexports.py) 从页面正文和相同的数据源生成目录、Markdown 及中英两份专题记录。编辑者只需维护原始材料。论文、研究议程、项目、课程、影响力案例和动态保留跨语言一致的 ID，`cite_url` 指向站内条目，`source_url` 指向可用的原始资料。引用前核对论文出处、报告版本、统计窗口与项目归属。更新 ModelRank 示例时请同时核对原论文、图注、结构化样本字段和测试。
 
 [检查脚本](portal/check.py) 校验页面、目录、散列值、结构化数据和记录锚点。选取一项真实任务复核，例如仅用 [中英文目录](https://www.x-lab.info/data/index.json) 找到 ModelRank 原文及复现材料，分清论文的累计分析图与单日示例图。
 
@@ -86,7 +89,7 @@ python3 -m http.server 8000 --directory site
 
 新增主题时请在 `BRANCHES` 的同一分支中添加 ID 和相应坐标，检查手机与桌面端点按范围，并在 `links.psv` 中记录一条有依据的关联。构建后检查两种语言的节点、连线与项目目录是否一致。
 
-站点和宣言的中英文分享封面由 [previews.py](portal/previews.py) 从本地构建结果截取。修改标题、图谱或标志后，可在有中文字体的环境中安装 `playwright` 和 Chromium，运行 `python3 portal/previews.py`，检查 `web/assets` 中四张 1200 × 630 的预览图并重新构建。日常发布直接使用仓库中的预览图。
+站点、十周年宣言和影响力案例的中英文分享封面由 [previews.py](portal/previews.py) 从本地构建结果截取。修改标题、图谱或标志后，可在有中文字体的环境中安装 `playwright` 和 Chromium，运行 `python3 portal/previews.py`，检查 `web/assets` 中六张 1200 × 630 的预览图并重新构建。日常发布直接使用仓库中的预览图。
 
 ## 专题研究图与数据来源
 

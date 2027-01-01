@@ -94,7 +94,7 @@ def check_exports(pages, locs):
             language='zh-CN' if lang=='zh' else 'en'
             assert f'<html lang="{language}">' in content
             cover=content.split('property="og:image" content="',1)[1].split('"',1)[0]
-            stem='anniversary' if key=='neo-lab' else 'xlab'
+            stem='anniversary' if key=='neo-lab' else 'impact' if key=='impact' else 'xlab'
             assert resolve(cover).name==f'{stem}-{lang}.jpg'
             for code,version in [('x-default',en),('en',en),('zh-CN',zh)]:
                 other=version['pages'][key]['url']
@@ -145,10 +145,24 @@ def check_exports(pages, locs):
                     if 'doi' in rec: assert rec['doi'] in bib
                 else:
                     assert 'bibtex_url' not in rec
+                if name=='impact':
+                    html=read(info['page'])
+                    assert rec['source_url']==rec['sources'][0]['url']
+                    assert rec['limit'] and rec['observation'] and rec['reviewed']>=rec['updated']
+                    assert all(s['url'] in read(info['page']+'index.md') for s in rec['sources'])
+                    assert rec['cite_url'] in read(info['page']+'index.md')
+                    assert rec['cite_url'] in html
+                    resolve(rec['related_url'])
                 if name=='research':
                     assert rec['status']=='research_agenda'
                 if name=='projects':
                     assert rec['scope'] in ('archive','current')
+            if name=='impact':
+                feed=ET.fromstring(read(info['feed_url']))
+                assert [e.text for e in feed.findall('{*}entry/{*}id')]==[
+                    r['cite_url'] for r in sorted(entries.values(),key=lambda x:x['updated'],reverse=True)]
+                assert info['url'] in guide and info['feed_url'] in read(info['page'])
+                assert {'public','industry','standards','collaborations','programmes'}<=pages[resolve(info['page'])].ids
             if name=='publications':
                 papers=[r for r in entries.values() if r.get('kind')=='paper']
                 collection=read(host+'/data/'+lang+'/papers.bib')
@@ -163,7 +177,7 @@ def check_exports(pages, locs):
                 assert '721,364' in model['description']
                 assert '5,777' in read(edition['pages']['lineage']['markdown'])
                 assert entries['cosd26']['status']=='review_draft'
-        assert set(ids)=={'publications','projects','news','courses','research'}
+        assert set(ids)=={'publications','projects','news','courses','research','impact'}
         keys[lang]=ids
     assert keys['zh']==keys['en']
     assert set(locs)==seen

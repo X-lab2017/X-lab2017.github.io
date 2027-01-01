@@ -2,16 +2,16 @@
 import json, pathlib, shutil, hashlib
 from datetime import datetime, timezone, timedelta
 if __package__ == 'portal':
-    from . import siteexports as exports, plates
+    from . import siteexports as exports, plates, impact
 else:
-    import siteexports as exports, plates
+    import siteexports as exports, plates, impact
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
 GH="https://github.com/X-lab2017"
 PAGES={
  'home':'首页~Home','research':'研究方向~Research','publications':'学术成果~Publications','projects':'数据与项目~Projects','insights':'报告与洞察~Insights',
- 'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'社会服务~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
+ 'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'全球影响力~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
  'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'研究图谱~Research atlas',
  'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide','404':'页面未找到~Page not found'}
@@ -31,7 +31,7 @@ def build(dest):
     stats=json.loads((ROOT/'activity.json').read_text(encoding='utf-8'))
     cutoff=datetime.fromisoformat(stats['until'].replace('Z','+00:00'))
     stamp=cutoff.astimezone(timezone(timedelta(hours=8))).strftime('%Y 年 %m 月 %d 日 %H:%M（北京时间）~') + cutoff.strftime('%d %b %Y, %H:%M UTC')
-    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py'])).hexdigest()[:10]
+    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py'])).hexdigest()[:10]
     people=[]
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()
@@ -48,6 +48,7 @@ def build(dest):
     assert [a[2] for a in figure['hubs']]==[227,123,118,94,81,66]
     urls=[]
     editions={}
+    cases = impact.read_cases()
     for lang in ['en','zh']:
         en=lang=='en'
         def t(s):
@@ -109,7 +110,9 @@ def build(dest):
                   hubs=figure['hubs'],pubs=pubs,agenda=agenda,labels=labels,current=current,archive=archive,repo_info=by_name,inventory=inventory,cohorts=cohorts,independent=independent,
                   roster=people,activity=activity,stories=stories,version=ver,asset=local,target=target,links=items('links'))
         args.update(topics=exports.TOPICS,declaration=manifesto,names_zh=names_zh)
+        args.update(impact.edition(cases, lang, t, url, HOST))
         records=exports.records(args)
+        impact.feed(dest, HOST, lang, records['impact'], put)
         args['news_records']=records['news']
         args['citations']=exports.write_citations(dest,lang,records['publications'],put)
         args.update(graph=plates.graph(data,args['links']),positions=plates.points())
@@ -137,6 +140,9 @@ def build(dest):
         for item in agenda: index_item(item['topic'],item['q'],'research#'+item['id'],titles['research'],item['how'])
         for key in list(titles)[1:-1]:
             index_item(titles[key],summaries[key],key,t('栏目~Section'),PAGES[key])
+        for case in records['impact']:
+            index_item(case['subject'], case['observation'], 'impact#'+case['id'], titles['impact'],
+                       ' '.join([case['work'],case['evidence'],case['category_label'],case['period'],case['id']]))
         for chapter in manifesto['sections']:
             index_item(chapter['title'],manifesto['line'],'neo-lab#'+chapter['id'],titles['neo-lab'], '2037')
 

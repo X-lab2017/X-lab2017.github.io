@@ -1,0 +1,24 @@
+<svg class="imprint" viewBox="0 0 360 300" fill="none" aria-hidden="true" preserveAspectRatio="none">
+  <g stroke="var(--rule)" stroke-width=".7" opacity=".72">
+    <circle cx="145" cy="150" r="135" stroke-dasharray="1 4"/>
+    <circle cx="145" cy="150" r="101" stroke-dasharray="2 5"/>
+    <circle cx="145" cy="150" r="66" opacity=".42"/>
+    <path d="M4 150H340M145 0V300M60 50H349M60 250H349" stroke-dasharray="2 4"/>
+    {% for i in range(72) %}<path transform="rotate({{5*i}} 145 150)" d="M145 13v{{9 if i%6==0 else 4}}"/>{% endfor %}
+    {% for x,y in [(39,50),(39,250),(251,50),(251,250),(145,150)] %}<path d="M{{x-3}},{{y}}h6m-3 -3v6"/>{% endfor %}
+  </g>
+  {% for k in [3,2,1] %}
+    {% set d=k-2 %}
+    <g class="stream stream-{{k}}" stroke="currentColor">
+      {% for j in range(-19,20) %}
+        <path d="M14 {{150+j*0.36}}
+         C68 {{150+j*0.5}},73 {{150-d*165+j*2}},153 {{150-d*53+j*1.2}}
+         S228 {{150+d*100+j*1.25}},341 {{150+d*100}}" stroke-width="{{1.4 if j==-19 or j==19 else 0.85}}" opacity="{{0.9 if j in [-19,19] else 0.68}}"/>
+      {% endfor %}
+      <circle cx="341" cy="{{150+d*100}}" r="8" fill="var(--paper)"/>
+      <circle cx="341" cy="{{150+d*100}}" r="3.5" fill="currentColor"/>
+    </g>
+  {% endfor %}
+  <circle cx="14" cy="150" r="10" stroke="var(--blue)" fill="var(--paper)"/>
+  <circle cx="14" cy="150" r="5" fill="var(--blue)"/>
+</svg>

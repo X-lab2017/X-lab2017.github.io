@@ -27,6 +27,10 @@ body > :not(.share), .cover-links, .abstract, figcaption, .map-label, .date {dis
 .share.essay-cover h1:lang(en) {font-size:66px}
 .share.essay-cover .guiding {font-size:25px}
 .share .engraved-mark {width:100%}
+.share.impact-cover {grid-template-columns:43% 55%;gap:2%;background:linear-gradient(95deg,var(--bg),var(--wash))}
+.share.impact-cover .identity h1:lang(en) {font-size:75px}
+.share.impact-cover .pair {display:none}
+.share.impact-cover .imprint-labels i {display:none}
 """
 
 def local(route):
@@ -37,14 +41,14 @@ def local(route):
         return route.abort()
     route.fulfill(path=file)
 
-def capture(browser, lang, path, essay):
+def capture(browser, lang, path, essay, impact=False):
     page=browser.new_page(viewport=SIZE, reduced_motion='reduce',
                           color_scheme='dark' if essay else 'light')
     page.route('**/*',local)
     page.goto('https://www.x-lab.info/'+path)
     page.add_style_tag(content=STYLE)
-    page.evaluate("""essay => {
-        const cover=document.querySelector(essay?'.essay-cover':'.opening');
+    page.evaluate("""([essay, impact]) => {
+        const cover=document.querySelector(impact ? '.impact-cover' : essay ? '.essay-cover' : '.opening');
         const panel=cover.querySelector('.wrap');
         if(essay){
             const label=document.createElement('p');
@@ -59,20 +63,23 @@ def capture(browser, lang, path, essay):
         domain.textContent=essay?'2017 – 2027   /   www.x-lab.info':'www.x-lab.info';
         cover.append(document.querySelector('.logo'),domain);
         document.body.replaceChildren(cover);
-    }""",essay)
+    }""",[essay,impact])
     page.evaluate('document.fonts.ready')
     page.evaluate('Promise.all([...document.images].map(i=>i.decode()))')
-    stem='anniversary' if essay else 'xlab'
+    stem='anniversary' if essay else 'impact' if impact else 'xlab'
     page.screenshot(path=ROOT/f'web/assets/{stem}-{lang}.jpg', type='jpeg', quality=93)
     page.close()
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--chromium',help='Optional path to an installed Chromium')
+    parser.add_argument('--impact-only',action='store_true',help='Refresh the Impact covers only')
     args=parser.parse_args()
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=args.chromium)
         for lang in ('en','zh'):
-            capture(browser,lang,'' if lang=='en' else 'zh/',False)
-            capture(browser,lang,'en/neo-lab/' if lang=='en' else 'neo-lab/',True)
+            capture(browser,lang,'en/impact/' if lang=='en' else 'impact/',False,impact=True)
+            if not args.impact_only:
+                capture(browser,lang,'' if lang=='en' else 'zh/',False)
+                capture(browser,lang,'en/neo-lab/' if lang=='en' else 'neo-lab/',True)
         browser.close()

@@ -12,9 +12,10 @@ TOPICS = {
     'research': '研究问题与设想~Questions and proposed studies',
     'projects': '项目与历史档案~Projects and archives',
     'courses': '本科与研究生课程~University courses',
+    'impact': '全球影响力案例~Impact case notes',
     'news': '实验室动态~News',
 }
-PAGES_FOR = dict(publications='publications', research='research', projects='projects', courses='learn', news='news')
+PAGES_FOR = dict(publications='publications', research='research', projects='projects', courses='learn', impact='impact', news='news')
 
 
 def declaration(source, host):
@@ -117,6 +118,7 @@ def records(ctx):
         slug=date+'-'+hashlib.sha256(address(source).replace('/en/','/').encode()).hexdigest()[:10]
         out['news'].append(dict(id=slug, date=date, title=name, source_url=address(source),
                                 cite_url=address('news#news-'+slug)))
+    out['impact'] = ctx['impact_cases']
     return out
 
 
@@ -142,6 +144,17 @@ def metadata(key, ctx, description, data):
             'datePublished':'2027-01-01', 'author':{'@id':orgid},'url':uri, 'inLanguage':main['inLanguage'],
             'abstract':description, 'hasPart':[{'@type':'WebPageElement','name':s['title'],'url':uri+'#'+s['id']}
                 for s in ctx['declaration']['sections']]}
+    elif key=='impact':
+        entries=[]
+        for case in data['impact']:
+            article={'@type':'Article', '@id':case['cite_url'], 'url':case['cite_url'],
+                     'headline':case['subject']+' · '+case['evidence'],
+                     'description':case['observation']+' '+case['limit'],
+                     'inLanguage':main['inLanguage'], 'dateModified':case['updated'],
+                     'author':{'@id':orgid}, 'citation':[s['url'] for s in case['sources']]}
+            entries.append({'@type':'ListItem','position':len(entries)+1,'item':article})
+        main.update({'@type':'CollectionPage', 'name':ctx['t']('谁在我们的工作上继续创新？~Who builds on our work?'),
+                     'mainEntity':{'@type':'ItemList','itemListElement':entries}})
     elif key in ('publications','learn'):
         entries=[]
         for record in data['publications' if key=='publications' else 'courses']:
@@ -195,6 +208,8 @@ class Reader(HTMLParser):
         elif tag=='thead': self.headers = 0
         elif tag=='th': self.headers += 1
         elif tag in ('br','div','dd','dt','figcaption','summary'): self.text.append('\n')
+        elif tag=='strong' and 'impact-subject' in a.get('class','').split(): self.text.append('\n\n### ')
+        elif tag=='span' and 'case-lead' in a.get('class','').split(): self.text.append('\n\n')
         elif tag in ('small','b','span','strong','time','code'): self.text.append(' ')
         elif tag=='img': self.text.append(a.get('alt',''))
 
@@ -256,6 +271,7 @@ def write_feeds(dest, host, editions, put):
         for name,entries in records.items():
             loc=f'data/{lang}/{name}.json'
             entry={'url':host+'/'+loc,'count':len(entries),'page':pages[PAGES_FOR[name]]['url']}
+            if name=='impact': entry['feed_url']=host+f'/data/{lang}/impact.atom'
             links['collections'][name]=entry
             dump(loc,dict(version=1,language=lang,collection=name,**entry,records=entries))
         put(dest/root/'llms-full.txt','\n---\n\n'.join(edition['texts']))
@@ -267,6 +283,7 @@ def write_feeds(dest, host, editions, put):
         '## Data and sources','',
         f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',
         f'- [Publications in English]({host}/data/en/publications.json) / [中文]({host}/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
+        f'- [Impact in English]({host}/data/en/impact.json) / [中文]({host}/data/zh/impact.json). Cite each dated observation with its limit and original sources. Records are cases, not a count of adopters.',
         f'- [Bibliography]({host}/data/en/papers.bib): BibTeX for papers only. Review drafts and research agendas are listed separately.',
         f'- [引用说明]({host}/agents/index.md): 论文、报告和数据样本的引用边界。',
         f'- [Citation guide]({host}/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.']
