@@ -364,3 +364,21 @@
 @media(max-width:860px){#lab .hero{flex-direction:column;align-items:start;gap:16px}#lab .hero .actions{gap:13px}#lab .tabs a.linkend{margin-left:0}}
 @media(max-width:620px){#lab {width:92%}#lab .hero .over{font-size:.76rem;letter-spacing:.075em}#lab .hero h1{font-size:2.2rem}#lab .entry{overflow-wrap:anywhere}#lab .feature img{height:155px}}
 @media print{#lab .hero .actions,#lab .filters,#lab .switch,#lab .tabs,#lab #draft-open{display:none}#lab .entry,#lab .newsrow{break-inside:avoid}}
+
+/* Public website totals and browser-local tools */
+#lab .webintro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:6%;align-items:center;padding:clamp(20px,3vw,40px)}
+#lab .webintro h2{margin:12px 0;font-size:clamp(1.5rem,2.5vw,2.05rem)}
+#lab .webintro small{display:block;margin-top:14px;color:var(--mute)}
+#lab .webintro .key{margin:0 0 10px}
+#lab .webintro .over,#lab .webstatus [role=status]{color:var(--mint)}
+#lab .webstatus{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+#lab .webstatus .actions{margin-top:12px}
+#lab .webbots{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+#lab .webtools{display:block;margin-top:24px}
+#lab .webtools summary{font-size:1rem;cursor:pointer}
+#lab .webpolicy .spaced p{font-size:.96rem;line-height:1.7}
+#lab #web-report hr{margin:16px 0;border:0;border-top:1px solid var(--rule)}
+#lab #web-report .mapbox .bar i{background:var(--mint)}
+@media(max-width:760px){
+ #lab .webintro,#lab .webbots{grid-template-columns:minmax(0,1fr);gap:16px}
+}

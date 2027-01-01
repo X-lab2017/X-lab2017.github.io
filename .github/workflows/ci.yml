@@ -32,6 +32,10 @@ jobs:
             mkdocs-material-
       - run: pip install mkdocs-material 
       - run: pip install mkdocs-static-i18n
+      - name: Check the website counter and refresh the privacy-filtered snapshot
+        run: |
+          python3 portal/test_traffic.py
+          python3 portal/traffic.py
       - name: Update public OpenDigger snapshots
         run: python3 portal/update_dashboard.py
       - name: Check both editions and public data before publishing

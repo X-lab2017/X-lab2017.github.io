@@ -32,7 +32,7 @@ def build(dest):
     stats=json.loads((ROOT/'activity.json').read_text(encoding='utf-8'))
     cutoff=datetime.fromisoformat(stats['until'].replace('Z','+00:00'))
     stamp=cutoff.astimezone(timezone(timedelta(hours=8))).strftime('%Y 年 %m 月 %d 日 %H:%M（北京时间）~') + cutoff.strftime('%d %b %Y, %H:%M UTC')
-    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py',ROOT/'bulletin.py'])).hexdigest()[:10]
+    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py',ROOT/'bulletin.py',ROOT/'traffic.py'])).hexdigest()[:10]
     people=[]
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()

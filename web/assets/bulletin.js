@@ -1,4 +1,4 @@
-/* Progressive enhancement for the server-rendered public archive. No remote requests. */
+/* Progressive enhancement for the server-rendered public archive. Website counts are requested separately on the live audience tab. */
 ;(() => {
 'use strict'
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v])), fmt=x=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:2})
@@ -26,9 +26,8 @@ const {summary:D, records}=JSON.parse($('#lab-records').textContent)
 const isNews=document.body.dataset.page==='news', zh=document.documentElement.lang!=='en'
 const t=(en,cn)=>zh?cn:en,L=x=>x?.[zh?1:0]||'',get=()=>records,url=x=>(zh?'/':'/en/')+x
 const urlData=name=>'/data/'+(zh?'zh':'en')+'/'+name
-const released=D.traffic?{rows:D.traffic,public:true}:null
 let tab=isNews?'news':'overview',mode='all',point='calgary',metric='openrank',count=24,selectedMonth=0
-let person=released?.rows[0].channel||'browser',period=28,traffic=released,heatZone=0
+let person='browser',period=28,traffic=null,heatZone=0
 let kind='all',topic='all',yr='all',query='',drafts=[],rawIndex=0
 const href=to=>to.startsWith('news')?url('news/')+(to.includes('/')?'#'+to.split('/')[1]:''):url('numbers/')+(to==='overview'?'':'#'+to)
 const goto=(id,txt,cl='textlink')=>`<a class="${cl}" href="${href(id)}">${txt}</a>`
@@ -74,6 +73,7 @@ function synchronize(){
    else a.removeAttribute('aria-current')
  }
  view()
+ if(tab==='audience')updateWebsite()
  if(isNews&&(hash.startsWith('news-')||hash==='archive-note')){
    document.getElementById(hash)?.scrollIntoView()
  }else if(isNews&&kind!=='all') $('.filters')?.scrollIntoView()
@@ -119,8 +119,8 @@ function overview(){
  <div class="grid equal">${calendar()}${box(t('OpenDigger coverage','OpenDigger 数据覆盖'),goto('digger',t('View all metrics','查看全部指标')),
   money(fmt(sum(D.od.code)),t('events','条事件'),t('Four code platforms · ','四个代码平台收录 · ')+stamp(D.od.code_at))+platforms())}</div>
  <div class="grid equal">${box(t('Who builds on our work?','谁在我们的工作上继续创新？'),goto('reuse',t('Case index','全部案例')),get().impact.slice(0,3).map(c=>`<a class="mini" href="${esc(c.cite_url.slice(web.length-1))}"><b>${esc(c.subject)}</b><p class="small">${esc(c.observation)}</p></a>`).join(''))}
- ${box(t('Website traffic','网站访问'),goto('audience',t('Explore','进入')),`<div class="spaced"><span class="badge">${released?t('Published aggregates','已发布汇总'):t('Awaiting verified data','待接入访问统计')}</span><h3>${t('When and where do readers find us?','读者何时、从哪里来到这里？')}</h3>
- <p>${t('Compare page views by time, region and section. AI agent requests have their own series.','按地区、时段和栏目观察阅读规律，单独统计智能体请求。')}</p>
+ ${box(t('Website traffic','网站访问'),goto('audience',t('Explore','进入')),`<div class="spaced"><span class="badge">${observed?.windows['28']?.total?fmt(observed.windows['28'].total)+t(' views · 28 days',' 次浏览 · 28 天'):t('Site counter','主站浏览统计')}</span><h3>${t('When and where do readers find us?','读者何时、从哪里来到这里？')}</h3>
+ <p>${t('Explore page loads by hour, country or region, section and language. Groups appear after ten observations.','按时段、国家或地区、栏目和语言观察阅读规律。各分组达到 10 次才公开。')}</p>
  <p class="small">${t('The map above shows research and events. Website audience data comes from a separate source.','上方地图标记成果使用地与活动地点。访问数据另行统计。')}</p>
  ${goto('audience',t('Explore audience data','查看访问分析'),'btn')}</div>`)}</div>`
 }
@@ -267,21 +267,136 @@ function parseTraffic(txt){
 const regionName=c=>c==='ZZ'?t('Unknown','未知地区'):new Intl.DisplayNames([zh?'zh-CN':'en'],{type:'region'}).of(c)
 const groupSum=(rows,k)=>{let result={};for(const r of rows)result[r[k]]=(result[r[k]]||0)+r.count;return Object.entries(result).sort((a,b)=>b[1]-a[1])}
 function importPanel(){
- return `<div class="rowGroup">${btn('demo',t('Explore simulated data','查看模拟数据'),'','solid')}${btn('import',t('Import local CSV','导入本地 CSV'))}${traffic&&!traffic.public?btn('clearTraffic',t('Clear','清除')):''}<input hidden aria-label="CSV" id="file" type="file" accept=".csv,text/csv" style="display:none"></div>
+ return `<div class="rowGroup">${btn('demo',t('Explore simulated data','查看模拟数据'),'','solid')}${btn('import',t('Import local CSV','导入本地 CSV'))}${traffic&&!traffic.public?btn('clearTraffic',t('Return to website figures','返回官网统计')):''}<input hidden aria-label="CSV" id="file" type="file" accept=".csv,text/csv" style="display:none"></div>
  <p id="err" class="gold small" role="status"></p><details class="backline" id="format"><summary>${t('CSV format and counting rules','CSV 模板与统计口径')}</summary><p class="small">${t('Use UTF-8 aggregate counts only, up to 5 MB. Each row is a UTC day, UTC hour, two-letter country code (ZZ for unknown), channel, section and count. Aggregate beforehand and exclude identifiers, query strings, IP addresses and complete user agents.','仅导入 5 MB 以内的 UTF-8 汇总表。每行依次为 UTC 日期、UTC 小时、地区两字母代码（未知用 ZZ）、流量类型、栏目和计数。请先汇总，去除识别码、查询参数、IP 与完整设备标识。')}</p><p class="small mono" style="overflow-wrap:anywhere">${csvHeader}<br>${Object.keys(channels).join(' / ')}<br>${Object.keys(sections).join(' / ')}</p><p class="small">${t('Use page views for browser, classified document requests for agent, bot and unknown. Exclude assets and operational probes. Export all hours including zeroes when coverage is complete.','browser 计页面浏览，agent、bot、unknown 分别计识别出的智能体、其他机器人和未分类的文档请求。排除静态资源与探活请求。完整采集的时段如实填写 0。')}</p><div class="actions backline">${btn('csv',t('Download sample CSV','下载模拟 CSV'))}</div></details>`
 }
+// The counter releases marginal totals only. Never reconstruct fictional combined records.
+let observed=D.web_views, feedState='snapshot', fetching=false
+const liveFeed=D.sources.web_views
+function validReport(d){
+ if(d?.schema!=='xlab-web-v1'||d.site!==web.slice(0,-1)||d.threshold!==10||d.timezone!=='UTC'||d.unit!=='pageviews'||!/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(d.as_of))return false
+ const end=Date.parse(d.as_of.slice(0,10))
+ if(!Number.isFinite(end)||!Number.isFinite(Date.parse(d.as_of))||d.as_of<(observed?.as_of||''))return false
+ const count=n=>Number.isSafeInteger(n)&&n>=10
+ for(const days of [7,28]){
+  const w=d.windows?.[days]
+  if(!w || w.from!==todayStr(end-(days-1)*86400000)||w.to!==todayStr(end)||!(w.total===null||count(w.total)))return false
+  const allowed={country:k=>/^[A-Z]{2}$/.test(k),section:k=>Object.hasOwn(sections,k),language:k=>['en','zh'].includes(k),automation:k=>['agent','bot'].includes(k),heat:k=>String(+k)===k&&Number.isInteger(+k)&&+k>=0&&+k<168,daily:k=>/^20\d\d-\d\d-\d\d$/.test(k)&&k>=w.from&&k<=w.to}
+  for(const [name,valid] of Object.entries(allowed)){
+   const group=w[name]
+   if(!group||typeof group!=='object'||Array.isArray(group)||Object.entries(group).some(([k,v])=>!valid(k)||!count(v)))return false
+   if(name!=='automation'&&sum(Object.values(group))>(w.total||0))return false
+  }
+ }
+ return (d.windows[7].total||0)<=(d.windows[28].total||0)
+}
+async function updateWebsite(explicit=false){
+ if(tab!=='audience'||traffic||fetching||location.origin!==web.slice(0,-1)||(!explicit&&window.xlabCount?.status().disabled))return
+ const request=new AbortController(),timer=setTimeout(()=>request.abort(),10000)
+ const b=host.querySelector('[data-a="refreshWeb"]')
+ if(b){b.disabled=true;b.textContent=t('Refreshing…','刷新中…')}
+ fetching=true
+ try{
+   const r=await fetch(liveFeed,{credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:request.signal})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(!validReport(data))throw Error()
+   observed=data
+   feedState='live'
+ }catch{feedState='failed'}
+ finally{
+   fetching=false
+   if(b){b.disabled=false;b.textContent=t('Refresh figures','刷新汇总')}
+   clearTimeout(timer)
+   if(tab==='audience'&&!traffic){
+     const zone=$('#web-report')
+     if(zone)zone.innerHTML=realReport()
+   }
+ }
+}
+function counterControl(){
+ const api=window.xlabCount
+ const info=api?.status()||{state:'local'}
+ const state={
+   waiting:t('Waiting for the page to be visible.','页面可见时才计数。'),
+   sending:t('Sending this page view…','正在发送本次页面计数…'),
+   received:t('This page load reached the counter.','计数服务已收到本次页面请求。'),
+   automated:t('Automated browser excluded.','已跳过自动化浏览器。'),
+   off:info.locked?t('Your browser’s privacy signal is on. Counting is disabled.','浏览器已发出隐私信号，当前停用统计。'):t('Counting is off for this browser.','此浏览器已停用统计。'),
+   next:t('Counting resumes on the next page load.','下次加载页面时恢复统计。'),
+   failed:t('This page load could not be confirmed.','未能确认本次请求是否送达。'),
+   checking:t('Checking the write path…','正在验证写入通道…'),
+   verified:t('Test write confirmed. No page view added.','测试写入成功，未增加浏览量。'),
+   checkFailed:t('Test could not be confirmed. Try again later.','暂时无法确认测试结果，可稍后重试。'),
+   local:t('Only the production website sends counts.','只有正式官网发送计数。')
+ }
+ return `<div class="webstatus"><p role="status" aria-live="polite">${state[info.state]}</p>${info.saved===false?'<p class="small">'+t('Browser storage is unavailable. This preference only lasts for this tab.','浏览器不允许保存偏好，本次选择仅在当前页面有效。')+'</p>':''}
+ <div class="actions">${api&&!info.locked?btn('privacy',info.disabled?t('Resume counting','恢复统计'):t('Opt out in this browser','停用此浏览器的统计')):''}
+ ${api&&!info.disabled?btn('probe',t('Test without counting','测试连接，不计浏览量'),'','textlink',info.state==='checking'||info.state==='sending'?'disabled':''):''}</div></div>`
+}
+function webPrivacy(){
+ return `<div class="grid equal webpolicy">${box(t('How we count','统计方法'),ext(liveFeed,t('Aggregate JSON','汇总 JSON')),
+ `<div class="spaced"><p>${t('One visible page load on the main English or Chinese site counts as one view. Changing tabs within the dashboard adds no views. A person can generate several views.','中英文主站页面加载并可见时计一次。切换看板标签不会重复计数，同一人可以产生多次浏览。')}</p>
+ <p class="small">${t('Coverage starts on 1 January 2027. Scripts may be blocked. Direct data downloads, separate project sites and clients without JavaScript are outside this measure. The two automation totals cover only recognised signatures running the script.','2027 年 1 月 1 日开始采集。脚本被拦截、直接下载数据、独立项目网站及未运行脚本的访问均不在统计范围内。自动访问只含运行脚本且可识别的请求。')}</p></div>`)}
+ ${box(t('Privacy controls','隐私设置'),'',`<div class="spaced"><p>${t('Our counter on ChatGPT Sites sends no tracking cookies. Your browser submits only the section and page language. The network supplies a coarse country or region. We keep separate totals, without IP addresses, full URLs or visitor IDs.','浏览器只上报栏目与页面语言。计数服务托管在 ChatGPT Sites，使用网络提供的国家或地区信息，按维度分别累加。统计库不保存 IP、完整网址和访客标识，不使用追踪 Cookie。')}</p>
+ <p class="small">${t('We honour Do Not Track and Global Privacy Control. Opting out stores one preference in this browser.','遵循 DNT 与 GPC 隐私信号。选择停用时，浏览器仅在本地保存这一偏好。')}</p><div id="counter-control">${counterControl()}</div></div>`)}</div>`
+}
+const webPairs=data=>Object.entries(data).sort((a,b)=>b[1]-a[1])
+function realReport(){
+ const w=observed?.windows[period]
+ const badge=feedState==='live'?t('Latest aggregate','最新汇总'):w?t('Published snapshot','已发布快照'):t('No snapshot','暂无快照')
+ let result=`<div class="panel-head"><div class="rowGroup"><span class="badge${feedState==='live'?' accent':''}">${badge}</span>${w?'<span class="small">'+stamp(observed.as_of)+'</span>':''}</div>
+ ${seg('days',[[7,t('7 days','7 天')],[28,t('28 days','28 天')]],period)}</div>`
+ if(feedState==='failed')result+=`<p class="small">${t('The live service could not be reached. Only dated snapshots are shown.','暂时无法读取最新汇总，仅展示有时间标注的快照。')}</p>`
+ if(!w)return result+`<p class="notebox">${t('No verified reading is available. A missing observation does not mean zero visits.','暂时没有可以核验的汇总。缺少观测值不代表访问量为零。')}</p>`
+ const stay=t('Only groups with at least 10 observations are public. A dash or an unfilled cell means suppressed or unavailable.','每组达到 10 次才公开。短横线或留空表示尚未达到门槛或缺少观测。')
+ const empty=`<p class="small">${t('No group meets the publication threshold yet.','暂无达到公开门槛的分组。')}</p>`
+ const start=w.from<'2027-01-01'?'2027-01-01':w.from
+ const windowLabel=(start===w.to?start:start+' — '+w.to)+' UTC'+(start>w.from?t(' · Partial window',' · 自启用日起统计'):'')
+ if(w.total===null){
+   result+=`<section class="box webintro"><div><div class="over">WWW.X-LAB.INFO</div><h2>${t('Counting has started','已启用页面浏览统计')}</h2><p>${t('The total will appear after 10 page views in this window. Each chart follows the same rule.','所选时段累计达到 10 次浏览后公布总量。每日、地区和栏目等分组也各自在达到 10 次后显示。')}</p><small>${windowLabel}</small></div>
+   <div>${key(t('Page views','页面浏览量'),'—')}${key(t('Recognised AI agent requests','可识别的智能体请求'),fmt(w.automation.agent))}${key(t('Other bot requests','其他机器人请求'),fmt(w.automation.bot))}<p class="small">${t('A dash does not mean zero.','短横线不代表零。')}</p></div></section>`
+   return result
+ }
+ const dates=Array.from({length:period},(_,i)=>todayStr(Date.parse(w.from)+i*86400000))
+ const max=Math.max(1,...Object.values(w.daily))
+ const bars=Object.keys(w.daily).length?`<div class="vbar">${dates.map(d=>{
+   const v=w.daily[d],label=d+' · '+fmt(v)
+   return `<i class="cell" tabindex="0" aria-label="${label}" title="${label}" style="height:${v?Math.max(v*100/max,1):3}%;background:${v?'var(--mint)':'var(--rule)'}"></i>`
+ }).join('')}</div><div class="small between"><time>${w.from}</time><time>${w.to}</time></div>`:empty
+ const countries=webPairs(w.country),known=countries.filter(([k])=>coordinates[k])
+ const barsFor=(pairs,label,color)=>pairs.length?pairs.map(([k,n])=>progress(label(k),n,pairs[0][1],color)).join(''):empty
+ const pins=known.length?atlas(known.map(([k,n])=>pin(...coordinates[k],regionName(k)+' · '+fmt(n),'mint',false,null,5+Math.sqrt(n/known[0][1])*16))):''
+ const heat=Array.from({length:168},(_,i)=>w.heat[(168+i-heatZone)%168]??null)
+ result+=`<p class="small">${windowLabel} · ${stay}</p><div class="grid equal">
+ ${box(t('Page views','页面浏览量'),'<small>UTC</small>',money(fmt(w.total),t('views','次'),t('Daily page loads, excluding identified automation','按日统计，已排除可识别的自动访问'))+bars)}
+ ${box(t('Weekday × hour','星期与时段'),'',Object.keys(w.heat).length?heatChart(heat):empty)}
+ ${box(t('Countries and regions','国家和地区'),'',pins+barsFor(countries,regionName,'mint')+`<p class="small mapnote">${t('Approximate network locations. Markers show selected regions with reference coordinates.','按网络出口近似归属。仅在有参考坐标的地区显示标记。')}</p>`,'mapbox')}
+ ${box(t('Sections and languages','栏目与语言'),'',barsFor(webPairs(w.section),k=>L(sections[k]),'blue')+'<hr>'+barsFor(webPairs(w.language),k=>k==='zh'?t('Chinese pages','中文页面'):t('English pages','英文页面'),'gold'))}
+ </div><div class="webbots">${key(t('Recognised AI agent requests','可识别的智能体请求'),fmt(w.automation.agent))}${key(t('Other bot requests','其他机器人请求'),fmt(w.automation.bot))}</div>`
+ return result
+}
+function heatChart(heat){
+ let peak=Math.max(1,...heat),dow=zh?'一二三四五六日'.split(''):['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+ let zoneName=heatZone?'UTC+8':'UTC'
+ return `<div class="heat-switch">${seg('zone',[[0,'UTC'],[8,t('Beijing · UTC+8','北京时间 · UTC+8')]],heatZone)}</div><div class="scroll"><div class="heat"><small>${heatZone?'+8':'UTC'}</small>${Array.from({length:24},(_,i)=>`<small>${i%3===0?i:''}</small>`).join('')}${heat.map((v,i)=>{let title=dow[Math.floor(i/24)]+' '+String(i%24).padStart(2,'0')+':00 '+zoneName+' · '+fmt(v);return (i%24?'':'<small>'+dow[Math.floor(i/24)]+'</small>')+`<i class="cell" tabindex="0" title="${title}" aria-label="${title}" style="background:${v===null?'var(--rule)':'color-mix(in srgb,var(--mint) '+(8+92*v/peak)+'%,var(--panel))'}"></i>`}).join('')}</div></div><p class="small heatdetail" id="heatdetail">${t('Hover or focus a cell to read its count.','移入或聚焦一个格子查看计数。')}</p>`
+}
+function website(){
+ return `<div class="subhead panel-head"><h2>${t('Website traffic','网站访问')}</h2>${btn('refreshWeb',t('Refresh figures','刷新汇总'),'','textlink')}</div>
+ <div id="web-report">${realReport()}</div>${webPrivacy()}
+ <details class="methods webtools"><summary>${t('Local tools · simulated data and CSV','本地试算 · 模拟数据与 CSV')}</summary><div class="pad">${importPanel()}</div></details>`
+}
+
 function audience(){
- let top=`<div class="subhead panel-head"><h2>${t('Website traffic','网站访问')}</h2><span class="badge">${released?t('Public aggregates available','已接入公开汇总'):t('Awaiting verified data','待接入访问统计')}</span></div>`
- if(!traffic)return top+`<div class="grid"><section class="box spaced"><div class="over">www.x-lab.info</div><h2>${t('Where do our readers come from?','读者从哪里来？')}</h2><p>${t('See what a week of reading looks like across time zones. Explore visits by region and page, then switch to requests from AI agents.','按地区和页面了解读者的分布，按星期和时段观察访问节奏。切换到智能体，可单独查看机器请求。')}</p><p class="notebox">${t('No verified traffic data is available yet. You can explore a labelled example or import aggregates for this tab only. Reload to clear them.','尚无已核验的访问数据。可查看明确标注的模拟示例，或导入汇总表在本地试算。导入内容仅保留在当前标签页，刷新即清空。')}</p>${importPanel()}</section>${box(t('Before connecting','接入前的口径'),'',`<div class="spaced"><p>${t('Readers','读者')} · ${t('Page views by day, time and section.','按日、时段和栏目统计页面浏览。')}</p><p>${t('Agents','智能体')} · ${t('Count recognised requests from server logs separately.','从服务端日志单列识别出的请求。')}</p><p>${t('Privacy','隐私')} · ${t('No personal data. Suppress small cells before releasing aggregate counts.','发布前对小样本做合并或隐藏处理，不展示个人明细。')}</p></div>`)}</div>`
+ if(!traffic)return website()
+ const top=`<div class="subhead panel-head"><h2>${t('Local analysis','本地试算')}</h2>${btn('clearTraffic',t('Return to website figures','返回官网统计'))}</div>`
  let right=traffic.rows.reduce((m,r)=>r.date>m?r.date:m,''),base=Date.parse(right)
  let dates=Array.from({length:period},(_,i)=>todayStr(base-(period-1-i)*86400000)),rows=traffic.rows.filter(x=>x.channel===person&&x.date>=dates[0])
  let data=groupSum(rows,'country'),valid=data.filter(([k,n])=>k!=='ZZ'&&n>=10),total=rows.reduce((s,r)=>s+r.count,0)
  let secs=groupSum(rows,'section'),days=Object.fromEntries(groupSum(rows,'date')),hi=Math.max(1,...Object.values(days)),heat=Array(168).fill(null)
  rows.forEach(r=>{let i=(((new Date(r.date).getUTCDay()+6)%7)*24+r.hour+heatZone)%168;heat[i]=(heat[i]||0)+r.count})
- let peak=Math.max(1,...heat),dow=zh?'一二三四五六日'.split(''):['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
- let label=L(channels[person]),flag=traffic.public?t('Published aggregates · small cells omitted','已发布汇总 · 已省略小样本'):traffic.sim?t('Simulated data · No X-lab traffic measurements','模拟数据 · 非官网实际访问记录'):t('Imported aggregate data · Local to this tab','本地导入汇总 · 仅当前标签页')
- let zoneName=heatZone?'UTC+8':'UTC'
- let calendar=`<div class="heat-switch">${seg('zone',[[0,'UTC'],[8,t('Beijing · UTC+8','北京时间 · UTC+8')]],heatZone)}</div><div class="scroll"><div class="heat"><small>${heatZone?'+8':'UTC'}</small>${Array.from({length:24},(_,i)=>`<small>${i%3===0?i:''}</small>`).join('')}${heat.map((v,i)=>{let title=dow[Math.floor(i/24)]+' '+String(i%24).padStart(2,'0')+':00 '+zoneName+' · '+fmt(v);return (i%24?'':'<small>'+dow[Math.floor(i/24)]+'</small>')+`<i class="cell" tabindex="0" title="${title}" aria-label="${title}" style="background:${v===null?'var(--rule)':'color-mix(in srgb,var(--mint) '+(8+92*v/peak)+'%,var(--panel))'}"></i>`}).join('')}</div></div><p class="small heatdetail" id="heatdetail">${t('Hover or focus a cell to read its count.','移入或聚焦一个格子查看计数。')}</p>`
+ let calendar=heatChart(heat)
+ let label=L(channels[person]),flag=traffic.sim?t('Simulated data · No X-lab traffic measurements','模拟数据 · 非官网实际访问记录'):t('Imported aggregate data · Local to this tab','本地导入汇总 · 仅当前标签页')
  return top+`<div class="flag" role="status">${flag}</div><div class="panel-head">${seg('channel',Object.entries(channels).map(([k,v])=>[k,L(v)]),person)}${seg('days',[[7,t('7 days','7 天')],[28,t('28 days','28 天')]],period)}</div>
  <p class="small">${dates[0]} — ${right} UTC　·　${t('The window ends with the last date in the file. Counts do not represent unique people.','截至文件中的最后一天。计数不等于独立人数。')}</p>`+
  (rows.length?`<div class="grid equal">${box(label,`<small>${flag.split(' · ')[0]}</small>`,money(fmt(total),t('total','合计'),t('Daily totals','每日总量'))+`<div class="vbar">${dates.map(d=>`<i class="cell" tabindex="0" title="${d} · ${fmt(days[d])}" style="height:${days[d]==null?3:Math.max(days[d]*100/hi,1)}%;background:${days[d]==null?'var(--rule)':'var(--mint)'}"></i>`).join('')}</div><div class="small between"><time>${dates[0]}</time><time>${right}</time></div>`)}
@@ -297,7 +412,7 @@ function sources(){
  ${s(t('Global connections','全球足迹'),t('Selected venues and locations documented in reuse studies. The US and Brazil are part of a single case. Pins cannot be used to infer visitors, attendance or the number of collaborations.','地图标记活动举办地与复用案例中的机构或研究地区。美国和巴西属于同一案例。地图不用于推断访问来源、个人行程或合作次数。'),ext('https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/','Natural Earth · 1:110m')+goto('reuse',L(nav.reuse)))}
  ${s(L(nav.outputs),t('Counts refer to the current public catalogue. Projects exclude the historical archive. Publications include review editions. Records can belong to several research themes.','按官网当前选录范围计数，项目不含历史归档，出版成果含评审稿和研究材料。一个条目可以关联多个方向。'),['publications','courses','projects','impact'].map(id=>ext(urlData(id+'.json'),id+'.json')).join(''))}
  ${s('OpenDigger',t('Platform coverage and X-lab2017/open-digger metrics are dated separately. Missing months are left blank. The GitHub collaboration archive covers users opening issues and pull requests in 12 repositories. It excludes comments, reviews and direct commits.','平台收录量和单仓库月度指标分别标明统计时间。缺测月份保留空白。GitHub 协作档案涵盖 12 个仓库的议题与合并请求发起者，不计评论、评审和直接提交。'),ext(statusURL,t('Platform status','数据状态'))+ext(urlData('numbers.json'),'JSON')+ext(snapshot,'OpenDipper')+ext(repo+'activity.json','GitHub')+ext(guide,t('Definitions','指标说明')))}
- ${s(L(nav.audience),t('Page views and agent requests must come from separate, verified measurements. Unknown requests stay separate. Simulations and local imports never enter published statistics.','分别统计网页浏览和智能体文档请求，单列未分类请求。模拟数据和本地试算均不计入公开统计。'),goto('audience',t('Website traffic','网站访问')))}`
+ ${s(L(nav.audience),t('Visible main-site document loads from 1 January 2027. The regional distribution uses approximate network location. Identified automation is counted separately only when it runs the script. Each public group requires 10 observations.','自 2027 年 1 月 1 日起统计主站可见页面加载，按网络出口近似归属地区。单列运行脚本且可识别的自动访问。每组至少 10 次才公布。'),goto('audience',t('Website traffic','网站访问')))}`
 }
 function download(filename,data,type){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
@@ -315,7 +430,10 @@ function dispatch(target){
  if(a==='export'){download('xlab-editorial-drafts.json',JSON.stringify(drafts,null,2),'application/json');return}
  if(a==='remove'){drafts=drafts.filter(x=>x.id!==v);view();return}
  if(a==='demo')simulate()
- if(a==='clearTraffic'){traffic=released;person=traffic?.rows[0].channel||'browser'}
+ if(a==='clearTraffic'){traffic=null;person='browser';period=28;view();updateWebsite();window.scrollTo(0,0);return}
+ if(a==='privacy'){window.xlabCount.toggle();if(!window.xlabCount.status().disabled)updateWebsite();return}
+ if(a==='probe'){window.xlabCount.verify();return}
+ if(a==='refreshWeb'){updateWebsite(true);return}
  if(a==='import'){$('#file').click();return}
  if(a==='csv'){
   let keep=traffic,pp=person,pr=period;simulate()
@@ -358,6 +476,10 @@ if(isNews)$('#draft-open').hidden=false
 // Avoid clearing a draft on accidental navigation. Nothing is stored or uploaded.
 if(isNews)window.addEventListener('beforeunload',e=>{
  if(drafts.length){e.preventDefault();e.returnValue=true}
+})
+window.addEventListener('xlab:count',()=>{
+ const c=$('#counter-control')
+ if(c)c.innerHTML=counterControl()
 })
 window.addEventListener('hashchange',synchronize)
 synchronize()

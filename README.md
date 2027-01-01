@@ -127,8 +127,16 @@ python3 -m http.server 8000 --directory site
 - 首页和专题使用同一份目录。项目只统计现行项目。每月核对出版状态、课程、项目和影响力来源。影响力案例单独维护，活动地点、成果使用地点和网页访问地分别展示。
 - [活动月表](portal/data/activity-calendar.json) 只存按月汇总的明细计数。时间线只节选部分活动，不能与月表相加。每次构建按发生日重新计算 ISO 周、月和年，年度记录使用已收录的新闻与出版记录。
 - [刷新脚本](portal/update_dashboard.py) 分别校验 OpenDigger 平台、制品、模型和 6 项仓库月度指标。仓库指标只保留完整月份，缺测不补零。日常构建使用[归档快照](portal/data/opendigger.json)，更新时先尝试取上次已发布值，失败的来源单独回退。固定仓库样本仍按下节的独立口径维护。地图底图取自 Natural Earth 1:110m 陆地数据，未绘制行政边界。
-- 网站访问没有默认采集器。演示数据和本地 CSV 只在当前标签页内计算。真实数据须由站点方从已有的第一方统计服务或边缘日志提取汇总。可选的构建输入 portal/data/audience.json 是经审核可公开的聚合数组，每项只含 date、hour（UTC）、country、channel、section、count。导入格式和枚举见访问页。每格不足 10 次应先安全合并或抑制，禁止上传原始日志、地址、标识符和密钥。缺少来源时 traffic 返回 null，不推算人数。
+### 官网浏览量与隐私
 
+[网站访问](https://www.x-lab.info/numbers/#audience) · [Web audience](https://www.x-lab.info/en/numbers/#audience) · [公开汇总 JSON](https://xlab-web-counts.token4all.chatgpt.site/v1/summary.json) · [写入自检](https://www.x-lab.info/numbers/#audience/check)
+
+自 2027 年 1 月 1 日起，[计数脚本](web/assets/count.js) 在 www.x-lab.info 主站的中英文正文页面首次可见时，向 X-lab 独立维护的计数服务发送一次栏目和页面语言，例如 en|research。主站未改动 DNS。其他项目的独立站点、重定向页、404、站内哈希切换和后台预加载均不计入。重复打开页面可多次计数。脚本拦截、网络环境和自动请求都会影响观测结果。GitHub 仓库流量、独立访客数、下载数和使用案例不能从中推导。
+
+- 统计服务使用 ChatGPT Sites 托管的 Cloudflare Worker 和 D1。计数请求省略 Cookie 和来源网址。应用不存储 IP、完整 User-Agent、路径参数、标识符或逐次事件。网络服务负责传输并提供近似国家或地区。每日按 UTC 小时、地区、栏目和语言分别计数，分组间不做交叉关联。服务在写入时清理超过 35 个 UTC 日期的计数。公开快照可能长期留存。
+- DNT 或 GPC 会停止上报，读者也可通过页脚的“访问统计与隐私”在本浏览器停用。模拟数据和本地 CSV 在“本地试算”内使用，不会上传。测试链接通过独立诊断通道写入，不影响浏览量。
+- 报表覆盖含当日在内的最近 7 和 28 个 UTC 日。热力图从周一 0 时起依次编号 0 至 167，可换算为北京时间。每个合计或分组达到 10 次才发布，null 或缺项表示未达门槛或缺测。页面语言不代表读者母语，网络出口不代表居住地。运行脚本且能识别的自动访问分别计入 agent 与 bot，未运行脚本的爬虫和直接访问 Markdown、JSON 的客户端不可见。匿名上报可能被伪造，不宜作为结算或精确人数依据。
+- 网页优先读取实时汇总。每天及每次部署，[构建脚本](portal/traffic.py) 自检并校验字段、窗口和门槛，写入两种语言 numbers.json 的 web_views。接口异常时保留上次可核验的时间和数据，不补零。旧版 traffic 字段单独保留给经审核的历史汇总。运行 python3 portal/test_traffic.py 可离线测试。暂停采集时可撤下 [模板](portal/theme/page.html) 中的计数脚本及对应构建检查，紧急情况下可直接收回计数服务的公开访问权限。
 
 ## 更新协作数据
 

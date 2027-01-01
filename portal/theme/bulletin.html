@@ -54,7 +54,10 @@
       <p>{{calendar.months|join(' · ')}}</p>
     </section>
     <section id="audience" class="pad"><h2>{{t('网站访问~Web audience')}}</h2>
-      <p>{% if not dashboard.traffic %}{{t('尚无已核验的访问统计。~No verified traffic figures are available yet.')}}{% endif %}</p></section>
+      <p>{{t('主站中英文页面可见时计一次浏览。每组达到 10 次才公开，未显示的数值不代表零。~We count visible page loads on the main bilingual site. We publish groups of at least 10. Missing counts do not mean zero.')}}</p>
+      {% if dashboard.web_views %}<p>{{dashboard.web_views.as_of}} · {{t('近 28 个 UTC 日的页面浏览量~Page views over 28 UTC dates')}} · {{(dashboard.web_views.windows['28'].total|comma) if dashboard.web_views.windows['28'].total else t('未达公开门槛~Below threshold')}}</p>{% endif %}
+      <p>{{t('脚本关闭时不发送浏览计数。~No page view is sent with JavaScript disabled.')}}</p>
+      <a class="textlink" rel="noreferrer" href="{{dashboard.sources.web_views}}">{{t('最新访问汇总~Latest web statistics')}} · JSON</a></section>
     <section id="digger" class="pad"><h2>OpenDigger</h2>
       {{stack(od.code_at,(od.code|sum|comma)+t(' 条代码平台事件~ code platform events'),dashboard.sources.events)}}
       {{stack(od.reg_at,(od.reg[1]|comma)+t(' 个制品包~ packages'),dashboard.sources.packages)}}

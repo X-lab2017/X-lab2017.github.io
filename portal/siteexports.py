@@ -305,7 +305,7 @@ def write_feeds(dest, host, editions, put):
         f'- [Publications in English]({host}/data/en/publications.json) / [中文]({host}/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
         f'- [Impact in English]({host}/data/en/impact.json) / [中文]({host}/data/zh/impact.json). Cite each dated observation with its limit and original sources. Records are cases, not a count of adopters.',
         f'- [News]({host}/data/en/news.json) / [新闻与活动]({host}/data/zh/news.json) · [Atom EN]({host}/data/en/news.atom) / [Atom 中文]({host}/data/zh/news.atom). Keep event date and publication date distinct.',
-        f'- [Numbers]({host}/data/en/numbers.json) / [数说 X-lab]({host}/data/zh/numbers.json). Each series has its own cutoff and scope. Null traffic means unavailable. Never infer visitors from mapped activities.',
+        f'- [Numbers]({host}/data/en/numbers.json) / [数说 X-lab]({host}/data/zh/numbers.json). Each series has its own cutoff and scope. web_views holds website counts from visible main-site pages. Use sources.web_views for the latest summary. Read as_of and windows (7/28 UTC calendar days). Missing groups and null totals are unavailable or suppressed below 10. Never infer individuals or all agent requests. The separate traffic field is reserved for reviewed legacy imports.',
         f'- [Bibliography]({host}/data/en/papers.bib): BibTeX for papers only. Review drafts and research agendas are listed separately.',
         f'- [引用说明]({host}/agents/index.md): 论文、报告和数据样本的引用边界。',
         f'- [Citation guide]({host}/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.']

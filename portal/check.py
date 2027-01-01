@@ -111,6 +111,7 @@ def check_exports(pages, locs):
             content=read(uri)
             assert f'rel="canonical" href="{uri}"' in content
             language='zh-CN' if lang=='zh' else 'en'
+            assert content.count('/assets/count.js?')==1
             assert f'<html lang="{language}">' in content
             cover=content.split('property="og:image" content="',1)[1].split('"',1)[0]
             stem='anniversary' if key=='neo-lab' else 'impact' if key=='impact' else 'xlab'
@@ -256,6 +257,10 @@ def check_exports(pages, locs):
         for metric in board['od']['series'].values():
             assert metric['last']==max(metric['values']) and all(v>=0 for v in metric['values'].values())
         assert 'simulated' not in board and 'drafts' not in board
+        import traffic
+        assert board['sources']['web_views']==traffic.FEED
+        if board['web_views'] is not None:
+            traffic.checked(board['web_views'])
         if board['traffic'] is not None:
             assert all(r['count']>=10 for r in board['traffic'])
         keys[lang]=ids

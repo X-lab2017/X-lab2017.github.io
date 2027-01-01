@@ -53,6 +53,7 @@
 {% if key!='home' %}<link rel="stylesheet" href="{{asset('research.css')}}">{% endif %}
 {% if key in ['home','neo-lab','people'] %}<link rel="stylesheet" href="{{asset('decade.css')}}">{% endif %}
 <link rel="stylesheet" href="{{asset('directions.css')}}">
+{% if key!='404' %}<script defer src="{{asset('count.js')}}" data-service="{{counter_origin}}"></script>{% endif %}
 {% if key in ['news','numbers'] %}<link rel="stylesheet" href="{{asset('bulletin.css')}}">
 <script defer src="{{asset('bulletin.js')}}"></script>{% endif %}
 <noscript><style>
@@ -96,6 +97,7 @@
 <div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}{% if loop.first %}<a href="{{url('impact#engagement')}}">{{t('社会服务与合作~Public service')}}</a>{% endif %}{% if loop.last and key!='404' %}<a href="{{url(key)}}index.md">{{t('本页 Markdown~Page Markdown')}}</a>{% endif %}</div>
 {% endfor %}</div>
 <div class="end"><span>© 2017–{{copyright_year}} X-lab</span><div>
+<a href="{{url('numbers#audience')}}">{{t('访问统计与隐私~Web statistics & privacy')}}</a>
 <a href="https://www.x-lab.info/xlab-ai-brand/">{{t('品牌~Brand')}}</a><a href="{{gh}}/X-lab2017.github.io/tree/main">{{t('网站源码~Source')}}</a>
 </div></div></div></footer>
 <dialog id="searchbox" aria-labelledby="searchtitle"><div class="dlghead"><strong id="searchtitle">{{t('搜索 X-lab~Search X-lab')}}</strong><button type="button" class="icon" data-close aria-label="{{t('关闭~Close')}}">{{ic('close')}}</button></div>

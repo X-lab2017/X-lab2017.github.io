@@ -1,5 +1,9 @@
 """One editorial source for News, the homepage, the feed and Numbers."""
 from collections import Counter
+if __package__ == 'portal':
+    from . import traffic
+else:
+    import traffic
 from datetime import date
 import json
 from pathlib import Path
@@ -125,7 +129,9 @@ def dashboard(dest, ctx, records, put):
                                 packages='https://oss.open-digger.cn/status/packages.json',
                                 project='https://github.com/X-lab2017/open-dipper/blob/main/public/data/snapshot.json',
                                 collaboration=ctx['gh']+'/X-lab2017.github.io/blob/main/portal/activity.json'),
-                   traffic=None)
+                   traffic=None, web_views=traffic.snapshot())
+    summary['sources']['web_views'] = traffic.FEED
+    ctx['counter_origin'] = traffic.SERVICE
     # Never publish draft records, a visitor log, or inferred web traffic here.
     if (DATA/'audience.json').is_file():
         from_data = json.loads((DATA/'audience.json').read_text(encoding='utf8'))
