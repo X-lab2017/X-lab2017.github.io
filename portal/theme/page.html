@@ -1,7 +1,7 @@
 {% from "icons.html" import icon as ic %}
 {% macro logo() %}<a class="logo" href="{{url('home')}}" aria-label="{{t('X-lab AI 首页~X-lab AI home')}}"><picture><source media="(prefers-color-scheme: dark)" srcset="{{asset('Horizontal_ColorDark.svg')}}"><img src="{{asset('Horizontal_ColorLight.svg')}}" width="108" height="47" alt="X-lab AI"></picture></a>{% endmacro %}
 {% macro link(to,name,cl="more",ico="right") %}<a href="{{target(to)}}" class="{{cl}}">{{name}}{% if cl!='more' or ico=='out' or key=='home' %} {{ic(ico,15)}}{% endif %}</a>{% endmacro %}
-{% macro bar(k,title,go='',gt='') %}<div class="sectionT"><h2>{{title}}</h2>{% if go %}{{link(go,gt)}}{% endif %}</div>{% endmacro %}
+{% macro bar(k,title,go='',gt='') %}<div class="sectionT"><h2>{{title}}</h2>{% if go %}<a class="more" href="{{target(go)}}">{{gt}} {{ic('out' if go.startswith('http') else 'right',15)}}</a>{% endif %}</div>{% endmacro %}
 {% macro smallcard(i) %}
 {% set o=items[i] %}
 <article class="resource" data-g="{{o.g}}" id="item-{{i}}">
@@ -21,6 +21,7 @@
 <meta name="description" content="{{description}}">
 {% if key!='404' %}
 <link rel="canonical" href="{{home+url(key)}}">
+<link rel="alternate" hreflang="x-default" href="{{home+url(key,not en)}}">
 <link rel="alternate" hreflang="zh-CN" href="{{home+url(key,en)}}"><link rel="alternate" hreflang="en" href="{{home+url(key,not en)}}">
 <link rel="alternate" type="text/markdown" href="{{home+url(key)}}index.md">
 <link rel="describedby" type="text/plain" href="{{home}}/llms.txt">
@@ -28,12 +29,20 @@
 {% if collection %}<link rel="alternate" type="application/json" href="{{home}}/data/{{lang}}/{{collection}}.json">{% endif %}
 <script type="application/ld+json">{{schema|tojson}}</script>
 <meta property="og:url" content="{{home+url(key)}}"><meta property="og:title" content="{{heading}}"><meta property="og:type" content="{{'article' if key=='neo-lab' else 'website'}}"><meta property="og:description" content="{{description}}">
+{% set cover=('anniversary' if key=='neo-lab' else 'xlab')+'-'+lang+'.jpg' %}
+{% set cover_alt=declaration.title+' · '+declaration.line if key=='neo-lab' else t('X-lab 开放实验室 · 一个人的创造，如何成为更多人的起点？~X-lab Open Laboratory · How does innovation build on itself?') %}
+<meta property="og:site_name" content="X-lab Open Laboratory">
+<meta property="og:locale" content="{{'en_GB' if en else 'zh_CN'}}"><meta property="og:locale:alternate" content="{{'zh_CN' if en else 'en_GB'}}">
+<meta property="og:image" content="{{home+asset(cover)}}"><meta property="og:image:alt" content="{{cover_alt}}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {% endif %}
 <link rel="icon" href="{{asset('Favicon_ColorLight.svg')}}" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('xlab-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="{{asset('design.css')}}">
+{% if key in ('home','atlas') %}<link rel="stylesheet" href="{{asset('atlas.css')}}"><script defer src="{{asset('map.js')}}"></script>{% endif %}
 {% if key!='home' %}<link rel="stylesheet" href="{{asset('research.css')}}">{% endif %}
-{% if key in ['neo-lab','people'] %}<link rel="stylesheet" href="{{asset('decade.css')}}">{% endif %}
+{% if key in ['home','neo-lab','people'] %}<link rel="stylesheet" href="{{asset('decade.css')}}">{% endif %}
 <noscript><style>
 #ask,#burger,#theme,.print-tabs,.chooser,.filters button {display:none}
 @media(max-width:1040px){.top{position:static}.head{flex-wrap:wrap;padding-top:6px;gap:0}#nav{position:static;display:grid;order:3;width:100%;grid-template-columns:repeat(2,1fr);padding:6px 0;border-bottom:none}#nav a{padding:4px 0}}
@@ -41,17 +50,18 @@
 <script defer src="{{asset('app.js')}}" data-index="{{asset('index-'+lang+'.js')}}"></script>
 {% if key=='lineage' %}<script defer src="{{asset('lineage-data.js')}}"></script><script defer src="{{asset('lineage.js')}}"></script>{% endif %}
 </head>
-<body data-page="{{key}}" data-root="{{url('home')}}">
+<body data-page="{{key}}" data-root="{{'/en/' if en else '/'}}">
 <a class="skip" href="#main">{{t('跳转到正文~Skip to main content')}}</a>
 <header class="top"><div class="wrap head">{{logo()}}
 <nav id="nav" aria-label="{{t('主导航~Main navigation')}}">
 <a class="navmobile" href="{{url('home')}}">{{T.home}}</a>
-{% for k in ['research','publications','projects','learn','people','impact','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=={'will':'people','insights':'publications','atlas':'projects','lineage':'research','news':'about','neo-lab':'about','decade':'about','archive':'projects','stories':'about','numbers':'about'}.get(key) %}aria-current="true"{% endif %}>{{T[k]}}</a>{% endfor %}
+{% for k in ['research','publications','projects','learn','people','impact','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=={'will':'people','insights':'publications','atlas':'projects','lineage':'research','news':'about','neo-lab':'about','decade':'about','archive':'projects','stories':'about','numbers':'about'}.get(key) %}aria-current="true"{% endif %}>{{T[k]}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>{% endfor %}
 {% for k in ['neo-lab','insights','agents'] %}<a class="navmobile" href="{{url(k)}}">{{T[k]}}</a>{% endfor %}
 </nav>
 <div class="tools">
-<button class="icon" id="ask" title="{{t('站内搜索~Search')}} ( / )" aria-label="{{t('站内搜索~Search')}}" aria-haspopup="dialog">{{ic('find',18)}} <span>{{t('搜索~Search')}}</span></button>
-<a class="language" href="{{url(key if key!='404' else 'home',True)}}" hreflang="{{'zh-CN' if en else 'en'}}">{{'中文' if en else 'EN'}}</a>
+<a class="github icon" href="{{gh}}" aria-label="GitHub" title="GitHub">{{ic('github',19)}}</a>
+<button class="icon" id="ask" title="{{t('站内搜索~Search')}} ( / )" aria-label="{{t('站内搜索~Search')}}" aria-haspopup="dialog">{{ic('find',18)}}</button>
+<a class="language" href="{{url(key if key!='404' else 'home',True)}}" hreflang="{{'zh-CN' if en else 'en'}}">{{ic('globe',16)}} {{'中文' if en else 'EN'}}</a>
 <button class="icon burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="{{t('菜单~Menu')}}">{{ic('menu',22)}}</button>
 </div></div></header>
 <main id="main">

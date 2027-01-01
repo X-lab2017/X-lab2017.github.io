@@ -13,6 +13,8 @@ class Page(HTMLParser):
         super().__init__()
         self.ids=set()
         self.urls=[]
+        self.points={}
+        self.edges=[]
         self.path=path
         self.feed(path.read_text(encoding='utf-8'))
         self.close()
@@ -21,6 +23,11 @@ class Page(HTMLParser):
         if 'id' in a:
             assert a['id'] not in self.ids,(self.path,a['id'])
             self.ids.add(a['id'])
+        if tag=='a' and 'point' in a.get('class','').split():
+            assert a['data-key'] not in self.points
+            self.points[a['data-key']]=a['href']
+        if tag=='path' and 'data-from' in a:
+            self.edges.append(tuple(sorted((a['data-from'],a['data-to']))))
         for k in ['src','href']:
             if k in a: self.urls.append(a[k])
 
@@ -64,6 +71,15 @@ def check_exports(pages, locs):
     index=json.loads(read(host+'/data/index.json'))
     assert index['version']==1 and index['url']==host+'/'
     assert set(index['editions'])=={'zh','en'}
+    assert index['default_language']=='en'
+    en=index['editions']['en']
+    zh=index['editions']['zh']
+    assert en['pages'].keys()==zh['pages'].keys()
+    assert en['pages']['home']['url']==host+'/' and zh['pages']['home']['url']==host+'/zh/'
+    assert read(host+'/en/')==read(host+'/')
+    assert read(host+'/en/index.md')==read(host+'/index.md')
+    both=read(host+'/llms-full.txt')
+    assert both.startswith(read(en['full_text']).rstrip()) and both.rstrip().endswith(read(zh['full_text']).rstrip())
     assert host+'/data/index.json' in guide
     seen=set()
     keys={}
@@ -75,7 +91,14 @@ def check_exports(pages, locs):
             seen.add(uri)
             content=read(uri)
             assert f'rel="canonical" href="{uri}"' in content
-            assert 'hreflang="zh-CN"' in content and 'hreflang="en"' in content
+            language='zh-CN' if lang=='zh' else 'en'
+            assert f'<html lang="{language}">' in content
+            cover=content.split('property="og:image" content="',1)[1].split('"',1)[0]
+            stem='anniversary' if key=='neo-lab' else 'xlab'
+            assert resolve(cover).name==f'{stem}-{lang}.jpg'
+            for code,version in [('x-default',en),('en',en),('zh-CN',zh)]:
+                other=version['pages'][key]['url']
+                assert f'hreflang="{code}" href="{other}"' in content,(code,uri)
             graph=json.loads(content.split('<script type="application/ld+json">',1)[1].split('</script>',1)[0])['@graph']
             assert graph[0]['@type']=='ResearchOrganization' and graph[1]['url']==uri
             assert graph[1]['description']==entry['description']
@@ -88,8 +111,15 @@ def check_exports(pages, locs):
                 assert article['@type']=='Article' and len(article['hasPart'])==6
                 for section in article['hasPart']:
                     assert resolve(section['url'])==resolve(uri) and section['url'] in md
-            if key=='home':
-                assert '<canvas' not in content and '.webp' not in content
+            if key in ('home','atlas'):
+                assert '<canvas' not in content
+                assert '/assets/engraving.svg' in content
+                plate=pages[resolve(uri)]
+                projects=json.loads(read(edition['collections']['projects']['url']))['records']
+                atlas=urlsplit(edition['pages']['atlas']['url']).path
+                assert plate.points=={r['id']:atlas+'#'+r['id'] for r in projects},uri
+                expected={tuple(sorted((r['id'],edge['id']))) for r in projects for edge in r['connections']}
+                assert set(plate.edges)==expected and len(plate.edges)==len(expected),uri
         ids={}
         for name,info in edition['collections'].items():
             collection=json.loads(read(info['url']))
@@ -104,12 +134,26 @@ def check_exports(pages, locs):
                 if 'source_url' in rec:
                     assert rec['source_url'].startswith('https://'),rec
                 if 'doi' in rec:
-                    assert rec['source_url']=='https://doi.org/'+rec['doi']
+                    assert rec['doi'].startswith('10.') and '/' in rec['doi']
+                    if 'doi.org/' in rec['source_url']:
+                        assert rec['source_url']=='https://doi.org/'+rec['doi']
+                if rec.get('kind')=='paper':
+                    bib=read(rec['bibtex_url'])
+                    assert rec['title'] in bib and rec['source_url'] in bib
+                    assert ' and '.join(rec['authors']) in bib
+                    assert bib.strip() in read(host+'/data/'+lang+'/papers.bib')
+                    if 'doi' in rec: assert rec['doi'] in bib
+                else:
+                    assert 'bibtex_url' not in rec
                 if name=='research':
                     assert rec['status']=='research_agenda'
                 if name=='projects':
                     assert rec['scope'] in ('archive','current')
             if name=='publications':
+                papers=[r for r in entries.values() if r.get('kind')=='paper']
+                collection=read(host+'/data/'+lang+'/papers.bib')
+                assert len({r['bibtex_url'] for r in papers})==len(papers)
+                assert sum(s.startswith('@') for s in collection.splitlines())==len(papers)
                 model=entries['modelrank']
                 sample=model['illustration']
                 assert model['study']['models']==721364 and model['study']['months']==20
@@ -137,10 +181,11 @@ def validate():
         text=(SITE/'assets'/('index-'+lang+'.js')).read_text(encoding='utf-8')
         data=json.loads(text.removeprefix('window.LAB=').strip().removesuffix(';'))
         indexes[lang]=data['nodes']
-        home=SITE/('en' if lang=='en' else '')/'index.html'
+        home=SITE/('' if lang=='en' else 'zh')/'index.html'
+        deep_root=SITE/('en' if lang=='en' else '')
         # Public bookmarks for resources moved out of these former card collections.
         assert 'item-library' in pages[home].ids
-        assert 'item-standards' in pages[home.parent/'archive'/'index.html'].ids
+        assert 'item-standards' in pages[deep_root/'archive'/'index.html'].ids
         pages[home].urls.extend(item[2] for item in data['index'])
         for key,node in data['nodes'].items():
             pages[home].urls.append(node['link'])

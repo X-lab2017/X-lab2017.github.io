@@ -1,66 +1,84 @@
-<div class="wrap first-page">
-<section class="overview">
-  <div class="identity">
-    <h1>{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</h1>
-    {% if en %}
-    <p>We study how AI expands one person’s ability to innovate and how open source lets others build on it. Founded in 2017 by <a href="{{url('will')}}">Prof. Wei Wang</a> of East China Normal University, X-lab connects national priorities, industry and higher education.</p>
-    {% else %}
-    <p>X-lab 创立于 2017 年，由华东师范大学<a href="{{url('will')}}">王伟</a>教授主持。我们以开源连接国家战略、产业需求与高等教育，研究人工智能如何扩展个人的创新能力，开源又如何让这种能力在全社会持续积累。</p>
-    {% endif %}
-    <div class="by-topic" id="threads">
-      {% for slug,topic in [('evaluation','开源评价学~Open source evaluation'),('agents','人机协作~Human–AI collaboration'),('observatory','开源治理~Governance'),('learning','开放教育~Education')] %}
-      <a href="{{url('research#'+slug)}}">{{t(topic)}}</a>
-      {% endfor %}
+{% from 'map.html' import atlas with context %}
+{% from 'photo.html' import album with context %}
+<section class="opening">
+  <div class="wrap opening-grid">
+    <div class="identity">
+      <p class="overline">{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</p>
+      {% if en %}
+      <h1>How does innovation <em>build on itself?</em></h1>
+      <p class="abstract">X-lab is an interdisciplinary research lab in Shanghai. We study how AI expands what one person can do and how open source lets others build on that work.</p>
+      {% else %}
+      <h1>一个人的创造，<em>如何成为更多人的起点？</em></h1>
+      <p class="abstract">X-lab 是一间扎根上海的跨学科实验室。我们研究人工智能如何扩展个人的创新能力，开源又如何让这种能力在全社会持续积累。</p>
+      {% endif %}
+      <div class="cover-links"><a href="{{url('research')}}" class="action">{{t('探索研究~Explore research')}}{{ic('right',18)}}</a>
+      <a href="{{url('neo-lab')}}" class="essay-link">{{t('十周年宣言~Anniversary essay')}}{{ic('out',15)}}</a></div>
     </div>
+    {{atlas()}}
   </div>
-  <aside class="anniversary">
-    <small>{{t('十周年宣言~Tenth anniversary')}} <span>2017–2027</span></small>
-    <h2><a href="{{url('neo-lab')}}">{{declaration.title}}</a></h2>
-    <p>{{declaration.line}}</p>
-    <div class="by-topic">{{link('neo-lab',t('阅读宣言~Declaration'))}}<a href="{{url('decade')}}">{{T.decade}}</a></div>
-  </aside>
 </section>
-<div class="reading-grid">
-  <section class="selected">
-    {{bar('',t('代表研究~Selected research'),'publications',t('全部成果~All publications'))}}
+<section class="wrap selected" id="work">
+  {{bar('',t('代表研究~Selected research'),'publications',t('全部学术成果~All publications'))}}
+  <div class="studies">
     {% for id,short,venue,title,other,label in [
-      ('modelrank','ModelRank','ACM TOSEM','哪些开放模型成为后续创新的技术起点？~Which open models become starting points for new work?','lineage','模型派生网络~Model network'),
-      ('opendigger','OpenDigger','WWW','如何评价开源社区的健康与可持续性？~How can we evaluate the health of open source communities?',items.digger.repo,'开源代码~Source code'),
-      ('leaderboard','OpenRank','ICSE','公开贡献榜如何影响开发者协作？~How do public leaderboards shape collaboration?','publications#course','课堂研究~Classroom study')
+      ('modelrank','ModelRank','ACM TOSEM','哪些开放模型成为后续创新的技术起点？~Which open models become the foundations of new ones?','lineage','派生网络~Model network'),
+      ('opendigger','OpenDigger','WWW','怎样衡量开源社区的健康与可持续性？~How can we tell whether an open source community is healthy?',items.digger.repo,'源码~Code'),
+      ('leaderboard','OpenRank','ICSE','公开贡献榜如何影响开发者协作？~How do public leaderboards change the way developers collaborate?','publications#course','课堂研究~Classroom study')
     ] %}
     {% set p=pubs[id] %}
-    <article class="finding">
+    <article class="study">
+      <a class="study-art" href="{{url('publications#'+id)}}" aria-label="{{short}}" data-skip-md="true"><img src="{{asset('study-'+loop.index0|string+'.svg')}}" alt="" width="480" height="210"><span>{{'%02d'|format(loop.index)}}</span></a>
       <div class="journal"><h3><a href="{{url('publications#'+id)}}">{{short}}</a></h3><small>{{venue}} · {{p.year}}</small></div>
-      <p><a href="{{url('publications#'+id)}}">{{t(title)}}</a></p>
-      <div class="by-topic"><a href="{{p.url}}">{{t('论文原文~Paper')}}</a><a href="{{p.second}}">{{p.label}}</a><a {% if loop.first %}id="plate" {% endif %}href="{{target(other)}}">{{t(label)}}</a></div>
+      <p>{{t(title)}}</p>
+      <div class="pair"><a href="{{p.url}}">{{t('论文~Paper')}} {{ic('out',13)}}</a><a href="{{p.second}}">{{p.label}} {{ic('out',13)}}</a><a {% if loop.first %}id="plate" {% endif %}href="{{target(other)}}">{{t(label)}} {{ic('right' if loop.index!=2 else 'out',13)}}</a></div>
     </article>
     {% endfor %}
+  </div>
+</section>
+<section class="retrospect" id="community">
+  <div class="wrap">
+    <div class="anniversary">
+      <p class="overline">2017 – 2027 <span> / </span> {{t('十周年~Ten years of X-lab')}}</p>
+      {% if en %}
+      <h2><a href="{{url('neo-lab')}}">Towards a <em>Neo Lab</em></a></h2>
+      <p>A student’s first contribution can become someone else’s research question. Ten years on, some of those students have returned as mentors.</p>
+      <p>Founded in 2017 by <a href="{{url('will')}}">Prof. Wei Wang</a> of East China Normal University in Shanghai, X-lab connects higher education, industry and public policy.</p>
+      <p>Our ambition is to become the world’s leading lab for research on how open source and AI shape innovation.</p>
+      {% else %}
+      <h2><a href="{{url('neo-lab')}}">迈向 <em>Neo Lab</em></a></h2>
+      <p>十年，从一间教室开始。一个学生的第一次贡献，成了另一个学生的研究问题。有人毕业后又回来，带起了下一届同学。下一个十年，就从他们教会我们的事情说起。</p>
+      <p>X-lab 由华东师范大学<a href="{{url('will')}}">王伟</a>教授于 2017 年创立。我们以开源连接国家战略、产业需求与高等教育。</p>
+      <p>我们的目标是成为全球研究开源与人工智能如何驱动创新的顶尖实验室。</p>
+      {% endif %}
+      <div class="pair"><a href="{{url('neo-lab')}}">{{t('阅读宣言~Read the essay')}} {{ic('right',16)}}</a><a href="{{url('people#paths')}}">{{t('师生与校友~Our people')}}</a><a href="{{url('decade')}}">{{t('十年历程~Timeline')}}</a></div>
+    </div>
+    {{album()}}
+  </div>
+</section>
+<div class="wrap updates">
+  <section>
+    {{bar('',t('实验室动态~From the lab'),'news',t('全部动态~All news'))}}
+    {% for date,name,source in news[:5] %}{{stack(date,name,source)}}{% endfor %}
   </section>
   <section class="quick">
-    {{bar('',t('常用资源~Resources'),'projects',t('全部项目~All projects'))}}
+    {{bar('',t('开放资源~Open resources'),'projects',t('全部项目~All projects'))}}
     <ul>
-    {% for name,label,path in [
-      ('OpenDigger','开源数据~Data',items.digger.link),
-      ('OpenDipper','开源北斗~Observatory',items.dipper.link),
-      ('全球开源发展报告~Global report','2026',items.gosd.link),
-      ('中国开源发展报告~China report','2026 · 评审稿~2026 · Draft',items.cosd.link),
-      ('开源评价学~Open Source Evaluatology','专著评审稿~Draft',items.book.link),
-      ('开源通识读本~Open Source Primer','两个版本~Editions','publications#cosp'),
-      ('本科与研究生课程~University courses','课程资料~Syllabi','learn#courses'),
-      ('开源知识库~Open source library','COSP',items.library.link)
+    {% for name,label,path,id in [
+      ('OpenDigger','开源数据~Data',items.digger.link,'item-digger'),
+      ('OpenDipper','开源北斗~Observatory',items.dipper.link,'item-dipper'),
+      ('全球开源发展报告~Global open source report','2026',items.gosd.link,''),
+      ('中国开源发展报告~China open source report','2026 · 评审稿~2026 draft',items.cosd.link,''),
+      ('开源评价学~Open Source Evaluatology','专著评审稿~Book draft',items.book.link,''),
+      ('开源通识读本~Open Source Primer','两个版本~Two editions','publications#cosp',''),
+      ('本科与研究生课程~University courses','课程资料~Syllabi','learn#courses',''),
+      ('开源知识库~Open source library','COSP',items.library.link,'item-library')
     ] %}
-    <li><a {% if loop.index in [1,2,8] %}id="item-{{ {1:'digger',2:'dipper',8:'library'}[loop.index] }}" {% endif %}href="{{target(path)}}"><span>{{t(name)}}</span><small>{{t(label)}}</small></a></li>
+    <li><a {% if id %}id="{{id}}"{% endif %} href="{{target(path)}}"><span>{{t(name)}}</span><small>{{t(label)}}</small></a></li>
     {% endfor %}</ul>
   </section>
-  <section class="notes">
-    {{bar('',t('近期动态~Recent news'),'news',t('全部动态~All news'))}}
-    {% for date,name,source in news[:4] %}{{stack(date,name,source)}}{% endfor %}
-  </section>
-  <section class="quick">
-    {{bar('',t('联系与合作~Work with us'),'join',t('参与方式~How to join'))}}
-    <ul>{% for title,dest in [('师生与校友~Students and alumni','people#paths'),('科研与产业合作~Research and industry','join#team'),('贡献代码与数据~Contribute code and data','join#build'),('AI Agent 访问指南~AI agent guide','agents')] %}
-    <li><a {% if loop.first %}id="community" {% endif %}href="{{url(dest)}}">{{t(title)}} {{ic('right',15)}}</a></li>{% endfor %}</ul>
-    <div class="by-topic memories"><a id="photo" href="{{url('people#photo')}}">{{t('毕业合影~Photos')}}</a><a id="item-shui" href="{{url('learn#platform')}}">{{t('水杉在线~ShuiShan')}}</a><a href="{{gh}}">GitHub</a></div>
-  </section>
 </div>
-</div>
+<section class="wrap invitation">
+  <div><p class="overline">{{t('国际合作~International collaboration')}}</p><h2>{{t('带一个问题来。~Bring us a question.')}}</h2></div>
+  <div><p>{{t('我们欢迎世界各地的同行一起复现论文、比较不同国家的开源生态，或在新的课堂上试验一种 AI 教学方法。~Replicate a study with your community, compare open source ecosystems across countries, or test a new way to teach with AI. We welcome proposals from anywhere in the world.')}}</p>
+  <div class="pair"><a href="{{url('join#international')}}">{{t('发起合作~Propose a study')}} {{ic('right',15)}}</a><a id="item-shui" href="{{url('learn#platform')}}">{{t('水杉在线~ShuiShan')}}</a><a href="{{url('join#build')}}">{{t('参与开源~Contribute')}}</a><a href="{{url('agents')}}">{{t('Agent 访问指南~AI agent guide')}}</a></div></div>
+</section>

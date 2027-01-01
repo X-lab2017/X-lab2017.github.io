@@ -1,0 +1,21 @@
+{% macro atlas() %}
+<figure class="index-plate" id="threads" aria-label="{{t('X-lab 研究图谱~X-lab research atlas')}}">
+  <div class="map-drawing" data-skip-md="true">
+    <img src="{{asset('engraving.svg')}}" width="800" height="590" fetchpriority="high" alt="">
+    <svg class="map-lines" viewBox="0 0 800 590" aria-label="{{t('选择圆点查看主题和相关工作~Select a point to open its topic and related work')}}">
+      {{graph}}
+      {% for id,(x,y,k) in positions.items() %}
+      <a class="point v{{k}}" data-key="{{id}}" data-name="{{items[id].name}}" href="{{url('atlas#'+id)}}" aria-label="{{items[id].name}}" tabindex="{{0 if id=='digger' else -1}}">
+        <circle class="hit" cx="{{x}}" cy="{{y}}" r="15"/>
+        <circle class="disc" cx="{{x}}" cy="{{y}}" r="{{5+items[id].edges|length*0.51}}"/>
+      </a>
+      {% endfor %}
+    </svg>
+    {% for key in ['digger','model','aios','all'] %}
+    <a href="{{url('atlas#'+key)}}" data-pin="{{key}}" class="map-label v{{loop.index0}}">{{items[key].name}}</a>
+    {% endfor %}
+    <span class="topic-tip" role="status" hidden></span>
+  </div>
+  <figcaption>{% if key=='home' %}<a href="{{url('atlas')}}">{{t('研究图谱~Research atlas')}} {{ic('out',13)}}</a>{% endif %}<span>{{items|length}} {{t('个主题~topics')}} <i></i> {{links|length}} {{t('条关联~connections')}}</span></figcaption>
+</figure>
+{% endmacro %}

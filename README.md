@@ -1,6 +1,12 @@
-# X-lab AI · 开放实验室
+# X-lab Open Laboratory · X-lab 开放实验室
 
-[中文首页](https://www.x-lab.info/) · [English](https://www.x-lab.info/en/) · [十周年宣言](https://www.x-lab.info/neo-lab/) · [Agent 访问指南](https://www.x-lab.info/agents/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
+**How does innovation build on itself?** At X-lab in Shanghai, we study how AI expands what one person can do and how open source lets others build on that work. Since 2017 we have brought students, researchers, industry partners and open source communities together around this question.
+
+[Website](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Publications](https://www.x-lab.info/en/publications/) · [Research atlas](https://www.x-lab.info/en/atlas/) · [Anniversary essay](https://www.x-lab.info/en/neo-lab/) · [International collaboration](https://www.x-lab.info/en/join/#international) · [Agent guide](https://www.x-lab.info/en/agents/)
+
+To replicate a study, start with the paper and materials linked from its publication record. Download the [BibTeX collection](https://www.x-lab.info/data/en/papers.bib) or follow the [machine-readable index](https://www.x-lab.info/data/index.json). To suggest a correction, open a pull request with the original source, the date and a brief explanation. The public site is built from this branch with MkDocs.
+
+[中文首页](https://www.x-lab.info/zh/) · [十周年宣言](https://www.x-lab.info/neo-lab/) · [Agent 访问指南](https://www.x-lab.info/agents/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
 
 这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
@@ -9,10 +15,16 @@
 ## 网站内容
 
 - [关于我们](https://www.x-lab.info/about/#neo) 介绍研究目标、跨学科协作和人在 AI 辅助研究中的责任。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
-- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 从毕业合影写起，提出未来十年的研究问题与育人设想。首页采用文本导航，合影收录于师生页，模型派生图保留在独立的研究页面。
+- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 从毕业合影写起，提出未来十年的研究问题与育人设想。首页与师生页保留两张毕业合影。首页的 X 形研究图谱展示站内主题之间的联系，模型派生网络在独立的研究页面展示。
 - [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。毕业合影只配场景说明，不据照片判断人物、年份或身份。
 - 课程、教材、项目及个人服务按 2026 年学术简历与公开材料整理。页面区分个人经历、学校平台、实验室项目、合作研究及社区活动。简历与演讲材料原件不入库。编辑者可参考[校方介绍](https://www.ecnu.edu.cn/info/1094/70562.htm)、[水杉在线案例](https://www.ecnu.edu.cn/info/1094/66080.htm)、[中国科协记录](https://www.cast.org.cn/xw/qgxh/ZHXX/art/2025/art_d75616fd4acd4a63b89fe265e1b4f728.html)和[组会与论文档案](https://github.com/X-lab2017/open-research)。
-- 新内容采用中英双语、稳定锚点和站内搜索。更新模板后检查对应英文版、手机菜单、图注切换和筛选链接。两张合影用于本网站的实验室历史与团队展示，转载前请联系实验室确认授权。
+- 新内容采用中英双语、稳定锚点和站内搜索。更新模板后检查对应英文版、手机菜单、图注切换和筛选链接。英文版的学生姓名保留汉字和罗马字拼写，优先采用本人提供的署名。两张合影用于本网站的实验室历史与团队展示，转载前请联系实验室确认授权。
+
+## 语言与引用
+
+- 英文首页位于 `/`，`/en/` 保留相同内容，中文首页位于 `/zh/`。英文内页沿用 `/en/…/`，中文内页沿用原地址，例如 `/publications/`。切换语言时保留查询参数与锚点。所有页面的默认国际入口指向对应的英文版。
+- 论文条目提供单条 BibTeX 和[英文合集](https://www.x-lab.info/data/en/papers.bib)、[中文合集](https://www.x-lab.info/data/zh/papers.bib)。核对出版类型、作者顺序、年份与标题。DOI 缺失时保留会议或出版机构的原始记录链接。报告、书稿和研究计划另列。
+- [英文全文](https://www.x-lab.info/en/llms-full.txt)和[中文全文](https://www.x-lab.info/zh/llms-full.txt)分别提供下载，[双语全文](https://www.x-lab.info/llms-full.txt)按先英文后中文的顺序合并。
 
 ## 编辑原则
 
@@ -34,7 +46,7 @@
 | 人物与项目关联 | [connections.psv](portal/data/connections.psv) | 为主题索引添加相关人物、合作案例或课程入口，使用站内锚点 |
 | 研究问题和方法 | [agenda.psv](portal/data/agenda.psv) | 每个方向写清问题、依据、方法、下一步验证和公开资料 |
 | 论文、专著与报告 | [publications.psv](portal/data/publications.psv) | 记录类型、年份、期刊或版本、作者、摘要、原文及可选的复现实验。期刊文章按卷期或在线发表年份收录 |
-| 项目、方法、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和主题索引。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |
+| 项目、方法、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和主题索引。增减主题时同步修改下方的图谱布局。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |
 | 主题关系 | [links.psv](portal/data/links.psv) | 写入两个已有 ID 和一条可解释的关系。每对只写一次，页面可双向探索 |
 | 动态 | [news.psv](portal/data/news.psv) | 最新在前，填写事件日期、标题和对应项目 ID |
 | 十年历程与故事 | [history.psv](portal/data/history.psv) · [stories.psv](portal/data/stories.psv) | 每条附一手出处。保留旧锚点，区分历史事实与未来邀请 |
@@ -62,11 +74,19 @@ python3 portal/check.py
 python3 -m http.server 8000 --directory site
 ```
 
-从 [本地首页](http://localhost:8000/) 和 [English](http://localhost:8000/en/) 开始预览。构建后检查栏目、旧地址、资源引用、搜索结果、页面锚点、主题关系、站点地图和自定义域名。提交前请试用移动端菜单、语言切换、键盘搜索和深浅色模式。
+从 [English](http://localhost:8000/) 和 [中文首页](http://localhost:8000/zh/) 开始预览。构建后检查栏目、旧地址、资源引用、搜索结果、页面锚点、主题关系、站点地图和自定义域名。提交前请试用移动端菜单、语言切换、键盘搜索和深浅色模式。
 
 - [portal/build.py](portal/build.py) 是 MkDocs 的构建钩子，读取双语内容并输出静态 HTML、索引、旧地址跳转和站点地图。
 - [portal/theme](portal/theme) 维护页面和共用组件。[web/assets](web/assets) 存放本地样式、脚本、插图和 [X-lab AI 品牌资源](https://github.com/X-lab2017/xlab-ai-brand)。
 - [web/CNAME](web/CNAME) 保留现有域名。站内路径以域名根目录为起点。
+
+## 插图与研究图谱
+
+[plates.py](portal/plates.py) 在构建时生成 X 形底图、主题连线和三幅研究插图。[map.html](portal/theme/map.html) 将主题绘制为可访问的链接，悬停或用方向键选择一个主题即可查看相邻主题。圆点大小随关联数量变化，连线来自编辑整理的主题关系。位置、颜色与装饰线条服务于阅读，不表达影响力排名或统计推断。
+
+新增主题时请在 `BRANCHES` 的同一分支中添加 ID 和相应坐标，检查手机与桌面端点按范围，并在 `links.psv` 中记录一条有依据的关联。构建后检查两种语言的节点、连线与项目目录是否一致。
+
+站点和宣言的中英文分享封面由 [previews.py](portal/previews.py) 从本地构建结果截取。修改标题、图谱或标志后，可在有中文字体的环境中安装 `playwright` 和 Chromium，运行 `python3 portal/previews.py`，检查 `web/assets` 中四张 1200 × 630 的预览图并重新构建。日常发布直接使用仓库中的预览图。
 
 ## 专题研究图与数据来源
 

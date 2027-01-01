@@ -4,7 +4,7 @@
   ('/llms.txt','双语阅读目录~Bilingual reading guide','按研究问题查找正文和资料。~Find the relevant text and evidence.'),
   ('/data/index.json','机器可读目录~Machine-readable catalogue','各页的语言、摘要、引用地址、内容指纹和专题数据地址。~Languages, abstracts, citation URLs, content digests and dataset links.'),
   (url('neo-lab')+'index.md','十周年宣言~Anniversary declaration','整篇正文及文中出处。~The complete text and sources.'),
-  (url('home')+'llms-full.txt','本站正文合集~Collected text','当前语言的正文。按需读取单页可减少上下文用量。~All pages in this language. Use individual pages for smaller requests.'),
+  ('/'+lang+'/llms-full.txt','本站正文合集~Collected text','当前语言的正文。按需读取单页可减少上下文用量。~All pages in this language. Use individual pages for smaller requests.'),
   ('/sitemap.xml','站点地图~Sitemap','本站中英文网页的规范地址。~Canonical addresses of Chinese and English pages.')
 ] %}<div><a href="{{suffix}}">{{t(caption)}}</a><code>{{suffix}}</code><p>{{t(detail)}}</p></div>{% endfor %}
 </div>
@@ -13,10 +13,11 @@
 <p>{{t('同一条记录在两个语种中使用相同的 id。cite_url 指向网站中的具体位置，source_url 指向原始资料。~Record IDs match across languages. The cite_url field identifies the relevant page or section. The source_url field identifies the primary source when available.')}}</p>
 <div class="plain-list">
 {% for dataset,label in topics.items() %}
-<div><strong>{{t(label)}}</strong><a href="/data/zh/{{dataset}}.json">{{dataset}}.json · 中文</a><a href="/data/en/{{dataset}}.json">{{dataset}}.json · English</a></div>
+<div><strong>{{t(label)}}</strong>{% for k in ([lang,'zh'] if en else [lang,'en']) %}<a href="/data/{{k}}/{{dataset}}.json">{{dataset}}.json · {{'English' if k=='en' else '中文'}}</a>{% endfor %}</div>
 {% endfor %}
 </div></section>
 <section class="part">{{bar('',t('查证与引用~Verification and citation'))}}
+<p><a href="/data/{{lang}}/papers.bib" download="xlab-papers-{{lang}}.bib">{{t('论文引用合集~Bibliography of papers')}} · BibTeX</a> {{t('仅收录论文。单篇引用可从成果记录的 bibtex_url 获取。~For individual papers, follow bibtex_url in the publication record.')}}</p>
 <p>{% if en %}For example, look up <code>modelrank</code> in <a href="/data/en/publications.json">the publication records</a>. Follow the <a href="{{pubs.modelrank.url}}">DOI</a> to the paper. The paper tracks 721,364 models over 20 months. The <a href="{{url('lineage#scope')}}">illustration</a> uses a different sample of 5,777 model versions from 16 October 2026. The two scopes are recorded separately under <code>study</code> and <code>illustration</code>. Cite the primary work for the method and the sample note for the illustration.{% else %}例如，在<a href="/data/zh/publications.json">成果记录</a>中找到 <code>modelrank</code>，沿 <a href="{{pubs.modelrank.url}}">DOI</a> 查阅原文。论文用 20 个月的快照追踪了 721,364 个模型。本站<a href="{{url('lineage#scope')}}">示例图</a>选用 2026 年 10 月 16 日的另一个样本，含 5,777 个模型版本。两组数据分别记在 <code>study</code> 和 <code>illustration</code> 字段中。引用方法时请看原论文，引用图中数量时请注明采样范围。{% endif %}</p>
 <p>{{t('研究议程和宣言记述目标与设想。评审稿和工作本请注明版本。课程资料不代表当期课表，历史名录不代表当前成员。项目目录收录合作伙伴的工作，署名与许可请以原始来源为准。~The agenda and declaration describe goals and proposals. Cite draft versions explicitly. Course materials and historical lists are not current schedules or membership rolls. The directory includes partners’ projects. Consult original sources for attribution and licences.')}}</p>
 <p>{{t('每个主要页面的页脚都提供 Markdown。网页、文本与 JSON 在同一次构建中生成，覆盖本实验室主站的公开内容，各独立项目另行维护。~Every main page links to Markdown in its footer. HTML, Markdown and JSON are built together from the public laboratory site. Project websites are maintained separately.')}}</p>

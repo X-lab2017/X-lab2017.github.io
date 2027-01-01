@@ -1,24 +1,24 @@
 # id | entry year | degree at entry | name | public work or milestone | related work
-chen-liang|2018|phd|陈亮|研究开源社区异常检测，后走上高校教学科研岗位。~Studied anomaly detection in open source communities and went on to teach and research at university.|research#observatory
-zhou-tianyi|2018|msc|周添一|曾任华东师大开源协会会长，入选 Google 编程之夏（GSoC 2020）。~Led ECNU’s open source association and was selected for Google Summer of Code in 2020.|learn#community
-wang-haoyue|2019|msc|王皓月|参与发起 Wuhan2020，与志愿者共同维护公益信息。~Helped launch Wuhan2020, where volunteers maintained public information together.|stories#wuhan
-lin-haiming|2019|msc|林海铭|参与发起 HyperCRX，担任 2021 年开源之夏导师。~Helped launch HyperCRX and mentored participants in OSPP 2021.|stories#plugin
-xia-xiaoya|2019|phd|夏小雅|发起 CHAOSS China，入选 2021、2022 年 Google Season of Docs，并担任开源之夏导师。~Helped start CHAOSS China, joined Google Season of Docs in 2021 and 2022 and mentored OSPP participants.|publications#leaderboard
-zhao-shengyu|2019|phd|赵生宇|参与发起 Wuhan2020 和 OpenDigger，担任开源之夏导师，研究协作网络中的贡献评价。~Helped start Wuhan2020 and OpenDigger, mentored OSPP participants and studied how to recognise contributions in networks.|publications#dynamics
-gu-yeming|2020|msc|顾业鸣|连续两年入选 GSoC（2021、2022），并担任 2022 年开源之夏导师。~Joined GSoC in 2021 and 2022 and mentored OSPP participants in 2022.|learn#community
-lin-yiren|2020|ug|林以任|本科阶段参与 HyperCRX 开发，入选 2022 年开源之夏。~Contributed to HyperCRX as an undergraduate and joined OSPP in 2022.|stories#plugin
-bi-fenglin|2021|phd|毕枫林|入选 2022 年阿里巴巴编程之夏，参与研究自然语言到数据库查询的转换。~Joined Alibaba Summer of Code in 2022 and worked on translating natural language into database queries.|publications#rbdq
-wu-taiwei|2021|msc|伍泰炜|入选 GSoC 2022 和 Linux 基金会导师计划。~Selected for GSoC 2022 and the Linux Foundation Mentorship Program.|learn#community
-tang-yenan|2021|msc|唐烨男|参与发起 HyperCRX，入选 2022 年开源之夏和阿里巴巴编程之夏。~Helped start HyperCRX and joined both OSPP and Alibaba Summer of Code in 2022.|publications#hypercrx
-zhang-xiangyu|2021|msc|张翔宇|入选 2022 年开源之夏，参与 Datawhale 社区。~Joined OSPP in 2022 and contributed to the Datawhale community.|learn#community
-zhang-xinran|2021|msc|张欣然|入选 2022 年开源之夏。~Selected for OSPP in 2022.|learn#community
-si-qi|2021|msc|司琦|入选 2022 年阿里巴巴编程之夏。~Selected for Alibaba Summer of Code in 2022.|learn#community
-huang-wenrui|2022|msc|黄温瑞|入选 2023 年开源之夏，参与开源课程贡献度评价研究。~Joined OSPP in 2023 and co-authored the study of contributions in open source courses.|publications#course
-wang-jie|2022|msc|王婕|入选 2023 年开源之夏，参与开源课程贡献度评价研究。~Joined OSPP in 2023 and co-authored the study of contributions in open source courses.|publications#course
-zhu-zhiwei|2022|msc|朱志炜|入选 2023 年开源之夏。~Selected for OSPP in 2023.|learn#community
-li-hongbin|2022|msc|李鸿斌|入选 2023 年开源之夏。~Selected for OSPP in 2023.|learn#community
-han-fanyu|2023|phd|韩凡宇|参与 OpenDigger 开发，研究开源评价与开放模型复用。~Contributed to OpenDigger and studied open source evaluation and model reuse.|publications#opendigger
-peng-jiaheng|2024|phd|彭佳恒|负责 OpenSODA 开源大赛运营，参与 ModelRank 研究。~Organised operations for the OpenSODA competition and co-authored the ModelRank study.|publications#modelrank
-chen-xiaowei|2024|eng|陈小伟|从产业中的教科研实践走进工程博士培养，参与开源生态时空分析研究。~Brought industry experience in education and research to an engineering doctorate and studied open source ecosystems across space and time.|publications#insight
-zhang-zhen|2025|phd|张震|获 2025 年 OpenSODA 大赛二等奖，在组会讨论面向开源治理的 AI 供应链设计。~Won a second prize at OpenSODA 2025 and presented a seminar on AI supply chains and open source governance.|https://github.com/X-lab2017/open-research/issues/333
-geng-hang|2025|eng|耿航|带着在腾讯从事开源工作的经验，攻读工程博士学位。~Brought experience as an open source specialist at Tencent to an engineering doctorate.|impact#industry
+chen-liang|2018|phd|陈亮~Liang Chen|研究开源社区异常检测，后走上高校教学科研岗位。~Studied anomaly detection in open source communities and went on to teach and research at university.|research#observatory
+zhou-tianyi|2018|msc|周添一~Tianyi Zhou|曾任华东师大开源协会会长，入选 Google 编程之夏（GSoC 2020）。~Led ECNU’s open source association and was selected for Google Summer of Code in 2020.|learn#community
+wang-haoyue|2019|msc|王皓月~Haoyue Wang|参与发起 Wuhan2020，与志愿者共同维护公益信息。~Helped launch Wuhan2020, where volunteers maintained public information together.|stories#wuhan
+lin-haiming|2019|msc|林海铭~Haiming Lin|参与发起 HyperCRX，担任 2021 年开源之夏导师。~Helped launch HyperCRX and mentored participants in OSPP 2021.|stories#plugin
+xia-xiaoya|2019|phd|夏小雅~Xiaoya Xia|发起 CHAOSS China，入选 2021、2022 年 Google Season of Docs，并担任开源之夏导师。~Helped start CHAOSS China, joined Google Season of Docs in 2021 and 2022 and mentored OSPP participants.|publications#leaderboard
+zhao-shengyu|2019|phd|赵生宇~Shengyu Zhao|参与发起 Wuhan2020 和 OpenDigger，担任开源之夏导师，研究协作网络中的贡献评价。~Helped start Wuhan2020 and OpenDigger, mentored OSPP participants and studied how to recognise contributions in networks.|publications#dynamics
+gu-yeming|2020|msc|顾业鸣~Yeming Gu|连续两年入选 GSoC（2021、2022），并担任 2022 年开源之夏导师。~Joined GSoC in 2021 and 2022 and mentored OSPP participants in 2022.|learn#community
+lin-yiren|2020|ug|林以任~Yiren Lin|本科阶段参与 HyperCRX 开发，入选 2022 年开源之夏。~Contributed to HyperCRX as an undergraduate and joined OSPP in 2022.|stories#plugin
+bi-fenglin|2021|phd|毕枫林~Fenglin Bi|入选 2022 年阿里巴巴编程之夏，参与研究自然语言到数据库查询的转换。~Joined Alibaba Summer of Code in 2022 and worked on translating natural language into database queries.|publications#rbdq
+wu-taiwei|2021|msc|伍泰炜~Taiwei Wu|入选 GSoC 2022 和 Linux 基金会导师计划。~Selected for GSoC 2022 and the Linux Foundation Mentorship Program.|learn#community
+tang-yenan|2021|msc|唐烨男~Yenan Tang|参与发起 HyperCRX，入选 2022 年开源之夏和阿里巴巴编程之夏。~Helped start HyperCRX and joined both OSPP and Alibaba Summer of Code in 2022.|publications#hypercrx
+zhang-xiangyu|2021|msc|张翔宇~Xiangyu Zhang|入选 2022 年开源之夏，参与 Datawhale 社区。~Joined OSPP in 2022 and contributed to the Datawhale community.|learn#community
+zhang-xinran|2021|msc|张欣然~Xinran Zhang|入选 2022 年开源之夏。~Selected for OSPP in 2022.|learn#community
+si-qi|2021|msc|司琦~Qi Si|入选 2022 年阿里巴巴编程之夏。~Selected for Alibaba Summer of Code in 2022.|learn#community
+huang-wenrui|2022|msc|黄温瑞~Wenrui Huang|入选 2023 年开源之夏，参与开源课程贡献度评价研究。~Joined OSPP in 2023 and co-authored the study of contributions in open source courses.|publications#course
+wang-jie|2022|msc|王婕~Jie Wang|入选 2023 年开源之夏，参与开源课程贡献度评价研究。~Joined OSPP in 2023 and co-authored the study of contributions in open source courses.|publications#course
+zhu-zhiwei|2022|msc|朱志炜~Zhiwei Zhu|入选 2023 年开源之夏。~Selected for OSPP in 2023.|learn#community
+li-hongbin|2022|msc|李鸿斌~Hongbin Li|入选 2023 年开源之夏。~Selected for OSPP in 2023.|learn#community
+han-fanyu|2023|phd|韩凡宇~Fanyu Han|参与 OpenDigger 开发，研究开源评价与开放模型复用。~Contributed to OpenDigger and studied open source evaluation and model reuse.|publications#opendigger
+peng-jiaheng|2024|phd|彭佳恒~Jiaheng Peng|负责 OpenSODA 开源大赛运营，参与 ModelRank 研究。~Organised operations for the OpenSODA competition and co-authored the ModelRank study.|publications#modelrank
+chen-xiaowei|2024|eng|陈小伟~Xiaowei Chen|从产业中的教科研实践走进工程博士培养，参与开源生态时空分析研究。~Brought industry experience in education and research to an engineering doctorate and studied open source ecosystems across space and time.|publications#insight
+zhang-zhen|2025|phd|张震~Zhen Zhang|获 2025 年 OpenSODA 大赛二等奖，在组会讨论面向开源治理的 AI 供应链设计。~Won a second prize at OpenSODA 2025 and presented a seminar on AI supply chains and open source governance.|https://github.com/X-lab2017/open-research/issues/333
+geng-hang|2025|eng|耿航~Hang Geng|带着在腾讯从事开源工作的经验，攻读工程博士学位。~Brought experience as an open source specialist at Tencent to an engineering doctorate.|impact#industry

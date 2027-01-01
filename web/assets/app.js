@@ -211,3 +211,24 @@ document.addEventListener('keydown',e=>{
     requested();window.addEventListener('hashchange',requested);
   }
 })();
+
+// Keep copy optional. Selecting the text and downloading the file also work offline.
+for (const button of document.querySelectorAll('[data-copy]')) {
+  const en=document.documentElement.lang==='en';
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+    const code=button.closest('.citation').querySelector('code');
+    const status=button.parentNode.querySelector('[role=status]');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent=en?'Copied':'已复制';
+    } catch {
+      const range=document.createRange();
+      range.selectNodeContents(code);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent=en?'Text selected. Use Copy or download the file.':'已选中，请手动复制或下载文件。';
+    }
+  });
+}

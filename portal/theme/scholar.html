@@ -1,5 +1,5 @@
 {% if key=='publications' %}
-<div class="filters" aria-label="{{t('按类型浏览~Browse by type')}}"><button data-kind="all" aria-pressed="true">{{t('全部~All')}} · {{pubs|length}}</button>{% for i in ['paper','book','report'] %}<button data-kind="{{i}}">{{labels[i]}} · {{pubs.values()|selectattr('kind','equalto',i)|list|length}}</button>{% endfor %}</div>
+<div class="filters" aria-label="{{t('按类型浏览~Browse by type')}}"><button data-kind="all" aria-pressed="true">{{t('全部~All')}} · {{pubs|length}}</button>{% for i in ['paper','book','report'] %}<button data-kind="{{i}}">{{labels[i]}} · {{pubs.values()|selectattr('kind','equalto',i)|list|length}}</button>{% endfor %}<a class="export-all" href="/data/{{lang}}/papers.bib" download="xlab-papers-{{lang}}.bib">{{t('导出全部论文引用~Export all papers')}} · BibTeX {{ic('down',16)}}</a></div>
 <section id="works">
 {% for p in pubs.values() %}
 <article class="record" id="{{p.id}}" data-type="{{p.kind}}">
@@ -9,6 +9,12 @@
 <div class="pair">{{link(p.url,t('论文原文~Paper') if p.kind=='paper' else (t('讲读版全文~Lecture edition') if p.id=='cosp' else t('查阅原文~Read the work')),'more','out')}}
 {% if p.second %}{{link(p.second,p.label,'more','out')}}{% endif %}
 {% if p.id=='modelrank' %}{{link('lineage',t('图解模型派生~Explore derivations'))}}{% elif p.id=='course' %}{{link('stories#classroom',t('课堂与产业~Classroom and industry'))}}{% elif p.id=='leaderboard' %}{{link('impact#industry',t('合作研究~Industry collaborations'))}}{% elif p.id=='hypercrx' %}{{link('people#lin-yiren',t('参与的同学~Student contributors'))}}{% elif p.id=='cosp' %}{{link('learn',T.learn)}}{% elif p.id=='ose' %}{{link('stories#monograph',t('写作缘起~Origin story'))}}{% endif %}</div>
+{% if p.kind=='paper' %}
+<details class="citation" data-skip-md="true">
+<summary>{{t('引用论文~Cite')}} · BibTeX</summary>
+<div><pre><code>{{citations[p.id]}}</code></pre>
+<div class="pair"><button hidden type="button" data-copy>{{t('复制引用~Copy BibTeX')}}</button><a href="/data/{{lang}}/citations/{{p.id}}.bib" download="xlab-{{p.id}}-{{lang}}.bib">{{t('下载引用~Download')}} .bib</a><span role="status"></span></div></div></details>
+{% endif %}
 </div></article>{% endfor %}</section>
 <p class="note">{{t('此处选录实验室成员参与的论文、著作和合作研究资料。报告以各自列明的编制与发布机构为准。链接可能指向不同语言的原始版本。~Selected publications and collaborative research. Please consult the original editions for institutional credits. Some sources are available in Chinese only.')}}</p>
 <div class="pair endlinks">{{link('archive',T.archive)}}{{link(gh+'/open-research/blob/main/publication.md',t('早期论文目录~Earlier publications'),'more','out')}}</div>

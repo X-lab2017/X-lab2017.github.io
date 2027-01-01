@@ -32,6 +32,43 @@ def declaration(source, host):
                 lead=html(opening), sections=sections, source=source)
 
 
+# The primary source URL stays intact even when the venue also assigns a DOI.
+# These two identifiers are published at the source_url entries in publications.psv.
+SOURCE_DOI = {'comrag': '10.18653/v1/2025.acl-industry.53', 'dynamics':'10.11896/jsjkx.250300005'}
+PROCEEDINGS = {'opendigger','hypercrx','comrag','rbdq','leaderboard'}
+
+
+def write_citations(dest, lang, records, put):
+    """Export only the authored papers. Preserve author order and title casing."""
+    entries={}
+    for record in records:
+        if record['kind']!='paper':
+            continue
+        key=record['id']
+        proceedings=key in PROCEEDINGS
+        kind='inproceedings' if proceedings else 'article'
+        venue=record['venue_or_edition'].split(' · ')
+        fields={'title':'{'+record['title']+'}', 'author':' and '.join(record['authors'])}
+        if proceedings:
+            fields['booktitle']=' — '.join(venue)
+        else:
+            fields['journal']=venue[0]
+            if len(venue)==3:
+                fields.update(number=venue[1],pages=venue[2].replace('–','--'))
+            elif len(venue)>1:
+                fields['note']=' · '.join(venue[1:])
+        fields['year']=str(record['year'])
+        if record.get('doi'):
+            fields['doi']=record['doi']
+        fields['url']=record['source_url']
+        body=',\n'.join('  '+name+' = {'+value+'}' for name,value in fields.items())
+        bib='@'+kind+'{xlab-'+key+'-'+fields['year']+',\n'+body+'\n}'
+        entries[key]=bib
+        put(dest/f'data/{lang}/citations/{key}.bib',bib)
+    put(dest/f'data/{lang}/papers.bib','\n\n'.join(entries.values()))
+    return entries
+
+
 def records(ctx):
     t, url, host = ctx['t'], ctx['url'], ctx['home']
     def address(key):
@@ -48,6 +85,10 @@ def records(ctx):
             record['authors'] = p['authors'].split(' · ')
         if urlsplit(p['url']).netloc=='doi.org':
             record['doi'] = urlsplit(p['url']).path.lstrip('/')
+        elif key in SOURCE_DOI:
+            record['doi']=SOURCE_DOI[key]
+        if p['kind']=='paper':
+            record['bibtex_url']=host+'/data/'+ctx['lang']+'/citations/'+key+'.bib'
         if p['second']:
             record['related'] = dict(label=p['label'], url=p['second'])
         if key=='modelrank':
@@ -82,11 +123,11 @@ def records(ctx):
 def metadata(key, ctx, description, data):
     host, lang, url = ctx['home'], ctx['lang'], ctx['url']
     orgid = host+'/#lab'
-    org = {'@type':'ResearchOrganization','@id':orgid, 'name':'X-lab 开放实验室',
-           'alternateName':['X-lab AI','X-lab Open Laboratory'], 'foundingDate':'2017',
+    org = {'@type':'ResearchOrganization','@id':orgid, 'name':'X-lab Open Laboratory',
+           'alternateName':['X-lab AI','X-lab 开放实验室'], 'foundingDate':'2017',
            'url':host+'/', 'sameAs':[ctx['gh']], 'logo':host+'/assets/Horizontal_ColorLight.svg',
-           'founder':{'@type':'Person','@id':host+'/will/#person', 'name':'王伟','alternateName':'Wei Wang',
-                      'url':host+'/will/'}}
+           'founder':{'@type':'Person','@id':host+'/will/#person', 'name':'Wei Wang','alternateName':'王伟',
+                      'url':host+'/en/will/'}}
     uri = host+url(key)
     main = {'@type':'WebPage','@id':uri+'#page','url':uri,'name':ctx['T'][key],
             'description':description, 'inLanguage':'zh-CN' if lang=='zh' else 'en',
@@ -205,10 +246,10 @@ def write_feeds(dest, host, editions, put):
     """Every relative folder under the homepage has an explicit, absolute permalink."""
     def dump(path, obj):
         put(dest/path,json.dumps(obj,ensure_ascii=False,indent=2))
-    feed={'version':1, 'name':'X-lab Open Laboratory', 'url':host+'/', 'editions':{}}
+    feed={'version':1, 'name':'X-lab Open Laboratory', 'url':host+'/', 'default_language':'en', 'editions':{}}
     for lang,edition in editions.items():
         zh = lang=='zh'
-        root = '' if zh else 'en/'
+        root = 'zh/' if zh else 'en/'
         pages, records = edition['pages'], edition['records']
         links = {'pages':pages, 'collections':{},'full_text':host+'/'+root+'llms-full.txt'}
         feed['editions'][lang]=links
@@ -218,13 +259,15 @@ def write_feeds(dest, host, editions, put):
             links['collections'][name]=entry
             dump(loc,dict(version=1,language=lang,collection=name,**entry,records=entries))
         put(dest/root/'llms-full.txt','\n---\n\n'.join(edition['texts']))
+    put(dest/'llms-full.txt','\n---\n\n'.join(text for lang in ('en','zh') for text in editions[lang]['texts']))
     dump('data/index.json',feed)
     lines=['# X-lab Open Laboratory · X-lab 开放实验室','',
         '> University-based research on open source, AI and innovation. Founded in 2017 and led by Wei Wang. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
         'The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.','',
         '## Data and sources','',
         f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',
-        f'- [Publications in Chinese]({host}/data/zh/publications.json) / [English]({host}/data/en/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
+        f'- [Publications in English]({host}/data/en/publications.json) / [中文]({host}/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
+        f'- [Bibliography]({host}/data/en/papers.bib): BibTeX for papers only. Review drafts and research agendas are listed separately.',
         f'- [引用说明]({host}/agents/index.md): 论文、报告和数据样本的引用边界。',
         f'- [Citation guide]({host}/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.']
     for lang,edition in editions.items():
@@ -232,6 +275,6 @@ def write_feeds(dest, host, editions, put):
         for key in ['home','neo-lab','research','publications','projects','insights','learn','people','will','impact','join','news','about','lineage','atlas','numbers','stories','decade','archive']:
             p=edition['pages'][key]
             lines.append(f"- [{p['title']}]({p['markdown']}): {p['description']}")
-    lines.extend(['','## Optional','', f'- [中文正文合集]({host}/llms-full.txt)',f'- [English pages]({host}/en/llms-full.txt)'])
+    lines.extend(['','## Optional','', f'- [English pages]({host}/en/llms-full.txt)',f'- [中文正文合集]({host}/zh/llms-full.txt)',f'- [Both languages]({host}/llms-full.txt)'])
     put(dest/'llms.txt','\n'.join(lines))
     put(dest/'robots.txt',f'Sitemap: {host}/sitemap.xml')

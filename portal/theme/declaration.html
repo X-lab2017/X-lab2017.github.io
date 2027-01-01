@@ -1,9 +1,12 @@
-<article class="declaration wrap">
-  <header>
+<article class="declaration">
+  <header class="essay-cover">
+    <div class="wrap"><div>
     <p class="date">{{declaration.imprint}}</p>
-    <h1>{{declaration.title}}</h1>
+    <h1>{{declaration.title.replace('Neo Lab','')}}<em>Neo Lab</em></h1>
     <p class="guiding">{{declaration.line}}</p>
+    </div><div class="engraved-mark" aria-hidden="true"><img alt="" src="{{asset('engraving.svg')}}" width="800" height="590"></div></div>
   </header>
+  <div class="wrap reading">
   <div class="contents" aria-label="{{t('宣言目录~Contents')}}">
     {% set brief=['十年回望~Our first decade','选择的前沿~Our frontier','未来三问~Three questions','研究方法~Methods','人才培养~Education','写给 2037 年~In 2037'] %}
     <ol>{% for s in declaration.sections %}<li><a href="#{{s.id}}"><span class="long">{{s.title}}</span><span class="brief">{{t(brief[loop.index0])}}</span></a></li>{% endfor %}</ol>
@@ -19,5 +22,6 @@
     {% endfor %}
     <p class="sig">{{t('X-lab 开放实验室~X-lab Open Laboratory')}}<br>{{t('二〇二七年元旦，上海~Shanghai, 1 January 2027')}}</p>
     <div class="by-topic further">{{link('decade',T.decade)}}{{link('research',T.research)}}{{link('people#photo',t('毕业合影~Graduation photographs'))}}{{link('join#contact',t('联系实验室~Contact us'))}}</div>
+  </div>
   </div>
 </article>

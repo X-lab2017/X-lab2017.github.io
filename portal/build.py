@@ -2,18 +2,18 @@
 import json, pathlib, shutil, hashlib
 from datetime import datetime, timezone, timedelta
 if __package__ == 'portal':
-    from . import siteexports as exports
+    from . import siteexports as exports, plates
 else:
-    import siteexports as exports
+    import siteexports as exports, plates
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
 GH="https://github.com/X-lab2017"
 PAGES={
  'home':'首页~Home','research':'研究方向~Research','publications':'学术成果~Publications','projects':'数据与项目~Projects','insights':'报告与洞察~Insights',
- 'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'社会服务~Engagement','about':'关于我们~About','join':'参与合作~Join us',
+ 'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'社会服务~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
- 'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'主题索引~Topic index',
+ 'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'研究图谱~Research atlas',
  'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide','404':'页面未找到~Page not found'}
 GROUPS=['开放数据~Open data','科学研究~Research','工具与平台~Tools','报告与标准~Reports & standards','教育与知识~Education','社会与未来~Society']
 LEGACY={'Home':'home','Home/about':'about','Home/news/news':'news','Home/events/events':'news','Achievements/achievements':'stories','Achievements/industrial_impact/industrial_impact':'stories','Achievements/publications/publications':'research','Members/members':'people','Project&Governance/projects/projects':'projects','Project&Governance/governance/standards':'insights#standards','Project&Governance/projects/opendigger README':'atlas#digger','Project&Governance/projects/hypercrx README':'atlas#crx'}
@@ -25,12 +25,13 @@ def put(file,body):
 def alias(path,target):
     put(path,'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>X-lab AI</title><link rel="canonical" href="'+HOST+target+'"><meta http-equiv="refresh" content="0;url='+target+'"><a href="'+target+'">前往 X-lab AI · Continue</a></html>')
 def build(dest):
+    plates.write(dest,put)
     env=Environment(loader=FileSystemLoader(ROOT/'theme'),autoescape=select_autoescape(['html']),undefined=StrictUndefined)
     env.filters['comma']=lambda i:format(i,',')
     stats=json.loads((ROOT/'activity.json').read_text(encoding='utf-8'))
     cutoff=datetime.fromisoformat(stats['until'].replace('Z','+00:00'))
     stamp=cutoff.astimezone(timezone(timedelta(hours=8))).strftime('%Y 年 %m 月 %d 日 %H:%M（北京时间）~') + cutoff.strftime('%d %b %Y, %H:%M UTC')
-    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py'])).hexdigest()[:10]
+    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py'])).hexdigest()[:10]
     people=[]
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()
@@ -47,7 +48,7 @@ def build(dest):
     assert [a[2] for a in figure['hubs']]==[227,123,118,94,81,66]
     urls=[]
     editions={}
-    for lang in ['zh','en']:
+    for lang in ['en','zh']:
         en=lang=='en'
         def t(s):
             a=s.split('~')
@@ -55,7 +56,10 @@ def build(dest):
         def url(key,other=False):
             k,sep,h=key.partition('#')
             assert k in PAGES,k
-            return ('/en/' if en!=other else '/')+('' if k=='home' else k+'/')+sep+h
+            # Serve English at / and keep both historical sets of deep links.
+            if k=='home':
+                return ('/' if en!=other else '/zh/')+sep+h
+            return ('/en/' if en!=other else '/')+k+'/'+sep+h
         titles={k:t(v) for k,v in PAGES.items()}
         groups=list(map(t,GROUPS))
         def items(name):
@@ -82,6 +86,7 @@ def build(dest):
         pubs={i:dict(id=i,kind=k,year=year,journal=j,title=title,authors=names,summary=ab,url=first,second=second,label=label) for i,k,year,j,title,names,ab,first,second,label in items('publications')}
         courses=items('courses')
         paths=items('paths')
+        names_zh={row[0]:row[3].split('~')[0] for row in rows('paths')}
         readings=items('readings')
         projects=items('projects')
         service=items('service')
@@ -103,9 +108,11 @@ def build(dest):
         args=dict(copyright_year=history[-1][0],courses=courses,paths=paths,levels=levels,readings=readings,projects=projects,service=service,url=url,t=t,lang=lang,en=en,T=titles,home=HOST,gh=GH,groups=groups,items=data,history=history,news=news,stats=stats,stamp=t(stamp),
                   hubs=figure['hubs'],pubs=pubs,agenda=agenda,labels=labels,current=current,archive=archive,repo_info=by_name,inventory=inventory,cohorts=cohorts,independent=independent,
                   roster=people,activity=activity,stories=stories,version=ver,asset=local,target=target,links=items('links'))
-        args.update(topics=exports.TOPICS,declaration=manifesto)
+        args.update(topics=exports.TOPICS,declaration=manifesto,names_zh=names_zh)
         records=exports.records(args)
         args['news_records']=records['news']
+        args['citations']=exports.write_citations(dest,lang,records['publications'],put)
+        args.update(graph=plates.graph(data,args['links']),positions=plates.points())
         editions[lang]=dict(records=records,pages={},texts=[])
         index=[]
         def index_item(name,desc,to,kind,extra=''):
@@ -115,7 +122,7 @@ def build(dest):
         for id,level,title,question,desc,href,cta in courses:
             index_item(title,question,'learn#'+id,levels[level]+' · '+titles['learn'],desc+' '+cta)
         for id,year,level,name,desc,ref in paths:
-            index_item(name,desc,'people#'+id,year+' · '+levels[level],id.replace('-',' ')+' '+t('同学 成长 级~Student cohort'))
+            index_item(name,desc,'people#'+id,year+' · '+levels[level],id.replace('-',' ')+' '+names_zh[id]+' '+t('同学 成长 级~Student cohort'))
         for year,category,title,credit,publisher in readings:
             index_item(title,credit,'learn#reading',year+' · '+publisher,t('教材 译著~Books translations'))
         for area,period,org,topic in projects:
@@ -124,7 +131,9 @@ def build(dest):
             index_item(org,role,'will#service',titles['will'],titles['impact']+' '+area)
         index_item(t('五项开源治理标准~Five open source governance standards'),'T/CESA 1270 · 2023','impact#standards',titles['impact'],'标准 贡献者 企业治理 社区 governance standards')
         index_item(t('毕业季合影~Graduation photos'),t('两张合影与同学的故事。~Two photographs and the stories of our students.'),'people#photo',titles['people'],'合照 校园 毕业照 group photo')
-        for p in pubs.values(): index_item(p['title'],p['summary'],'publications#'+p['id'],p['year']+' · '+labels[p['kind']],p['authors']+' '+p['journal'])
+        index_item(t('跨国合作研究~International research collaboration'),t('在不同社区复现研究、对比地区差异、共同设计教学实验。~Replicate a finding, compare ecosystems or test learning across classrooms.'),'join#international',titles['join'],'international global collaborate research partner 国际合作 联合研究')
+        index_item('BibTeX',t('下载论文引用，或在论文条目下复制单项引用。~Download citations for all papers or copy an individual entry.'),'publications',titles['publications'],'references bibliography cite 论文 引用 文献')
+        for p in pubs.values(): index_item(p['title'],p['summary'],'publications#'+p['id'],p['year']+' · '+labels[p['kind']],p['authors']+' '+p['journal']+' '+p['url'])
         for item in agenda: index_item(item['topic'],item['q'],'research#'+item['id'],titles['research'],item['how'])
         for key in list(titles)[1:-1]:
             index_item(titles[key],summaries[key],key,t('栏目~Section'),PAGES[key])
@@ -144,7 +153,7 @@ def build(dest):
         payload=json.dumps(dict(index=index,nodes=data,groups=groups,faq=len(guided)),ensure_ascii=False,separators=(',',':'))
         put(dest/'assets'/('index-'+lang+'.js'),'window.LAB='+payload+';')
         for key in PAGES:
-            if key=='404' and en: continue
+            if key=='404' and not en: continue
             path='404.html' if key=='404' else url(key).strip('/')+'/index.html'
             file=dest/path.lstrip('/')
             collection=next((c for c,p in exports.PAGES_FOR.items() if p==key),None)
@@ -162,7 +171,12 @@ def build(dest):
                 editions[lang]['texts'].append(md)
                 editions[lang]['pages'][key]=dict(title=name, description=summaries[key],url=uri,
                     markdown=uri+'index.md',sha256=hashlib.sha256(md.encode('utf-8')).hexdigest())
-                if not en: alias(dest/'zh'/path.lstrip('/'),url(key))
+                if en and key=='home':
+                    # Accessible even without JavaScript, retaining older /en/#... links.
+                    put(dest/'en/index.html',body)
+                    put(dest/'en/index.md',md)
+                elif not en and key!='home':
+                    alias(dest/'zh'/path.lstrip('/'),url(key))
         for old,key in LEGACY.items():
             alias(dest/('' if en else 'zh')/old/'index.html',url(key))
     exports.write_feeds(dest,HOST,editions,put)

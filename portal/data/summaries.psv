@@ -1,7 +1,7 @@
 # route | short abstract for the page, search results and public catalogues
-home|X-lab 开放实验室创立于 2017 年，研究人工智能如何扩展个人创新能力，以及开源如何让这种能力在全社会持续积累。~Founded in 2017, X-lab studies how AI expands one person’s ability to innovate and how open source lets others build on it.
-research|我们从软件工程、网络科学、教育学和公共治理出发，研究个人创造如何转化为社会持续创新的能力。~We study how individual creativity develops into a shared capacity for innovation through software engineering, network science, education and governance.
-publications|选录团队参与的论文、著作与报告。每项列出原文、署名和版本，并附可用的复现材料。~Selected papers, books and reports, with credits, editions, primary sources and available replication materials.
+home|X-lab 开放实验室于 2017 年创立于上海，研究人工智能如何扩展个人创新能力，以及开源如何让这种能力在全社会持续积累。~Founded in Shanghai in 2017, X-lab studies how artificial intelligence expands individual creativity and how open source lets others build on it.
+research|我们从软件工程、网络科学、教育学和公共治理出发，研究个人创造如何转化为社会持续创新的能力。~We bring software engineering, network science, education and governance to four questions about how innovation spreads.
+publications|选录团队参与的论文、著作与报告。每项列出原文、署名和版本，并附可用的复现材料。~Papers, books and reports with primary sources, citation exports and replication materials where available.
 projects|查找开源数据、研究方法、工具、报告和课程。早期项目单列在研究档案中。~Find open data, research methods, tools, reports and courses. Earlier projects are in the archive.
 insights|对读全球与中国开源发展报告，查阅统计口径、原始材料和治理标准。~Compare global and Chinese open source reports, their definitions, evidence and governance standards.
 learn|本科与研究生课程、公共教育平台、社区实践和自学资料。~Undergraduate and graduate courses, public learning platforms, community projects and self-study materials.
@@ -9,7 +9,7 @@ people|从师生的项目、论文和社区实践认识 X-lab。历史名录保�
 will|华东师范大学数据科学与工程学院教授、博士生导师，X-lab 开放实验室创始人。~Professor and doctoral supervisor, School of Data Science and Engineering, East China Normal University. Founder of X-lab.
 impact|国家战略、产业需求与高等教育如何在开源实践中相遇？查阅代表课题、公共服务和治理标准。~See selected research programmes, industry partnerships, public service and open source governance standards.
 about|用开源的方法研究开源，透过开源观察人类创新。~We study open source in the open to understand how people innovate.
-join|欢迎带着研究问题、复现记录、数据更正或合作需求联系我们。~Contact us with a research question, replication, data correction or collaboration proposal.
+join|欢迎带着研究问题、复现记录、数据更正或合作需求联系我们。~We invite researchers, educators, industry partners and open source communities worldwide to propose a joint study.
 lineage|以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。~Follow 5,111 declared derivation links across a sample of 5,777 model versions.
 archive|保留历年项目、课程、研究工具和组会记录。这里的版本反映当时的工作。~Historical projects, courses, research tools and seminar records in their original context.
 decade|2017 至 2027 年，从云计算课程、公益协作到全球开源观察与 AI 普惠。~2017 to 2027, from cloud computing classes and volunteering to international research and AI for All.

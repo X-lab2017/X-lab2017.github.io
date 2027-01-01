@@ -1,10 +1,23 @@
 /* Interior pages share an index of links followed by the primary text. */
-.pagehero {padding-block:clamp(30px,3.1vw,48px) 18px}
-.pagehero .wrap {display:grid;grid-template-columns:minmax(190px,29%) 1fr;align-items:baseline;gap:12px 5%}
-.pagehero p {line-height:1.9;max-width:50em}
+/* Scientific plates frame the page, with a clear margin around the text. */
+:root {--section:var(--blue)}
+.pagehero {background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden}
+.pagehero .wrap {position:relative;display:grid;grid-template-columns:minmax(0,62fr) minmax(0,34fr);gap:4%;align-items:center;min-height:198px}
+.pagehero .wrap>div:first-child {padding-block:37px 39px}
+.pagehero h1 {font-size:clamp(36px,3vw,48px);line-height:1.25}
+.pagehero h1:lang(en) {font-size:clamp(40px,4vw,61px);font-weight:500;letter-spacing:-.044em;line-height:1.12}
+.pagehero p {font-size:17px;line-height:1.75;max-width:44em;margin-top:13px}
+.marginal {position:absolute;right:-3%;width:42%;top:0;bottom:0;opacity:.82;mask-image:linear-gradient(90deg,transparent,#000 24%,#000 80%,transparent)}
+.marginal img {height:100%;width:100%;object-fit:cover}
+[data-theme=dark] .marginal img {filter:invert(1) hue-rotate(180deg)}
+body[data-page=atlas] .pagehero .wrap {display:block;min-height:auto}
+body[data-page=atlas] .pagehero p {max-width:none}
+body:not([data-page=home]) .sectionT h2:lang(en) {font-size:clamp(26px,2.25vw,34px);line-height:1.26}
+.guidebar .wrap a {font-weight:500}
+.guidebar a:hover {color:var(--ink)}
 .guidebar .wrap,.archive-nav,.filters,.chips,.chooser,.rfoot {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
-.guidebar .wrap {font-size:15px;border-bottom:1px solid var(--line);padding:3px 0 15px}
-.pagebody {padding:20px 0 64px}
+.guidebar .wrap {font-size:15px;border-bottom:1px solid var(--line);padding:17px 0}
+.pagebody {padding:25px 0 70px}
 .pagebody p {line-height:1.85}
 .pagebody p+p,.pagebody p+.pair,.pagebody p+.more,.pagebody h2+p,.pagebody h3+p,.pagebody p+.chips,.pagebody .chips+.pair,.plan {margin-top:11px}
 .pagebody .sectionT+p {margin-top:16px}
@@ -116,13 +129,20 @@ th {font-weight:500;color:var(--dim)}
   .rfoot {grid-column:2;justify-content:start}
   .figroom {grid-template-columns:1fr;gap:20px}
   .figroom .drawing {max-width:660px}
-  .pagehero .wrap {grid-template-columns:1fr}
+  .pagehero .wrap {grid-template-columns:1fr;min-height:168px}
+  .marginal {width:36%}
+  .pagehero .wrap>div:first-child {padding:30px 0;max-width:68%}
   .cols {grid-template-columns:1fr}
   .plain-list>div {grid-template-columns:27% 32% minmax(0,1fr)}
 }
 @media(max-width:700px) {
-  .pagehero {padding:24px 0 14px}
-  .pagehero h1 {font-size:28px}
+  .pagehero .wrap {min-height:auto}
+  .pagehero .wrap>div:first-child {max-width:100%;padding:23px 0}
+  .pagehero h1,.pagehero h1:lang(en) {font-size:clamp(29px,8.25vw,36px);letter-spacing:-.025em}
+  .pagehero h1 {max-width:78%}
+  .pagehero p {margin-top:10px}
+  .marginal {width:29%;right:-6%;height:81px;top:-8px;opacity:.56;mask-image:radial-gradient(closest-side at 58% 54%,black,transparent)}
+  body[data-page=atlas] .pagehero h1 {max-width:100%}
   .pagehero p,.pagebody p:not(.note) {font-size:15px;line-height:1.8}
   .guidebar .wrap,.archive-nav,.pagebody .filters,.chips,.chooser {font-size:14px;gap:4px 16px}
   .guidebar .wrap {padding-bottom:12px}
@@ -148,9 +168,73 @@ th {font-weight:500;color:var(--dim)}
   .roll>div {column-gap:14px}
 }
 @media print {
-  .filters,.chooser {display:none}
+  .filters,.chooser,.marginal {display:none}
+  .pagehero .wrap {display:block;min-height:0}
   .pagebody {padding:0}
   .tablewrap {overflow:visible}
   table {white-space:normal}
   .record,.path-row,.resource {break-inside:avoid}
 }
+/* A shared reading index, with distinct treatment for references and invitations. */
+.pagebody .recbody {max-width:965px}
+.eyelabel:lang(en),.kicker:lang(en),.recmeta span:lang(en) {font-size:12px;letter-spacing:.08em;font-weight:550;text-transform:uppercase}
+.recmeta strong,.milestone>span {font-weight:500;font-size:30px}
+.record:target,.resource:target,.manifesto:target {box-shadow:inset 3px 0 var(--blue);padding-inline-start:17px;background:linear-gradient(90deg,var(--paper),transparent 68%)}
+.record,.resource,.manifesto,.roll,.researchrow,.path-row,.service-line {transition:border-color .18s}
+:is(.record,.resource,.manifesto,.roll,.researchrow,.path-row,.service-line):hover {border-bottom-color:var(--rule)}
+.pagebody .recbody h2 {max-width:38em}
+.recbody h2 a:lang(en),.pagebody .manifesto h2:lang(en),.pagebody .agendaitem h3:lang(en) {letter-spacing:-.015em}
+.pagebody .manifesto h2:lang(en),.pagebody .agendaitem h3:lang(en) {font-size:clamp(22px,1.85vw,27px)}
+.pagebody .agendaitem {padding-block:32px}
+.pagebody .plan {margin-block:16px;padding:11px 15px;border-left-color:var(--blue);background:var(--paper)}
+.pagebody .plan+.chips {margin-top:16px}
+.pagebody .chips a {color:var(--text);border-color:var(--rule)}
+.pagebody .chips a:hover {color:var(--blue);border-color:var(--blue);text-decoration:none}
+.pagebody .chips+.pair {margin-top:17px}
+.pagebody .filters {border-color:var(--line)}
+.pagebody .filters button {padding:3px 0;font-weight:500}
+.pagebody .filters button[aria-pressed=true] {text-underline-offset:9px}
+.export-all {margin-left:auto;font-size:14px}
+.citation {margin-top:12px;font-size:14px;color:var(--text)}
+.citation summary {width:max-content;padding-block:2px;color:var(--blue);cursor:pointer}
+.citation summary:hover {text-decoration:underline}
+.citation>div {margin-top:10px;background:var(--paper);padding:14px 17px;border-left:2px solid var(--rule)}
+.citation pre {white-space:pre-wrap;margin:0 0 14px;overflow-wrap:anywhere}
+.citation code {font:13px/1.65 var(--mono)}
+.citation button {font-weight:600;color:var(--blue)}
+.citation button[hidden] {display:none}
+.proposal {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border-left:2px solid var(--blue);padding:16px 22px;margin-block:26px;background:var(--wash);font-size:15px}
+.proposal .more {margin:0!important}
+.triptych h3:lang(en),.goals h3:lang(en) {font-size:22px;letter-spacing:-.016em}
+.triptych h3:lang(en) {text-wrap:balance}
+.triptych .kicker,.goals .eyelabel {color:var(--copper)}
+.topic-ref .meta,.resource .meta {font-size:13px}
+.topic-ref h3:lang(en),.resource h3:lang(en) {font-size:21px}
+.topic-ref {padding-block:20px}
+.pagebody .intro {max-width:57em}
+body[data-page=decade] .archive-nav {justify-content:space-between}
+body[data-page=decade] .milestone {position:relative;padding:32px 0}
+body[data-page=decade] .milestone h2:lang(en) {font-size:26px}
+body[data-page=decade] .milestone:before {content:"";position:absolute;left:13%;top:0;bottom:0;width:1px;background:var(--line)}
+body[data-page=decade] .milestone:after {content:"";position:absolute;left:calc(13% - 4px);top:47px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--bg)}
+body[data-page=decade] .milestone:target:after {background:var(--copper);box-shadow:0 0 0 6px var(--active)}
+body[data-page=decade] #universe {margin-top:20px}
+@media(max-width:850px) {
+ .pagebody .filters {gap:8px 16px}
+ .export-all {margin-left:0}
+ .proposal {grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:700px) {
+ .pagebody .filters button,.pagebody .filters button[aria-pressed=true] {font-size:14px}
+ .pagebody .filters {gap:6px 14px}
+ .export-all {display:block;width:100%;font-size:13px}
+ .pagebody .manifesto h2:lang(en),.pagebody .agendaitem h3:lang(en) {font-size:21px}
+ .pagebody .agendaitem,body[data-page=decade] .milestone {padding-block:22px}
+ .pagebody .agendaitem h2 {color:var(--blue)}
+ .record:target,.resource:target,.manifesto:target {box-shadow:none;padding-inline-start:0;background:transparent}
+ .recmeta strong,.milestone>span {font-size:20px}
+ body[data-page=decade] .milestone h2:lang(en) {font-size:23px}
+ body[data-page=decade] .milestone:before,body[data-page=decade] .milestone:after {display:none}
+ .citation>div {padding:12px}
+}
+@media print {.citation,.export-all {display:none}}

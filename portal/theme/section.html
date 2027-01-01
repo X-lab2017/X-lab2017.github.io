@@ -8,11 +8,13 @@
 'publications':[('insights','报告与洞察~Reports'),('learn#reading','教材与译著~Textbooks'),('impact#standards','治理标准~Standards'),('archive','研究档案~Archives')],
 'numbers':[('learn','人才培养~Education'),('impact','社会服务~Engagement'),('people','师生与校友~People')],
 'stories':[('stories#wuhan','公益协作~Civic action'),('stories#classroom','开源课堂~Classroom'),('stories#impact','贡献评价~Evaluation'),('stories#geneva','国际交流~International exchange'),('decade','十年历程~Timeline')],
-'join':[('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
+'join':[('join#international','国际合作~International research'),('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
 'archive':[('decade','十年历程~Timeline'),('stories','实验室故事~Stories'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')]
 } %}
-<section class="pagehero"><div class="wrap">
-<h1>{{t('社会服务与产业合作~Public service and industry') if key=='impact' else (t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{description}}</p>
+{% set tone = 1 if key in ['publications','insights','numbers','news','lineage'] else 2 if key in ['people','will','learn','stories','decade'] else 3 if key in ['join','agents','impact','projects'] else 0 %}
+<section class="pagehero tone-{{tone}}"><div class="wrap"><div>
+<h1>{{t('社会服务与产业合作~Public service and industry') if key=='impact' else (t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{description}}</p></div>
+{% if key!='atlas' %}<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="{{asset('margin-'+tone|string+'.svg')}}"></div>{% endif %}
 </div></section>
 {% if key in navs %}<div class="guidebar"><div class="wrap">{% for dest,tag in navs[key] %}<a href="{{url(dest)}}">{{t(tag)}}</a>{% endfor %}</div></div>{% endif %}
 <div class="wrap pagebody">
@@ -24,6 +26,13 @@
 <p class="note">{{t('目录按当前研究议程选录实验室、合作者与生态伙伴的工作。版本、许可与维护状态以各原站为准。~This directory includes lab projects, collaborations and ecosystem partners. See each project for ownership, licensing and releases.')}}</p>
 <div class="pair endlinks">{{link('archive',t('早期项目与资料~Project archives'))}}{{link('numbers',t('查看仓库创建与更新记录~Repository activity'))}}</div>
 {% elif key=='atlas' %}
+{% from 'map.html' import atlas with context %}
+<div class="atlas-intro"><div>
+<h2>{{t('从一个项目出发~Start with one project')}}</h2>
+<p>{{t('选择一个圆点，就能读到这项工作的原始资料和它与其他主题的联系。也可以从下面的分类目录直接查找。~Select a point to find its sources and follow the links to related work. You can also browse by subject below.')}}</p>
+<p>{{t('每个圆点表示一项工作，圆点越大，站内关联越多。连线来自实验室整理的主题关系。颜色、位置和背景曲线仅用于排版。~Each point represents one topic. Larger points have more links in this index. The lab curates the connections. Colours, positions and background ribbons are illustrative.')}}</p>
+<div class="pair">{{link(gh+'/X-lab2017.github.io/blob/main/portal/data/links.psv',t('查阅关联表~Source table'),'more','out')}}{{link('agents',T.agents)}}</div>
+</div>{{atlas()}}</div>
 <div class="by-topic" id="pick">{% for g in groups %}<a href="#group-{{loop.index0}}">{{g}}</a>{% endfor %}</div>
 <div id="chart">
 {% for g in groups %}
@@ -133,7 +142,20 @@
 {% elif key=='about' %}
 {% include "lab.html" %}
 {% elif key=='join' %}
-<section class="partner" id="team">{{bar('COLLABORATION',t('带一个真实问题来~Bring us a question'),'join#contact',t('联系实验室~Contact us'))}}
+<section class="global" id="international">
+{{bar('',t('跨国合作研究~Work across borders'),'join#contact',t('联系实验室~Contact the lab'))}}
+<p>{{t('研究一个你熟悉的社区，是开展合作的好起点。我们尤其期待检验在一个国家、产业或课堂里观察到的现象，换一个环境是否依然成立。~Start with a community you know. We are particularly interested in testing whether a finding from one country, industry or classroom holds in another.')}}</p>
+<div class="triptych">
+{% for num,title,detail,ref,caption in [
+('01','复现一项研究~Replicate a study','从 ModelRank 的开放材料开始。换一个时间窗口，检验哪些模型依然是后来者的技术起点。~Use the ModelRank replication package to test which models remain influential when you change the time window.',pubs.modelrank.second,'复现代码与数据说明~Replication package'),
+('02','比较两地的开源生态~Compare ecosystems','带来你所在地区的公开项目清单。一起核对组织标签与缺失数据，再比较项目之间的协作关系。~Bring a list of public projects in your region. We can check gaps and organisation labels together before comparing collaboration networks.','research#observatory','全球开源研究~Global research'),
+('03','在不同课堂验证方法~Test learning across classrooms','设计一道新任务，观察用过 AI 的学生能否独立判断。共同讨论不同课程中可以比较的证据。~Design a fresh task to test whether students can make independent decisions after working with AI. Decide together what evidence is comparable across courses.','research#learning','教育研究~Education research')] %}
+<article><span class="eyelabel">{{num}}</span><h3>{{t(title)}}</h3><p>{{t(detail)}}</p>{{link(ref,t(caption))}}</article>
+{% endfor %}</div>
+<div class="proposal"><p>{{t('请简单介绍研究问题、可以共享的公开材料和你愿意做的第一步。初次联系时请勿发送个人数据或受限资料。~In your first email, describe your question, the public evidence available and one step you would like to take. Please omit personal datasets and restricted material.')}}</p>
+<a class="more" href="mailto:wwang@dase.ecnu.edu.cn?subject=X-lab%20research%20collaboration">wwang@dase.ecnu.edu.cn {{ic('out',14)}}</a></div>
+</section>
+<section class="partner part" id="team">{{bar('COLLABORATION',t('带一个真实问题来~Bring us a question'),'join#contact',t('联系实验室~Contact us'))}}
 <div class="triptych">
 {% for tag,name,text,to,act in [
 ('PUBLIC','政府与公共机构~Public institutions','一项投入能否形成持续参与？说明地区、领域和希望观察的变化，一起确认哪些证据能帮助判断。~Which investments lead to sustained participation? Identify a location, field and outcome so we can discuss the evidence.','insights','报告与洞察~Explore reports'),
