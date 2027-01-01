@@ -1,5 +1,5 @@
 {% if key=='publications' %}
-<div class="filters" aria-label="{{t('按类型浏览~Browse by type')}}"><button data-kind="all" aria-pressed="true">{{t('全部~All')}} · {{pubs|length}}</button>{% for i in ['paper','book','report'] %}<button data-kind="{{i}}">{{labels[i]}} · {{pubs.values()|selectattr('kind','equalto',i)|list|length}}</button>{% endfor %}{{link('insights',T.insights)}}</div>
+<div class="filters" aria-label="{{t('按类型浏览~Browse by type')}}"><button data-kind="all" aria-pressed="true">{{t('全部~All')}} · {{pubs|length}}</button>{% for i in ['paper','book','report'] %}<button data-kind="{{i}}">{{labels[i]}} · {{pubs.values()|selectattr('kind','equalto',i)|list|length}}</button>{% endfor %}</div>
 <section id="works">
 {% for p in pubs.values() %}
 <article class="record" id="{{p.id}}" data-type="{{p.kind}}">
@@ -32,7 +32,7 @@
 <p>{{t('先看一条可以独立查证的路径。千问数学版沿用千问通用版，英伟达团队又以数学版为基础继续开发。对于第一代通用模型，第二代是直接派生，第三代是通过数学版传递的复用。~Consider a separately documented example. A mathematics model was developed from a general Qwen model. NVIDIA then built on the maths variant. The first link is direct reuse of the original. The next is a further generation.')}}</p>
 <div class="lineage-example"><span>Qwen2.5-7B</span> → <a href="https://huggingface.co/Qwen/Qwen2.5-Math-7B/blob/b101308fe89651ea5ce025f25317fea6fc07e96e/README.md">Qwen2.5-Math-7B ↗</a> → <a href="https://huggingface.co/nvidia/OpenMath-Nemotron-7B/blob/ae96272a10a973161ce1e9940d10b920ced87da1/README.md">OpenMath-Nemotron-7B ↗</a></div>
 </div></article>
-<article class="manifesto"><h2>{{t('再读研究边界~What the sample covers')}}</h2><div>
+<article class="manifesto" id="scope"><h2>{{t('再读研究边界~What the sample covers')}}</h2><div>
 <p>{{t('本图依据《2026 中国开源发展报告》评审稿第五章图 5-8 的数据重绘，取自 2026 年 10 月 16 日的 Hugging Face 快照。上游按数据集次序连续取 12,000 条模型记录，保留两端均在样本内、由模型卡明确声明的基座关系。样本没有随机抽取，不能据此推算全平台的分布。~This redraw uses the data from Figure 5-8 of the China report review draft, based on a Hugging Face snapshot dated 16 October 2026. The source took 12,000 consecutive model records in dataset order. Both endpoints of each retained declaration are in the sample. This non-random selection cannot establish platform-wide shares.')}}</p>
 <p>{{t('我们按直接派生数选出六个基座，沿有向边逐层追踪并按版本去重。下游合计不含起点。这里只计可追踪的派生，不能推断模型能力或实际部署量。~The six highlighted bases have the most direct derivatives. Descendants are unique reachable versions along directed edges, excluding the base itself. These links do not measure capability or deployment.')}}</p>
 <div class="pair">{{link(gh+'/2026-COSD-Report/blob/main/report/v1.0/reading/05.md#p-90',t('原报告第 90 页~Report p. 90'),'more','out')}}{{link(gh+'/2026-COSD-Report/tree/3dde766fa1e74dec1fff56aef6a995b7e5f14b5a/data/editions/v1.0/chapters/05',t('节点与关系表~Source tables'),'more','out')}}{{link(gh+'/X-lab2017.github.io/blob/main/portal/lineage.py',t('复现本图~Reproduce the figure'),'more','out')}}</div></div></article>

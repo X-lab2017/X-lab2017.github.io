@@ -3,7 +3,7 @@
 {% for n,l in [(inventory|length,'公开仓库样本~Public repositories'),(independent|length,'剔除分叉与归档后~Excluding forks and archives'),(cohorts['2026']|length,'2026 年新建~Created in 2026'),(independent|selectattr('pushed','ge','2026-12')|list|length,'12 月有推送~Pushed in December')] %}
 <div><strong>{{n}}</strong><span>{{t(l)}}</span></div>
 {% endfor %}</div>
-<p class="note">{{t('取自 X-lab2017 组织的公开仓库快照，日期采用 UTC。后两项仅统计未归档的非分叉仓库。仓库可能由外部转入，创建时间不等于项目启动时间。推送包括数据自动更新、网站和文档维护。~Snapshot of public repositories in X-lab2017, in UTC. The last two figures exclude archived repositories and forks. Transferred repositories retain their creation dates. Pushes include automated data updates, website and documentation changes.')}}</p>
+<p class="note">{{t('取自 2026 年 12 月 31 日 X-lab2017 组织的公开仓库快照，日期采用 UTC。后两项仅统计未归档的非分叉仓库。仓库可能由外部转入，创建时间不等于项目启动时间。推送包括数据自动更新、网站和文档维护。~Public repositories in X-lab2017, as of 31 December 2026 (UTC). The last two figures exclude archived repositories and forks. Transferred repositories retain their creation dates. Pushes include automated data updates, website and documentation changes.')}}</p>
 <div class="part">{{bar('01',t('研究材料何时开始入库？~When were repositories created?'))}}</div>
 <div class="yearbars">{% for year,itemsInYear in cohorts|dictsort %}<div><b>{{itemsInYear|length}}</b><span style="height:{{72*(itemsInYear|length)/(cohorts.values()|map('length')|max)}}%"></span><small>{{year}}</small></div>{% endfor %}</div>
 <p class="note">{{t('按保留样本的创建年份分组。2026 年的 13 个新仓库均建于第四季度，涉及开放模型、年度报告、通识教育与知识传播等工作。~Grouped by creation year after exclusions. All 13 new repositories in 2026 date to the final quarter, including work on reports, education and public knowledge.')}}</p>

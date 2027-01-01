@@ -4,7 +4,7 @@
 ('flowers',1459,'鲜花与学位服~Flowers and academic gowns','毕业季，师生捧着鲜花在校园草坪上合影。~Students and teachers with a bouquet on the campus lawn at graduation.'),
 ('sun',1400,'阳光下的篮球~A basketball held up to the sun','同一片草坪上，毕业生举起篮球，前排同学坐在草地上。~At the same spot on the lawn, a graduate holds up a basketball while friends sit on the grass.') ] %}
 <a class="campus" data-print="{{loop.index0}}" href="{{asset('campus-'+code+'.webp')}}" {% if not loop.first %}hidden{% endif %} aria-label="{{t('查看原图~View full photograph')}} · {{t(title)}}">
-<img width="2048" height="{{height}}" {% if not loop.first %}loading="lazy"{% endif %} src="{{asset('campus-'+code+'.webp')}}" alt="{{t(alt)}}">
+<img width="2048" height="{{height}}" loading="lazy" src="{{asset('campus-'+code+'.webp')}}" alt="{{t(alt)}}">
 <span class="loupe">{{ic('expand',17)}}</span>
 </a>
 {% endfor %}

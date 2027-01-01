@@ -1,67 +1,66 @@
-{% from 'photo.html' import album with context %}
-<section class="nightsky">
-<div class="wrap opener-grid">
-<div class="thesis-open">
-<a class="epochline" href="{{url('decade')}}"><i></i> 2017 — 2027 <b>/</b> {{t('X-lab 开放实验室~X-lab Open Laboratory')}}</a>
-<h1>{% if en %}Open source<br>brings us <em>together.</em>{% else %}开源，把我们<br>连接在一起<em>。</em>{% endif %}</h1>
-<p>{% if en %}An interdisciplinary lab connecting national priorities, industry and higher education through open source. We study how people work and innovate together in the age of AI.{% else %}<span>我们是一间扎根大学的跨学科实验室。</span><span>以开源连接国家战略、产业需求与高等教育，</span><span>探索人工智能时代人类协作与创新的方式。</span>{% endif %}</p>
-<div class="herocta">{{link('about#neo',t('迈向 Neo Lab~Towards a Neo Lab'),'btn sunrise')}}{{link('decade',t('十年历程~Our first decade'),'decadelink','out')}}</div>
+<div class="wrap first-page">
+<section class="overview">
+  <div class="identity">
+    <h1>{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</h1>
+    {% if en %}
+    <p>We study how AI expands one person’s ability to innovate and how open source lets others build on it. Founded in 2017 by <a href="{{url('will')}}">Prof. Wei Wang</a> of East China Normal University, X-lab connects national priorities, industry and higher education.</p>
+    {% else %}
+    <p>X-lab 创立于 2017 年，由华东师范大学<a href="{{url('will')}}">王伟</a>教授主持。我们以开源连接国家战略、产业需求与高等教育，研究人工智能如何扩展个人的创新能力，开源又如何让这种能力在全社会持续积累。</p>
+    {% endif %}
+    <div class="by-topic" id="threads">
+      {% for slug,topic in [('evaluation','开源评价学~Open source evaluation'),('agents','人机协作~Human–AI collaboration'),('observatory','开源治理~Governance'),('learning','开放教育~Education')] %}
+      <a href="{{url('research#'+slug)}}">{{t(topic)}}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="anniversary">
+    <small>{{t('十周年宣言~Tenth anniversary')}} <span>2017–2027</span></small>
+    <h2><a href="{{url('neo-lab')}}">{{declaration.title}}</a></h2>
+    <p>{{declaration.line}}</p>
+    <div class="by-topic">{{link('neo-lab',t('阅读宣言~Declaration'))}}<a href="{{url('decade')}}">{{T.decade}}</a></div>
+  </aside>
+</section>
+<div class="reading-grid">
+  <section class="selected">
+    {{bar('',t('代表研究~Selected research'),'publications',t('全部成果~All publications'))}}
+    {% for id,short,venue,title,other,label in [
+      ('modelrank','ModelRank','ACM TOSEM','哪些开放模型成为后续创新的技术起点？~Which open models become starting points for new work?','lineage','模型派生网络~Model network'),
+      ('opendigger','OpenDigger','WWW','如何评价开源社区的健康与可持续性？~How can we evaluate the health of open source communities?',items.digger.repo,'开源代码~Source code'),
+      ('leaderboard','OpenRank','ICSE','公开贡献榜如何影响开发者协作？~How do public leaderboards shape collaboration?','publications#course','课堂研究~Classroom study')
+    ] %}
+    {% set p=pubs[id] %}
+    <article class="finding">
+      <div class="journal"><h3><a href="{{url('publications#'+id)}}">{{short}}</a></h3><small>{{venue}} · {{p.year}}</small></div>
+      <p><a href="{{url('publications#'+id)}}">{{t(title)}}</a></p>
+      <div class="by-topic"><a href="{{p.url}}">{{t('论文原文~Paper')}}</a><a href="{{p.second}}">{{p.label}}</a><a {% if loop.first %}id="plate" {% endif %}href="{{target(other)}}">{{t(label)}}</a></div>
+    </article>
+    {% endfor %}
+  </section>
+  <section class="quick">
+    {{bar('',t('常用资源~Resources'),'projects',t('全部项目~All projects'))}}
+    <ul>
+    {% for name,label,path in [
+      ('OpenDigger','开源数据~Data',items.digger.link),
+      ('OpenDipper','开源北斗~Observatory',items.dipper.link),
+      ('全球开源发展报告~Global report','2026',items.gosd.link),
+      ('中国开源发展报告~China report','2026 · 评审稿~2026 · Draft',items.cosd.link),
+      ('开源评价学~Open Source Evaluatology','专著评审稿~Draft',items.book.link),
+      ('开源通识读本~Open Source Primer','两个版本~Editions','publications#cosp'),
+      ('本科与研究生课程~University courses','课程资料~Syllabi','learn#courses'),
+      ('开源知识库~Open source library','COSP',items.library.link)
+    ] %}
+    <li><a {% if loop.index in [1,2,8] %}id="item-{{ {1:'digger',2:'dipper',8:'library'}[loop.index] }}" {% endif %}href="{{target(path)}}"><span>{{t(name)}}</span><small>{{t(label)}}</small></a></li>
+    {% endfor %}</ul>
+  </section>
+  <section class="notes">
+    {{bar('',t('近期动态~Recent news'),'news',t('全部动态~All news'))}}
+    {% for date,name,source in news[:4] %}{{stack(date,name,source)}}{% endfor %}
+  </section>
+  <section class="quick">
+    {{bar('',t('联系与合作~Work with us'),'join',t('参与方式~How to join'))}}
+    <ul>{% for title,dest in [('师生与校友~Students and alumni','people#paths'),('科研与产业合作~Research and industry','join#team'),('贡献代码与数据~Contribute code and data','join#build'),('AI Agent 访问指南~AI agent guide','agents')] %}
+    <li><a {% if loop.first %}id="community" {% endif %}href="{{url(dest)}}">{{t(title)}} {{ic('right',15)}}</a></li>{% endfor %}</ul>
+    <div class="by-topic memories"><a id="photo" href="{{url('people#photo')}}">{{t('毕业合影~Photos')}}</a><a id="item-shui" href="{{url('learn#platform')}}">{{t('水杉在线~ShuiShan')}}</a><a href="{{gh}}">GitHub</a></div>
+  </section>
 </div>
-<div class="threads">
-<canvas id="threads" width="920" height="650" aria-hidden="true"></canvas>
-{% for text,href in [('国家战略~National priorities','impact#public'),('产业需求~Industry','impact#industry'),('高等教育~Higher education','learn#courses'),('开源社区~Communities','people#paths')] %}
-<a class="strand strand-{{loop.index}}" href="{{url(href)}}"><i></i><span>{{t(text)}}</span>{{ic('out',13)}}</a>
-{% endfor %}
-</div></div></section>
-<section class="wrap reunion" id="community">
-<div class="memory">
-<div class="kicker">PEOPLE　/　X-LAB</div>
-<h2>{{t('从 X-lab 走出来的同学们~The people who grew up with X-lab')}}</h2>
-<p>{{t('毕业季，我们在华东师大的草坪上合影。照片里的人换了一届又一届，有些项目却一直有人接着做。~At graduation we gather on the lawn at East China Normal University. The faces change from year to year. Some of the projects stay with us.')}}</p>
-<p>{{t('林以任读本科时参与了 HyperCRX。顾业鸣入选谷歌编程之夏，又在开源之夏担任导师。王皓月和赵生宇参与发起 Wuhan2020，后来，赵生宇又和伙伴们做起了 OpenDigger。~Yiren Lin contributed to HyperCRX as an undergraduate. Yeming Gu went from Google Summer of Code to mentoring. Haoyue Wang and Shengyu Zhao helped start Wuhan2020. Zhao later helped launch OpenDigger.')}}</p>
-<div class="pair">{{link('people#paths',t('同学们的故事~Student stories'))}}{{link('learn#courses',t('本科与研究生课程~Courses'))}}</div>
-</div>{{album()}}
-</section>
-<section class="wash"><div class="wrap paperblock">
-{{bar('ACROSS DISCIPLINES',t('一个问题，走进三个现场~One question in three settings'),'impact',T.impact)}}
-<div class="feature-lead"><h3>{{t('谁的贡献被看见了？~Whose work gets noticed?')}}</h3>
-<p>{{t('一名学生替同伴复现了错误，一位工程师花了几天审查代码。他们可能都没提交一行新代码。怎样看见这些工作？~A student reproduces a bug. An engineer spends days reviewing a patch. Neither writes a new line of code. How do we recognise that work?')}}</p></div>
-<div class="triptych">
-{% for tag,title,body,to,act in [
-('大学课堂~Classroom','评价一次学习~Assessing learning','对照课程作业和协作记录，研究学生通过讨论、评审与修改学到了什么。~Compare assignments and collaboration records to understand what students learn through review.','publications#course','OpenRank 课堂研究~Classroom study'),
-('产业实践~Industry','观察一个社区~Observing a community','走进阿里巴巴发起的七个开源项目，追踪公开贡献榜与开发者协作的关系。~Across seven Alibaba projects, researchers studied how a public leaderboard relates to collaboration.','stories#impact','ICSE 实证研究~ICSE field study'),
-('公共标准~Standards','形成共同的尺度~Agreeing on criteria','制定开源治理标准时，还需要解释技术贡献和治理贡献各自包含哪些工作。~Standards require contributors to agree on what counts as technical work and what counts as governance.','impact#standards','五项开源治理标准~Governance standards')] %}
-<article><span class="kicker">0{{loop.index}}　/　{{t(tag)}}</span><h3>{{t(title)}}</h3><p>{{t(body)}}</p>{{link(to,t(act))}}</article>
-{% endfor %}</div></div></section>
-<section class="wrap latest">{{bar('SELECTED WORK',t('近期研究成果~Recent publications'),'publications',t('全部学术成果~All publications'))}}
-<div class="highlights">
-{% for id,title,caption,tag in [
-('modelrank','ModelRank 如何识别模型复用的技术起点~Identifying the models that others build on','从下载到派生，理解开放模型如何影响后续开发。~Tracing influence through successive generations of models.','ACM TOSEM · 2026'),
-('gosd26','从全球到中国，观察开源生态的演变~Open source in China and across the world','对读全球与中国开源发展报告，从数据回到协作现场。~Two reports connect global trends to local communities.','GOSD & COSD · 2026'),
-('cosp','开源通识读本的两条阅读路径~Two paths through China’s Open Source Primer','讲读版从实践入手，研读版深入开源创新的基本原理。~From policy and practice to the principles of open innovation.','COSP · 2026')] %}
-<a class="highlight" href="{{url('insights' if id=='gosd26' else 'publications#'+id)}}"><div class="engrave">{{ornament(id)}}</div>
-<small>{{tag}} {{ic('out',15)}}</small><h3>{{t(title)}}</h3><p>{{t(caption)}}</p></a>
-{% endfor %}</div>
-</section>
-
-<section class="evidence"><div class="wrap study-figure"><div class="feature-text">
-<div class="kicker">RESEARCH FIGURE　/　01</div>
-<h2>{{t('一个开放模型，能成为多少人创新的起点？~How far can an open model travel?')}}</h2>
-<p>{{t('在 5,777 个模型版本中，我们沿着开发者声明的 5,111 条派生关系，观察一项成果怎样被沿用、修改和再次发布。点选图中的模型，追踪它的下一代。~We followed 5,111 declared links across 5,777 model versions to trace how work is reused and released again. Select a base model to follow its descendants.')}}</p>
-{{link('lineage',T.lineage)}}</div>
-{{plate()}}</div></section>
-<section class="wash"><div class="wrap paperblock workareas">
-<div>{{bar('RESEARCH AGENDA',t('开源如何改变人类创新的方式？~How does open source change innovation?'))}}<p>{{t('知识的积累，怎样转化为社会创新能力的积累？~When does the accumulation of knowledge expand society’s capacity to innovate?')}}</p>{{link('research',t('阅读研究议程~Explore the agenda'))}}</div>
-<div class="questions">{% for r in agenda %}<a href="{{url('research#'+r.id)}}"><small>0{{loop.index}}</small><div><h3>{{r.topic}}</h3><p>{{r.q}}</p></div>{{ic('right',21)}}</a>{% endfor %}</div>
-</div></section>
-
-<div class="wrap paperblock">{{bar('OPEN INFRASTRUCTURE',t('研究工具与学习资源~Tools for research and learning'),'projects',T.projects)}}
-<div class="labgrid">{% for i in ['digger','dipper','shui'] %}{{smallcard(i)}}{% endfor %}</div>
-<div class="pair">{{link('atlas',T.atlas,'more','atlas')}}{{link('numbers',T.numbers)}}{{link('insights',T.insights)}}<a class="more" id="item-library" href="{{items.library.link}}">{{items.library.name}} {{ic('out',17)}}</a>{{link(items.all.link,t('AI 普惠宣言~AI for All manifesto'),'more','out')}}</div></div>
-<section class="wash"><div class="wrap paperblock dates">{{bar('LAB NOTES',T.news,'news',t('更多动态~All news'))}}
-{% for date,name,i in news[:4] %}{{stack(date,name,items[i].link)}}{% endfor %}</div></section>
-
-<div class="wrap paperblock historyhome">
-<div>{{bar('2017 — 2027',t('开源点亮未来~A future lit by open source'))}}<p>{{t('从一门云计算课、一次公益协作，到全球开源观察。这十年里，哪些问题值得我们带到下一个十年？~From a cloud computing course and a volunteer project to a global observatory. Which questions should travel with us into the next decade?')}}</p></div>
-<div>{{link('about#neo',t('迈向前沿实验室~Towards a Neo Lab'))}}{{link('stories',T.stories)}}{{link('archive',T.archive)}}{{link('join',T.join)}}</div>
 </div>

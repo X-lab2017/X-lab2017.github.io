@@ -1,0 +1,237 @@
+"""Read the declaration and export static, language-specific research records."""
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
+from markdown import markdown
+from markupsafe import Markup
+
+TOPICS = {
+    'publications': '论文、著作与报告~Papers, books and reports',
+    'research': '研究问题与设想~Questions and proposed studies',
+    'projects': '项目与历史档案~Projects and archives',
+    'courses': '本科与研究生课程~University courses',
+    'news': '实验室动态~News',
+}
+PAGES_FOR = dict(publications='publications', research='research', projects='projects', courses='learn', news='news')
+
+
+def declaration(source, host):
+    """Keep GitHub articles readable and use same-origin links for local preview."""
+    def html(text):
+        return Markup(markdown(text).replace('href="'+host+'/','href="/').replace('href="/ai-for-all/"', 'href="'+host+'/ai-for-all/"'))
+    lead, *parts = re.split(r'<!-- ([a-z-]+) -->\s*## ', source.strip())
+    title, imprint, line, opening = lead.split('\n\n', 3)
+    sections = []
+    for slug, part in zip(parts[::2], parts[1::2]):
+        heading, body = part.split('\n', 1)
+        sections.append(dict(id=slug, title=heading.strip(), body=html(body)))
+    assert [s['id'] for s in sections] == ['roots','frontier','questions','method','education','horizon']
+    return dict(title=title.removeprefix('# '), imprint=imprint.strip('*'), line=line,
+                lead=html(opening), sections=sections, source=source)
+
+
+def records(ctx):
+    t, url, host = ctx['t'], ctx['url'], ctx['home']
+    def address(key):
+        return urljoin(host, key if key.startswith(('https://','/')) else url(key))
+    out = {key: [] for key in TOPICS}
+    status = dict(ose='review_draft', cosd26='review_draft',
+                  cosp='review_and_working_editions', gosd26='research_materials')
+    for key, p in ctx['pubs'].items():
+        record = dict(id=key, title=p['title'], kind=p['kind'], year=int(p['year']),
+                      venue_or_edition=p['journal'], credit=p['authors'], description=p['summary'],
+                      status=status.get(key, 'published'), source_url=p['url'],
+                      cite_url=address('publications#'+key))
+        if p['kind']=='paper' or key=='ose':
+            record['authors'] = p['authors'].split(' · ')
+        if urlsplit(p['url']).netloc=='doi.org':
+            record['doi'] = urlsplit(p['url']).path.lstrip('/')
+        if p['second']:
+            record['related'] = dict(label=p['label'], url=p['second'])
+        if key=='modelrank':
+            record['study'] = dict(first_month='2024-07', last_month='2026-02', months=20,
+                models=721364, derivation_edges=705948, source_url=record['source_url'])
+            record['illustration'] = dict(snapshot_date='2026-10-16', model_versions=5777,
+                direct_derivations=5111, sampling='non_random', source_url=address('lineage#scope'),
+                source_edition='COSD 2026, review draft, Figure 5-8', part_of_study=False)
+        out['publications'].append(record)
+    for a in ctx['agenda']:
+        out['research'].append(dict(id=a['id'], name=a['topic'], question=a['q'], status='research_agenda',
+            context=a['reason'], approach=a['how'], open_question=a['plan'], project_ids=a['ids'],
+            cite_url=address('research#'+a['id']), related_url=address(a['url'])))
+    for key, item in ctx['items'].items():
+        out['projects'].append(dict(id=key, name=item['name'], category=ctx['groups'][item['g']],
+            scope=item['scope'], edition_or_role=item['status'], description=item['desc'],
+            source_url=address(item['link']), repository_url=item['repo'] or None,
+            cite_url=address(('archive' if item['scope']=='archive' else 'projects')+'#item-'+key),
+            connections=[dict(id=peer, relation=why) for peer,why in item['edges']],
+            readings=[dict(label=label, url=address(ref)) for ref,label in item['related']]))
+    for key, level, title, question, summary, ref, label in ctx['courses']:
+        out['courses'].append(dict(id=key, title=title, level=ctx['levels'][level], question=question,
+            description=summary, status='selected_teaching_materials', source_url=address(ref),
+            source_label=label, cite_url=address('learn#'+key)))
+    for date,name,source in ctx['news']:
+        slug=date+'-'+hashlib.sha256(address(source).replace('/en/','/').encode()).hexdigest()[:10]
+        out['news'].append(dict(id=slug, date=date, title=name, source_url=address(source),
+                                cite_url=address('news#news-'+slug)))
+    return out
+
+
+def metadata(key, ctx, description, data):
+    host, lang, url = ctx['home'], ctx['lang'], ctx['url']
+    orgid = host+'/#lab'
+    org = {'@type':'ResearchOrganization','@id':orgid, 'name':'X-lab 开放实验室',
+           'alternateName':['X-lab AI','X-lab Open Laboratory'], 'foundingDate':'2017',
+           'url':host+'/', 'sameAs':[ctx['gh']], 'logo':host+'/assets/Horizontal_ColorLight.svg',
+           'founder':{'@type':'Person','@id':host+'/will/#person', 'name':'王伟','alternateName':'Wei Wang',
+                      'url':host+'/will/'}}
+    uri = host+url(key)
+    main = {'@type':'WebPage','@id':uri+'#page','url':uri,'name':ctx['T'][key],
+            'description':description, 'inLanguage':'zh-CN' if lang=='zh' else 'en',
+            'publisher':{'@id':orgid}}
+    if key=='home':
+        main['name'] = ctx['t']('X-lab 开放实验室~X-lab Open Laboratory')
+        main['mainEntity'] = {'@id':orgid}
+    elif key=='will':
+        main.update({'@type':'ProfilePage', 'mainEntity':{'@id':host+'/will/#person'}})
+    elif key=='neo-lab':
+        main['mainEntity']={'@type':'Article', 'headline':ctx['declaration']['title']+' · '+ctx['T'][key],
+            'datePublished':'2027-01-01', 'author':{'@id':orgid},'url':uri, 'inLanguage':main['inLanguage'],
+            'abstract':description, 'hasPart':[{'@type':'WebPageElement','name':s['title'],'url':uri+'#'+s['id']}
+                for s in ctx['declaration']['sections']]}
+    elif key in ('publications','learn'):
+        entries=[]
+        for record in data['publications' if key=='publications' else 'courses']:
+            o={'@type':{'paper':'ScholarlyArticle','report':'Report','book':'Book'}.get(record.get('kind'),'Course'),
+               'name':record['title'], 'description':record['description'], 'url':record['cite_url']}
+            if key=='publications':
+                o.update(url=record['source_url'], creativeWorkStatus=record['status'])
+                if record['status']=='published': o['datePublished']=str(record['year'])
+                if record.get('authors'): o['author']=[{'@type':'Person','name':s} for s in record['authors']]
+                if record.get('doi'): o['identifier']='doi:'+record['doi']
+            entries.append({'@type':'ListItem','position':len(entries)+1,'item':o})
+        main.update({'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':entries}})
+    return {'@context':'https://schema.org','@graph':[org, main]}
+
+class Reader(HTMLParser):
+    """Extract primary, static text only. Do not execute scripts or fetch links."""
+    def __init__(self, page_url):
+        super().__init__()
+        self.url = page_url
+        self.main = False
+        self.ignored = []
+        self.text = []
+        self.link = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag=='main':
+            self.main=True
+            return
+        if not self.main: return
+        if self.ignored:
+            if tag==self.ignored[-1]: self.ignored.append(tag)
+            return
+        if tag in ('script','style','canvas','svg','button','noscript','select') or a.get('data-skip-md') is not None:
+            self.ignored.append(tag)
+            return
+        if tag=='a':
+            if 'stack' in a.get('class','').split():
+                self.text.append('\n- ')
+            self.link=urljoin(self.url,a['href'])
+            self.text.append('[')
+        elif tag in ('h1','h2','h3','h4'): self.text.append('\n\n'+'#'*int(tag[-1])+' ')
+        elif tag=='div' and 'id' in a and a['id'] in ('undergraduate','graduate','experience','courses'):
+            self.text.append('\n\n<'+self.url+'#'+a['id']+'>\n\n')
+        elif tag=='blockquote': self.text.append('\n\n> ')
+        elif tag in ('section','article'):
+            self.text.append('\n\n')
+            if a.get('id'): self.text.append('<'+self.url+'#'+a['id']+'>\n\n')
+        elif tag=='li': self.text.append('\n- ')
+        elif tag=='tr': self.text.append('\n| ')
+        elif tag=='thead': self.headers = 0
+        elif tag=='th': self.headers += 1
+        elif tag in ('br','div','dd','dt','figcaption','summary'): self.text.append('\n')
+        elif tag in ('small','b','span','strong','time','code'): self.text.append(' ')
+        elif tag=='img': self.text.append(a.get('alt',''))
+
+    def handle_endtag(self, tag):
+        if tag=='main':
+            self.main=False
+        if not self.main: return
+        if self.ignored:
+            if self.ignored[-1]==tag: self.ignored.pop()
+            return
+        if tag=='a':
+            self.text.append(']('+self.link+') ')
+            self.link=None
+        elif tag in ('td','th'): self.text.append(' | ')
+        elif tag=='thead': self.text.append('\n|'+' --- |'*self.headers)
+        elif tag in ('p','li','div','dd','dt','figcaption','summary','br','table'): self.text.append('\n')
+        elif tag in ('h1','h2','h3','h4','section','article','blockquote'): self.text.append('\n\n')
+        elif tag in ('small','b','span','strong','time','code'): self.text.append(' ')
+
+    def handle_data(self, data):
+        if self.main and not self.ignored:
+            self.text.append(re.sub(r'\s+', ' ',data))
+
+    def render(self, html):
+        self.feed(html)
+        self.close()
+        text=re.sub(r' *\n *','\n',''.join(self.text))
+        text=re.sub(r'\n\n(?=\| )', '\n', text)
+        text=re.sub(r'\n{3,}', '\n\n', text)
+        return re.sub(' +',' ',text).strip().replace('[ ', '[').replace(' ](', '](')
+
+
+def export_page(html, address, lang, declaration_source=None):
+    if declaration_source:
+        text = re.sub(r'<!-- ([a-z-]+) -->', lambda m:'<'+address+'#'+m[1]+'>\n', declaration_source)
+        text += ('\nX-lab 开放实验室  \n二〇二七年元旦，上海' if lang=='zh'
+                 else '\nX-lab Open Laboratory  \nShanghai, 1 January 2027')
+    else:
+        text = Reader(address).render(html)
+    offset = text.index('# ')
+    heading, body = text[offset:].split('\n',1)
+    body = text[:offset] + body
+    assert heading.startswith('# '), address
+    citation = '引用地址' if lang=='zh' else 'Canonical page'
+    return f'{heading}\n\n{citation} · <{address}>\n\n{body.strip()}\n'
+
+
+def write_feeds(dest, host, editions, put):
+    """Every relative folder under the homepage has an explicit, absolute permalink."""
+    def dump(path, obj):
+        put(dest/path,json.dumps(obj,ensure_ascii=False,indent=2))
+    feed={'version':1, 'name':'X-lab Open Laboratory', 'url':host+'/', 'editions':{}}
+    for lang,edition in editions.items():
+        zh = lang=='zh'
+        root = '' if zh else 'en/'
+        pages, records = edition['pages'], edition['records']
+        links = {'pages':pages, 'collections':{},'full_text':host+'/'+root+'llms-full.txt'}
+        feed['editions'][lang]=links
+        for name,entries in records.items():
+            loc=f'data/{lang}/{name}.json'
+            entry={'url':host+'/'+loc,'count':len(entries),'page':pages[PAGES_FOR[name]]['url']}
+            links['collections'][name]=entry
+            dump(loc,dict(version=1,language=lang,collection=name,**entry,records=entries))
+        put(dest/root/'llms-full.txt','\n---\n\n'.join(edition['texts']))
+    dump('data/index.json',feed)
+    lines=['# X-lab Open Laboratory · X-lab 开放实验室','',
+        '> University-based research on open source, AI and innovation. Founded in 2017 and led by Wei Wang. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
+        'The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.','',
+        '## Data and sources','',
+        f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',
+        f'- [Publications in Chinese]({host}/data/zh/publications.json) / [English]({host}/data/en/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
+        f'- [引用说明]({host}/agents/index.md): 论文、报告和数据样本的引用边界。',
+        f'- [Citation guide]({host}/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.']
+    for lang,edition in editions.items():
+        lines.extend(['','## '+('中文' if lang=='zh' else 'English'),''])
+        for key in ['home','neo-lab','research','publications','projects','insights','learn','people','will','impact','join','news','about','lineage','atlas','numbers','stories','decade','archive']:
+            p=edition['pages'][key]
+            lines.append(f"- [{p['title']}]({p['markdown']}): {p['description']}")
+    lines.extend(['','## Optional','', f'- [中文正文合集]({host}/llms-full.txt)',f'- [English pages]({host}/en/llms-full.txt)'])
+    put(dest/'llms.txt','\n'.join(lines))
+    put(dest/'robots.txt',f'Sitemap: {host}/sitemap.xml')

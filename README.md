@@ -1,15 +1,15 @@
 # X-lab AI · 开放实验室
 
-[中文首页](https://www.x-lab.info/) · [English](https://www.x-lab.info/en/) · [创新星图](https://www.x-lab.info/atlas/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
+[中文首页](https://www.x-lab.info/) · [English](https://www.x-lab.info/en/) · [十周年宣言](https://www.x-lab.info/neo-lab/) · [Agent 访问指南](https://www.x-lab.info/agents/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
 
-这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从国家战略、产业需求、高等教育、开源社区进入，沿着人物、课程、论文、标准和项目理解协作。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
+这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
-[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [社会服务](https://www.x-lab.info/impact/) · [师生与校友](https://www.x-lab.info/people/) · [王伟](https://www.x-lab.info/will/) · [研究档案](https://www.x-lab.info/archive/) · [迈向 Neo Lab](https://www.x-lab.info/about/#neo)
+[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [社会服务](https://www.x-lab.info/impact/) · [师生与校友](https://www.x-lab.info/people/) · [王伟](https://www.x-lab.info/will/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
 
 ## 网站内容
 
 - [关于我们](https://www.x-lab.info/about/#neo) 介绍研究目标、跨学科协作和人在 AI 辅助研究中的责任。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
-- [首屏 X 图形](web/assets/threads.js) 是四类参与者和议题的概念图。线条和粒子仅作视觉表达，节点通向相应页面。研究数据图另见下方方法说明。
+- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 从毕业合影写起，提出未来十年的研究问题与育人设想。首页采用文本导航，合影收录于师生页，模型派生图保留在独立的研究页面。
 - [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。毕业合影只配场景说明，不据照片判断人物、年份或身份。
 - 课程、教材、项目及个人服务按 2026 年学术简历与公开材料整理。页面区分个人经历、学校平台、实验室项目、合作研究及社区活动。简历与演讲材料原件不入库。编辑者可参考[校方介绍](https://www.ecnu.edu.cn/info/1094/70562.htm)、[水杉在线案例](https://www.ecnu.edu.cn/info/1094/66080.htm)、[中国科协记录](https://www.cast.org.cn/xw/qgxh/ZHXX/art/2025/art_d75616fd4acd4a63b89fe265e1b4f728.html)和[组会与论文档案](https://github.com/X-lab2017/open-research)。
 - 新内容采用中英双语、稳定锚点和站内搜索。更新模板后检查对应英文版、手机菜单、图注切换和筛选链接。两张合影用于本网站的实验室历史与团队展示，转载前请联系实验室确认授权。
@@ -26,20 +26,30 @@
 
 | 想更新的内容 | 文件 | 做法 |
 | --- | --- | --- |
+| 十周年宣言 | [中文](portal/data/neo-lab.zh.md) · [English](portal/data/neo-lab.en.md) | 中英文共用六个分节锚点。段落间以空行分隔，保留二级标题前的注释与原始链接 |
+| 栏目简介 | [summaries.psv](portal/data/summaries.psv) | 用一两句话说明页面回答的问题，同时用于页面描述、检索和结构化目录 |
 | 课程与阅读 | [courses.psv](portal/data/courses.psv) · [readings.psv](portal/data/readings.psv) | 课程区分本科和研究生，注明往期材料或延伸阅读。译著保留译者归属 |
 | 学生成长 | [paths.psv](portal/data/paths.psv) | 使用稳定 ID、入学年级、培养层次和可公开的经历。使用页面或成果链接补充背景 |
 | 课题与社会服务 | [projects.psv](portal/data/projects.psv) · [service.psv](portal/data/service.psv) | 注明所属单位、个人角色、年份和可公开的研究问题。避免披露未公开的合作细节 |
-| 人物与项目关联 | [connections.psv](portal/data/connections.psv) | 为星图主题添加相关人物、合作案例或课程入口，使用站内锚点 |
+| 人物与项目关联 | [connections.psv](portal/data/connections.psv) | 为主题索引添加相关人物、合作案例或课程入口，使用站内锚点 |
 | 研究问题和方法 | [agenda.psv](portal/data/agenda.psv) | 每个方向写清问题、依据、方法、下一步验证和公开资料 |
 | 论文、专著与报告 | [publications.psv](portal/data/publications.psv) | 记录类型、年份、期刊或版本、作者、摘要、原文及可选的复现实验。期刊文章按卷期或在线发表年份收录 |
-| 项目、方法、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和星图。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |
-| 星图连线 | [links.psv](portal/data/links.psv) | 写入两个已有 ID 和一条可解释的关系。每对只写一次，页面可双向探索 |
+| 项目、方法、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和主题索引。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |
+| 主题关系 | [links.psv](portal/data/links.psv) | 写入两个已有 ID 和一条可解释的关系。每对只写一次，页面可双向探索 |
 | 动态 | [news.psv](portal/data/news.psv) | 最新在前，填写事件日期、标题和对应项目 ID |
 | 十年历程与故事 | [history.psv](portal/data/history.psv) · [stories.psv](portal/data/stories.psv) | 每条附一手出处。保留旧锚点，区分历史事实与未来邀请 |
 | 组会与人员 | [activities.psv](portal/data/activities.psv) · [roster.txt](portal/data/roster.txt) | 组会链接到公开记录。2024 年历史名录按原分组保留，新增名录请单独标明日期 |
 | Ask X-lab | [answers.psv](portal/data/answers.psv) | 问题、简短回答、站内目标、关键词。搜索索引在构建时生成，查询在浏览器内完成 |
 
 `.psv` 使用 UTF-8，每行一条记录，列之间用 `|`，同一列的中文和英文用 `~` 隔开。相同的内容只写一遍。行首 `#` 是注释。编辑时参考相邻记录。
+
+## 人和智能体共用的资料
+
+[双语目录](https://www.x-lab.info/llms.txt) 和 [JSON 目录](https://www.x-lab.info/data/index.json) 支持按语言、页面或专题读取资料。每个主要页面提供静态 HTML、同目录的 `index.md` 和 JSON-LD。Markdown 的 SHA-256 摘要可用于判断内容是否变化。主站以外的项目另行发布。
+
+构建时，[siteexports.py](portal/siteexports.py) 从页面正文和相同的数据源生成目录、Markdown 及中英两份专题记录。编辑者只需维护原始材料。论文、研究议程、项目、课程和动态保留跨语言一致的 ID，`cite_url` 指向站内条目，`source_url` 指向可用的原始资料。引用前核对论文出处、报告版本、统计窗口与项目归属。更新 ModelRank 示例时请同时核对原论文、图注、结构化样本字段和测试。
+
+[检查脚本](portal/check.py) 校验页面、目录、散列值、结构化数据和记录锚点。选取一项真实任务复核，例如仅用 [中英文目录](https://www.x-lab.info/data/index.json) 找到 ModelRank 原文及复现材料，分清论文的累计分析图与单日示例图。
 
 ## 本地预览和检查
 
@@ -52,19 +62,19 @@ python3 portal/check.py
 python3 -m http.server 8000 --directory site
 ```
 
-从 [本地首页](http://localhost:8000/) 和 [English](http://localhost:8000/en/) 开始预览。构建后检查栏目、旧地址、资源引用、搜索结果、页面锚点、星图关系、站点地图和自定义域名。提交前请试用移动端菜单、语言切换、键盘搜索和深浅色模式。
+从 [本地首页](http://localhost:8000/) 和 [English](http://localhost:8000/en/) 开始预览。构建后检查栏目、旧地址、资源引用、搜索结果、页面锚点、主题关系、站点地图和自定义域名。提交前请试用移动端菜单、语言切换、键盘搜索和深浅色模式。
 
 - [portal/build.py](portal/build.py) 是 MkDocs 的构建钩子，读取双语内容并输出静态 HTML、索引、旧地址跳转和站点地图。
 - [portal/theme](portal/theme) 维护页面和共用组件。[web/assets](web/assets) 存放本地样式、脚本、插图和 [X-lab AI 品牌资源](https://github.com/X-lab2017/xlab-ai-brand)。
 - [web/CNAME](web/CNAME) 保留现有域名。站内路径以域名根目录为起点。
 
-## 首页研究图与数据来源
+## 专题研究图与数据来源
 
 [开放模型派生网络](https://www.x-lab.info/lineage/) 依据 [COSD 2026 评审稿第 90 页](https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/reading/05.md#p-90) 和[固定版数据表](https://github.com/X-lab2017/2026-COSD-Report/tree/3dde766fa1e74dec1fff56aef6a995b7e5f14b5a/data/editions/v1.0/chapters/05)重绘。原始模型卡声明来自 Hugging Face 的 [hub-stats](https://huggingface.co/datasets/cfahlgren1/hub-stats)，[上游采样记录](https://github.com/X-lab2017/2026-Global-Open-Source-Development-Report/blob/03a9314d8cb5d03913f16fb9e1af345818e63924/preview/content/gosm/lineage-live-provenance.json)说明筛选条件。未复制上游可视化代码。
 
 取上述固定版本的 `network-nodes.csv` 和 `network-edges.csv` 至同一临时目录，运行 `python3 portal/lineage.py <目录>`。只需 Python 标准库。脚本核对方向、节点与版本 ID，按弱连通分量排布，输出几何坐标、边和六个注释点至 `web/assets/lineage-data.js`。页面对有向图计算下游高亮，不把样本计数解释为 ModelRank 分值。修改样本时同时修订图注、锚点、检查条件与范围说明。
 
-[ModelRank 论文与复现实验](https://github.com/zhingoll/ModelRank) 采用独立的 20 个月面板。首页派生图仅解释声明与关系。论文样本、分值、部署情况和能力评测各有不同的含义。
+[ModelRank 论文与复现实验](https://github.com/zhingoll/ModelRank) 采用独立的 20 个月面板。网站派生图仅解释声明与关系。论文样本、分值、部署情况和能力评测各有不同的含义。
 
 ## 更新协作数据
 

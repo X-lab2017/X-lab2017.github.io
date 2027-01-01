@@ -1,0 +1,23 @@
+<article class="declaration wrap">
+  <header>
+    <p class="date">{{declaration.imprint}}</p>
+    <h1>{{declaration.title}}</h1>
+    <p class="guiding">{{declaration.line}}</p>
+  </header>
+  <div class="contents" aria-label="{{t('宣言目录~Contents')}}">
+    {% set brief=['十年回望~Our first decade','选择的前沿~Our frontier','未来三问~Three questions','研究方法~Methods','人才培养~Education','写给 2037 年~In 2037'] %}
+    <ol>{% for s in declaration.sections %}<li><a href="#{{s.id}}"><span class="long">{{s.title}}</span><span class="brief">{{t(brief[loop.index0])}}</span></a></li>{% endfor %}</ol>
+    <div class="edition"><a href="{{url('neo-lab')}}index.md">Markdown</a><button type="button" id="print" hidden>{{t('打印~Print')}}</button></div>
+  </div>
+  <div class="text">
+    {{declaration.lead}}
+    {% for s in declaration.sections %}
+    <section id="{{s.id}}">
+      <h2>{{s.title}}</h2>
+      {{s.body}}
+    </section>
+    {% endfor %}
+    <p class="sig">{{t('X-lab 开放实验室~X-lab Open Laboratory')}}<br>{{t('二〇二七年元旦，上海~Shanghai, 1 January 2027')}}</p>
+    <div class="by-topic further">{{link('decade',T.decade)}}{{link('research',T.research)}}{{link('people#photo',t('毕业合影~Graduation photographs'))}}{{link('join#contact',t('联系实验室~Contact us'))}}</div>
+  </div>
+</article>

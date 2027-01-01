@@ -1,11 +1,4 @@
 {% from 'photo.html' import album with context %}
-<div class="reunion on-campus">
-<div class="memory"><div class="kicker">CAMPUS　/　ECNU</div>
-<h2>{{t('毕业季的同一片草坪~The same lawn, a different class')}}</h2>
-<p>{{t('毕业时大家站在一起拍一张照片，离开学校以后，有人在大学做研究，有人成为工程师，有人回到开源社区带下一届同学。~We gather for a photograph at graduation. Some go on to research, others to engineering. Some return to their communities to mentor the next cohort.')}}</p>
-<p>{{t('同一份代码可以由本科生提出修改，研究生分析它的影响，再由毕业的同学继续维护。在 X-lab，年级和专业不同的人，常常在同一个项目里相遇。~An undergraduate might propose a patch, a graduate student study its effects and a former student maintain the project. A shared project can bring together people across disciplines and years.')}}</p>
-<div class="pair">{{link('people#paths',t('按年级认识同学~Browse cohorts'))}}{{link('people#will',t('认识王伟~Meet Wei Wang'))}}</div>
-</div>{{album()}}</div>
 <article class="manifesto person" id="will"><div><span class="kicker">FOUNDER</span><h2>{{t('王伟~Wei Wang')}}</h2><p>{{t('华东师范大学 · 教授、博士生导师~Professor and doctoral supervisor, ECNU')}}</p></div>
 <div><h2>{{t('把课堂、产业和公共事务连在一起~Connecting education, industry and public service')}}</h2>
 <p>{{t('王伟于 2017 年创立 X-lab。他参与建设数据科学与大数据技术本科专业，牵头研发水杉在线、研制开源治理系列标准，并参与开源创新的国际交流。实验室也延续着他的一个兴趣，怎样让更多人有能力独立发起创新？~Wei Wang founded X-lab in 2017. He helped establish a data science degree programme, led work on ShuiShan Online and open source governance standards, and contributes to international discussions. How can more people initiate their own work? That question runs through the lab.')}}</p>
@@ -27,3 +20,11 @@
 {% endfor %}</div>
 <p class="note">{{t('资料选自《开源点亮未来》、历年项目记录和公开论文。欢迎校友补充或更正。~Drawn from the lab’s “Open Source Lights the Future” talk, project records and publications. Alumni additions and corrections are welcome.')}}</p>
 <div class="pair section-end">{{link('join#contact',t('补充一段经历~Add a memory'))}}{{link('people#directory',t('2024 年历史名录~2024 directory'))}}</div></section>
+
+<div class="reunion on-campus">
+<div class="memory"><div class="kicker">CAMPUS　/　ECNU</div>
+<h2>{{t('毕业季的同一片草坪~The same lawn, a different class')}}</h2>
+<p>{{t('毕业时大家站在一起拍一张照片，离开学校以后，有人在大学做研究，有人成为工程师，有人回到开源社区带下一届同学。~We gather for a photograph at graduation. Some go on to research, others to engineering. Some return to their communities to mentor the next cohort.')}}</p>
+<p>{{t('同一份代码可以由本科生提出修改，研究生分析它的影响，再由毕业的同学继续维护。在 X-lab，年级和专业不同的人，常常在同一个项目里相遇。~An undergraduate might propose a patch, a graduate student study its effects and a former student maintain the project. A shared project can bring together people across disciplines and years.')}}</p>
+<div class="pair">{{link('people#paths',t('按年级认识同学~Browse cohorts'))}}{{link('people#will',t('认识王伟~Meet Wei Wang'))}}</div>
+</div>{{album()}}</div>

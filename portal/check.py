@@ -1,5 +1,6 @@
 """Check the generated site and its local routes using the Python standard library."""
 import json
+import hashlib
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -41,6 +42,90 @@ def check_figure():
                 pending.append(y)
                 seen.add(y)
         assert n==len(out[i]) and total==len(seen)-1 and total<component,name
+
+def check_exports(pages, locs):
+    """Validate the resources a non-JavaScript client can follow and cite."""
+    host='https://www.x-lab.info'
+    def resolve(address):
+        assert address.startswith(host+'/'),address
+        dest=SITE/urlsplit(address).path.lstrip('/')
+        if dest.is_dir():
+            dest/='index.html'
+        assert dest.is_file(),address
+        anchor=urlsplit(address).fragment
+        if anchor:
+            assert anchor in pages[dest].ids,address
+        return dest
+
+    def read(address):
+        return resolve(address).read_text(encoding='utf-8')
+
+    guide=read(host+'/llms.txt')
+    index=json.loads(read(host+'/data/index.json'))
+    assert index['version']==1 and index['url']==host+'/'
+    assert set(index['editions'])=={'zh','en'}
+    assert host+'/data/index.json' in guide
+    seen=set()
+    keys={}
+    for lang,edition in index['editions'].items():
+        full=read(edition['full_text'])
+        assert edition['full_text'] in guide
+        for key,entry in edition['pages'].items():
+            uri=entry['url']
+            seen.add(uri)
+            content=read(uri)
+            assert f'rel="canonical" href="{uri}"' in content
+            assert 'hreflang="zh-CN"' in content and 'hreflang="en"' in content
+            graph=json.loads(content.split('<script type="application/ld+json">',1)[1].split('</script>',1)[0])['@graph']
+            assert graph[0]['@type']=='ResearchOrganization' and graph[1]['url']==uri
+            assert graph[1]['description']==entry['description']
+            md=read(entry['markdown'])
+            assert entry['markdown'] in guide and entry['markdown'] in content
+            assert md.startswith('# ') and uri in md and md.strip() in full
+            assert hashlib.sha256(md.encode('utf-8')).hexdigest()==entry['sha256'],uri
+            if key=='neo-lab':
+                article=graph[1]['mainEntity']
+                assert article['@type']=='Article' and len(article['hasPart'])==6
+                for section in article['hasPart']:
+                    assert resolve(section['url'])==resolve(uri) and section['url'] in md
+            if key=='home':
+                assert '<canvas' not in content and '.webp' not in content
+        ids={}
+        for name,info in edition['collections'].items():
+            collection=json.loads(read(info['url']))
+            assert collection['language']==lang and collection['collection']==name
+            assert info['url'] in read(info['page'])
+            entries={r['id']:r for r in collection['records']}
+            assert len(entries)==len(collection['records'])==info['count']==collection['count']
+            ids[name]=set(entries)
+            for rec in entries.values():
+                assert rec['cite_url'].startswith(host+'/') and '#' in rec['cite_url']
+                resolve(rec['cite_url'])
+                if 'source_url' in rec:
+                    assert rec['source_url'].startswith('https://'),rec
+                if 'doi' in rec:
+                    assert rec['source_url']=='https://doi.org/'+rec['doi']
+                if name=='research':
+                    assert rec['status']=='research_agenda'
+                if name=='projects':
+                    assert rec['scope'] in ('archive','current')
+            if name=='publications':
+                model=entries['modelrank']
+                sample=model['illustration']
+                assert model['study']['models']==721364 and model['study']['months']==20
+                assert sample['part_of_study'] is False and sample['model_versions']==5777
+                assert sample['direct_derivations']==5111 and sample['snapshot_date']=='2026-10-16'
+                resolve(sample['source_url'])
+                assert '721,364' in model['description']
+                assert '5,777' in read(edition['pages']['lineage']['markdown'])
+                assert entries['cosd26']['status']=='review_draft'
+        assert set(ids)=={'publications','projects','news','courses','research'}
+        keys[lang]=ids
+    assert keys['zh']==keys['en']
+    assert set(locs)==seen
+    print(f"{len(seen)} Markdown and JSON-LD pages, {len(keys['zh'])} bilingual collections, "
+          f"{sum(len(v) for v in keys['zh'].values())} aligned records per language OK")
+
 
 def validate():
     check_figure()
@@ -89,6 +174,7 @@ def validate():
     assert len(set(locs))==len(locs) and locs
     for u in locs:
         assert u.startswith('https://www.x-lab.info/') and SITE/urlsplit(u).path.lstrip('/')/'index.html' in pages,u
+    check_exports(pages,locs)
     print(f'{len(locs)} canonical pages, {len(pages)} HTML files, {total} internal references OK')
 
 if __name__=='__main__':

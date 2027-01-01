@@ -1,9 +1,8 @@
 {% if key=='about' %}
 <section class="thesis" id="neo">
-<div class="kicker">X-LAB AI　/　NEO LAB</div>
-<h2>{{t('十年之后，我们想建一间怎样的实验室？~What kind of lab do we want after ten years?')}}</h2>
-<p>{{t('2017 年，X-lab 从一群愿意一起做项目的师生出发。十年来，开源把教室、企业、学术共同体和公共机构带进了同一场对话。今天，我们希望在大学里建设一间跨学科的前沿实验室（Neo Lab），连接国家战略、产业需求与高等教育。~X-lab began in 2017 with students and teachers building projects together. Over a decade, open source has brought classrooms, companies, scholars and public institutions into conversation. Today we aim to build a new kind of interdisciplinary frontier lab within the university, a Neo Lab connecting national priorities, industry and higher education.')}}</p>
-<p>{{t('AI 能把一个人的创造力带到多远？开源能否让一个人的新发现，成为一群人继续探索的起点？在我们看来，研究前沿也存在于人和人、人和智能体、组织和组织之间。~How far can AI extend one person’s creativity? Can open source turn that person’s discovery into a starting point for many others? We see a research frontier in the relationships between people, agents and institutions.')}}</p>
+<h2><a href="{{url('neo-lab')}}">{{t('迈向 Neo Lab · X-lab 十周年宣言~Towards a Neo Lab · Our tenth anniversary declaration')}}</a></h2>
+<p>{{t('X-lab 由王伟于 2017 年创立。我们希望在开源与人工智能驱动的创新研究领域走在世界最前列。判断这项工作是否有价值，要看世界各地的研究者能否用我们的数据、方法和工具独立验证结论，提出我们没有想到的新问题。~Founded by Wei Wang in 2017, we aim to lead research into how open source and AI shape innovation. Our test is whether independent researchers worldwide use our data, methods and tools to challenge our claims and ask new questions.')}}</p>
+<div class="pair">{{link('neo-lab',t('阅读宣言全文~Read the declaration'))}}{{link('neo-lab#questions',t('未来十年的问题~The next decade'))}}{{link('neo-lab#education',t('怎样培养人~Education'))}}</div>
 <p>{{t('以贡献评价为例。软件工程告诉我们一次修改怎样发生，网络科学帮助追踪协作关系，教育学追问人从中学到了什么，管理学与法学关心谁制定规则、谁享有权利、谁承担责任。不同学科对同一个问题给出互相补充、也可以彼此检验的解释。~Consider a single contribution. Software engineering tells us how a change happened. Network science traces who collaborated. Education asks what people learned. Management and law ask who makes the rules, who holds rights and who bears responsibility. Each discipline helps test the others’ explanations.')}}</p>
 <div class="pair">{{link('research',T.research)}}{{link('impact',t('从国家战略到产业实践~Public priorities and industry'))}}</div></section>
 <section class="part">{{bar('NEO LAB　/　2017 — 2027',t('我们希望怎样组织研究~How we want to organise research'))}}
@@ -13,7 +12,7 @@
 ('让下一届接着做~Build for successors','发表论文，也留下可复用的数据、教材与工具。把一次研究带回课堂，让新的学习者有机会提出不同的解释。~Publish the paper alongside reusable data, teaching materials and tools. Bring the work back to class and invite another interpretation.','stories#classroom','课程与论文~Teaching and research') ] %}
 <article><span class="kicker">0{{loop.index}}</span><h3>{{t(h)}}</h3><p>{{t(desc)}}</p>{{link(dest,t(act))}}</article>{% endfor %}</div>
 </section>
-<section class="part">{{bar('THE QUESTION',t('一个长期的学术命题~Our long-term question'))}}
+<section class="part" id="principle">{{bar('THE QUESTION',t('一个长期的学术命题~Our long-term question'))}}
 <article class="manifesto"><h2>{{t('知识积累与创新能力~Knowledge and capacity')}}</h2><div>
 <p>{{t('一篇论文、一段代码或一组模型参数，都会增加人们可以接触到的知识。可是，后来者能否看懂、验证、修改，再去尝试原作者没有想到的用途？这决定了一项成果能在多大程度上扩展社会的创新能力。~A paper, a codebase or a set of weights adds to the knowledge people can access. Can others understand, verify and adapt that work for purposes its creators never imagined? That determines how far it expands society’s capacity to innovate.')}}</p>
 <p>{{t('我们想检验一个判断。在需求、资源和既有组织能力相近时，成果越容易被继承和独立验证，越可能有更多人同时探索不同的技术路径。要检验这一判断，需要看后来的复用、改进、失败和替代，也要考察许可、治理和教育创造的条件。~We want to test a proposition. Given similar needs, resources and organisational capabilities, easier reuse and independent verification may allow more people to pursue different approaches in parallel. Testing this requires tracing adaptations, failures and alternatives as well as licensing, governance and education.')}}</p>
