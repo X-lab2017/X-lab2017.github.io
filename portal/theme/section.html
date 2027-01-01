@@ -1,12 +1,12 @@
 {% set navs={
-'learn':[('learn#undergraduate','本科生~Undergraduate'),('learn#graduate','研究生~Graduate'),('learn#openrank','贡献与学习~Contributions and learning'),('learn#platform','水杉在线~ShuiShan'),('learn#community','社区导师~Mentoring'),('learn#reading','教材与译著~Books'),('learn#open','开放课程~Open courses')],
+'learn':[('learn#courses','课程~Courses'),('learn#openrank','评价~Assessment'),('learn#community','社区实践~Mentoring'),('learn#reading','教材~Books')],
 
-'people':[('people#will','创始人~Founder'),('people#service','学术服务~Service'),('people#paths','学生成长~Students'),('people#coauthors','合作研究~Co-authors'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')],
-'about':[('neo-lab','十周年宣言~Declaration'),('decade','十年历程~Our decade'),('stories','实验室故事~Stories'),('news','实验室动态~News'),('numbers','数说 X-lab~In numbers'),('archive','档案~Archives')],
-'projects':[('atlas','主题索引~Topic index'),('numbers','数说 X-lab~In numbers'),('archive','早期项目~Archives')],
-'publications':[('insights','报告与洞察~Reports'),('learn#reading','教材与译著~Textbooks'),('impact#standards','治理标准~Standards'),('archive','研究档案~Archives')],
+'people':[('people#will','创始人~Founder'),('people#paths','师生与校友~Students & alumni'),('people#directory','历年名录~Directory'),('people#photo','校园合影~Photos')],
+'about':[('people','师生与校友~People'),('news','新闻与活动~News & events'),('numbers','数说 X-lab~In numbers'),('decade','十年历程~Our first decade')],
+'projects':[('research','研究方向~Research'),('atlas','研究图谱~Research atlas'),('archive','早期项目~Archives')],
+'publications':[('research','研究方向~Research'),('insights','报告~Reports'),('learn#reading','教材~Textbooks'),('archive','档案~Archives')],
 'stories':[('stories#wuhan','公益协作~Civic action'),('stories#classroom','开源课堂~Classroom'),('stories#impact','贡献评价~Evaluation'),('stories#geneva','国际交流~International exchange'),('decade','十年历程~Timeline')],
-'join':[('join#international','国际合作~International research'),('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
+'join':[('join#international','联合研究~Research'),('join#learn','学生~Students'),('join#build','开源~Open source'),('join#contact','联系方式~Contact')],
 'archive':[('decade','十年历程~Timeline'),('stories','实验室故事~Stories'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')]
 } %}
 {% set tone = 1 if key in ['publications','insights','numbers','news','lineage'] else 2 if key in ['people','learn','stories','decade'] else 3 if key in ['join','agents','projects'] else 0 %}
@@ -56,39 +56,6 @@
 <div id="detail" class="note">{{items|length}} {{t('个主题~topics')}} · {{links|length}} {{t('条双向联系，表示研究上的关联。~editorial links between related topics.')}}</div>
 <a id="reset" class="more" href="#pick">{{t('回到主题目录~Back to contents')}}</a>
 {% elif key=='agents' %}{% include 'agents.html' %}
-{% elif key=='research' %}
-{{axes()}}
-{{initiative()}}
-<section class="part" id="agenda">{{bar('',t('我们正在研究的问题~Research questions'),'atlas',T.atlas)}}</section>
-<div class="archive-nav">{% for r in agenda %}<a href="#{{r.id}}">{{loop.index}}　{{r.topic}}</a>{% endfor %}</div>
-{% for r in agenda %}
-<article id="{{r.id}}" class="manifesto agendaitem"><div><span class="kicker">0{{loop.index}}　/　04</span><h2>{{r.topic}}</h2>{{direction_links(tags.research[r.id])}}</div>
-<div><h3>{{r.q}}</h3><p>{{r.reason}}</p><p>{{r.how}}</p><div class="plan">{{r.plan}}</div>
-<div class="chips">{% for i in r.ids %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div>
-<div class="pair">{{link(r.url,r.act)}}{% for dest,description in {'agents':[('research#joint-study','联合研究设想~Proposed joint study'),('stories#access','普惠实践~AI access')],'evaluation':[('impact#standards','贡献者评估标准~Contributor standard'),('publications#opendigger','社区健康研究~Community health')],'learning':[('learn#openrank','贡献与学习~Contributions and learning'),('learn#computing','计算教育学课程~Graduate course'),('impact#programmes','教育课题~Educational research')],'observatory':[('impact#public','公共事务~Public work'),('stories#wuhan','公益协作~Civic action')]}[r.id] %}{{link(dest,t(description))}}{% endfor %}</div></div></article>{% endfor %}
-<section class="part">{{bar('',t('谁的贡献被看见了？~Whose work is visible?'),'neo-lab#method',t('我们怎样做研究~How we work'))}}
-<p>{{t('复现错误的学生和审查修改的工程师，可能都没有写一行新代码。如何评价他们的工作？在课堂、企业与公共标准中，同一个问题有不同的判断依据。~A student reproduces a bug. An engineer reviews a patch. Neither writes a new line of code. What evidence counts when recognising these contributions in three different settings?')}}</p>
-{{stack(t('大学课堂~Education'),pubs.course.title,'publications#course')}}
-{{stack(t('产业实践~Industry'),t('阿里巴巴七个开源项目中的协作记录~Collaboration across seven Alibaba projects'),'stories#impact')}}
-{{stack(t('公共标准~Standards'),t('五项开源治理团体标准~Five standards for open source governance'),'impact#standards')}}</section>
-<section class="part" id="joint-study">
-  {{bar('2027 — 2037',t('AI 提高效率，也会让选择趋同吗？~Does working faster with AI lead us to make the same choices?'),'join#international',t('参与联合研究~Collaborate'))}}
-  <article class="manifesto"><div><h2>{{t('一项联合研究设想~Proposed joint study')}}</h2>{{direction_links(['ai','open-source'])}}</div><div>
-    <p>{{t('请一家企业提出一道真实的软件选型题。学生随机分成独立决策组和智能体协作组，另让智能体单独作答。统一时限，使用 AI 的各组额度相同。比较用时、判断质量和不同团队选择的重合程度。~An industry partner brings a real software selection problem. Students are randomly assigned to work alone or with an agent. Agents also tackle the task on their own. With a common deadline and equal budgets for AI use, we compare time, decision quality and overlap between choices.')}}</p>
-    <p>{{t('再假设原先选择的软件停止维护，请学生独立寻找替代方案。换一批人，一部分只读前人的结论，另一部分还能查看测试和失败记录。谁能发现错误，走出另一条路？~Suppose the chosen software loses support. Can students find alternatives unaided? Next, some new teams receive only the original conclusions. Others also see tests and failed attempts. Who can spot a mistake or find a different solution?')}}</p>
-    {{link('learn#openrank',t('从课堂中的贡献评价说起~How this relates to classroom assessment'))}}</div>
-  </article>
-  <article class="manifesto"><div><h2>{{t('十年后回看什么？~What would we revisit in ten years?')}}</h2>{{direction_links(['data','public-knowledge'])}}</div><div>
-    <p>{{t('我们建议在 2027 年开展联合试验，2030 年邀请其他高校独立复现，2037 年比较不同国家团队的长期记录。除了个人能否独立判断，还要追踪半年后谁在继续维护，哪些学校修改了教案，哪些组织调整了协作方式。~We propose a joint experiment in 2027, independent replication at other universities in 2030 and cross-country comparisons in 2037. Alongside individual judgement, we would track who maintains the work six months later, which teachers revise their lessons and which organisations change how they collaborate.')}}</p>
-    <p class="note">{{t('以上为拟议研究。涉及个人的研究材料经授权和去标识化后再公开。~These are proposed studies. We would share materials about participants only with permission and after de-identification.')}}</p>
-  </div></article>
-</section>
-<section class="part" id="archive">{{bar('EVIDENCE',t('论文、数据与早期材料~Papers, data and earlier work'),'publications',T.publications)}}
-{{stack('ACM TOSEM · 2026',pubs.modelrank.title,'publications#modelrank')}}
-{{stack('ICSE · SEIP · 2024',pubs.leaderboard.title,'publications#leaderboard')}}
-{{stack('MSR 2024',items.npm.name,items.npm.repo)}}
-{{stack(t('组会研读档案~Seminar archive'),'Using knowledge units of programming languages to recommend reviewers for pull requests',gh+'/X-lab2017.github.io/blob/6ff125ccb46a24c362a98dfb87e54b0c2c65a587/docs/en/Members/blog/Using%20knowledge%20units%20of%20programming%20languages%20to_recommend%20reviewers%20for%20pull%20requests_%20an%20empirical%20study.md')}}
-</section>
 {% elif key=='insights' %}
 <div class="report-note"><p>{{t('从全球和中国两种视角读报告，或跟着一份数据回到它的来源。~Read the reports at two scales or trace a finding back to the data behind it.')}}</p>{{direction_links(['data','public-knowledge'])}}{{link('opendigger-2',t('下一步 · OpenDigger 2.0~Looking ahead · OpenDigger 2.0'))}}</div>
 {{bar('01',t('年度观察~Annual perspectives'),'stories#geneva',t('年报背后的故事~Behind the report'))}}{{cards('gosd cosd gauge')}}

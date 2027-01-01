@@ -1,0 +1,70 @@
+{
+  "mission": "成为全球最具影响力的开放创新研究实验室之一，让世界更加理解创新如何发生、如何传播，以及如何持续积累。~We aim to be one of the world’s most influential labs for open innovation research, helping people understand how innovation begins, spreads and builds on what came before.",
+  "research": [
+    {
+      "id": "creation",
+      "name": "人机协同创新~Human–AI creativity",
+      "question": "创新如何发生？~How do new ideas emerge?",
+      "scope": "个体与技术~People & technology",
+      "intro": "同样的时间和算力，人与智能体一起工作，能探索更多技术路线吗？我们在软件工程与学习科学中比较人的独立选择、人机协同和智能体决策，观察一次任务结束后，人还掌握了什么。~Can a person working with an AI agent explore more technical approaches on the same budget? We combine software engineering and learning science to compare people, agents and human–AI teams, then test what people can do independently on a new task.",
+      "study": "请三组参与者为同一个项目选软件。比较方案质量和选择的多样性，再让参与者在原工具停止维护的条件下独立重选。~Ask three groups to choose software for the same project. Compare the quality and diversity of their choices, then withdraw a tool and ask participants to find an alternative unaided.",
+      "agenda": ["agents"],
+      "connections": ["education"],
+      "links": [["research#joint-study", "人机选型实验~Study design"], ["themes/ai", "人工智能~AI"]]
+    },
+    {
+      "id": "diffusion",
+      "name": "开放协作与技术扩散~Open collaboration",
+      "question": "创新如何传播？~How do ideas spread?",
+      "scope": "组织与制度~Organisations & institutions",
+      "intro": "一段代码从大学走进企业，一个模型在另一个国家衍生出新版本。我们用网络科学追踪复用路径，结合组织研究，考察社区分工、许可条件和治理规则如何影响技术跨越边界。~Code travels from a university into a company. A model gains a new version in another country. We use network science and organisational research to trace reuse and study how licences, incentives and community rules shape the spread of technology.",
+      "study": "沿 OpenDigger 记录的协作关系和 ModelRank 研究中的模型派生路径，区分谁发布、谁使用、谁长期维护，再回到项目记录核查。~Follow collaboration in OpenDigger and model lineages in the ModelRank study. Check project records to distinguish the original creators, later users and long-term maintainers.",
+      "agenda": ["observatory"],
+      "connections": ["governance", "foresight"],
+      "links": [["lineage", "模型派生网络~Model lineages"], ["publications#leaderboard", "贡献榜研究~Leaderboard study"], ["themes/open-source", "开源~Open source"]]
+    },
+    {
+      "id": "accumulation",
+      "name": "创新测度与演化~Innovation dynamics",
+      "question": "创新能力如何积累？~How does our capacity to innovate grow?",
+      "scope": "知识与社会~Knowledge & society",
+      "intro": "代码和模型越积越多，社会独立创新的能力是否也在增长？我们结合开源评价学与教育研究，长期观察贡献者如何成为维护者、课程如何被改编、技术路线怎样延续或分化。~As more code and models become available, do more people gain the ability to innovate? We study contribution metrics alongside educational practice, tracking how contributors become maintainers, how courses are adapted and how technologies evolve.",
+      "study": "用 OpenRank 观察协作，在下一轮任务中检验能力。让新团队独立复现、纠错和改进，再比较哪些知识能传给下一届。~Use OpenRank to observe collaboration. Then ask new teams to reproduce, correct and extend the work independently to see which skills carry over.",
+      "agenda": ["evaluation", "learning"],
+      "connections": ["foresight", "education"],
+      "links": [["publications#modelrank", "ModelRank"], ["themes/data", "数据~Data"], ["themes/public-knowledge", "公共知识~Public knowledge"]]
+    }
+  ],
+  "impact": [
+    {
+      "id": "foresight",
+      "name": "科技研判~Technology foresight",
+      "question": "数据怎样帮助机构作出判断？~How do organisations use our evidence?",
+      "scope": "战略与产业~Strategy & industry",
+      "intro": "项目由哪家机构发起，贡献者分布在哪里，是两种不同的观察。我们通过 OpenDigger、OpenRank 和年度报告公开指标与方法，让研究者、产业和公共机构可以重算、比较，也可以质疑结论。~A project’s origin and the location of its contributors tell different stories. Through OpenDigger, OpenRank and our annual reports, we share data and methods so researchers, companies and public institutions can compare results and challenge conclusions.",
+      "caption": "中欧数字公地观察站复核贡献归属~Researchers check how OpenDigger maps contributions",
+      "cases": ["digital-commons", "openatom"],
+      "links": [["insights", "全球与中国开源发展报告~Global and China reports"], ["opendigger-2", "OpenDigger 2.0 · 研究规划~OpenDigger 2.0 proposal"]]
+    },
+    {
+      "id": "governance",
+      "name": "开源治理~Open source governance",
+      "question": "谁把研究方法写进了规则？~How does a metric become a rule?",
+      "scope": "标准与实践~Standards & practice",
+      "intro": "评价指标一旦写进规则，就会影响哪些贡献受到认可。研究开放模型时，我们追问发布者公开了哪些材料、怎样约定许可条件，以及后来者能否追溯来源和依赖。~When a metric becomes an award criterion, a community has to explain what it rewards. For AI models, we study how disclosure, licence terms and records of provenance affect what other teams can reuse.",
+      "caption": "OpenSODA 采用 OpenRank 评奖~OpenSODA adopts OpenRank in its award rules",
+      "cases": ["opensoda"],
+      "links": [["impact#standards", "开源治理标准~Governance standards"], ["impact#industry", "产业合作~Industry projects"], ["projects#item-gauge", "OpenGauge"]]
+    },
+    {
+      "id": "education",
+      "name": "人才培养~Education & mentoring",
+      "question": "谁从参与项目走向带领社区？~Who goes on to lead and teach?",
+      "scope": "高校与社区~Universities & communities",
+      "intro": "从通识课、本科专业课到研究生课程，学生在真实项目中学习。一次提交之后，我们更关心谁能评审别人的工作、接手维护，或把经验教给下一个人。~Students move from introductory courses into real projects and graduate research. After their first contribution, we follow who goes on to review other people’s work, maintain a project or teach the next contributor.",
+      "caption": "从撰写文档到共同带领 CHAOSS 亚太社区~From writing docs to co-leading CHAOSS Asia-Pacific",
+      "cases": ["chaoss", "tongji"],
+      "links": [["learn", "课程与实践~Courses & practice"], ["people#paths", "师生与校友~Students & alumni"]]
+    }
+  ]
+}

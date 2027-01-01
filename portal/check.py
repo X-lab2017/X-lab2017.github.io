@@ -148,13 +148,22 @@ def check_exports(pages, locs):
                 assert article['@type']=='Article' and len(article['hasPart'])==6
                 for section in article['hasPart']:
                     assert resolve(section['url'])==resolve(uri) and section['url'] in md
-            if key=='home' or key.startswith('themes/'):
+            nav=content.split('<nav id="nav"',1)[1].split('</nav>',1)[0]
+            assert nav.count('<a ')==4 and all('href="'+urlsplit(edition['pages'][k]['url']).path+'"' in nav for k in ('research','impact','about','join'))
+            assert edition['strategy'] in content
+            if key in ('home','research') or key.startswith('themes/'):
                 assert '<canvas' not in content and not pages[resolve(uri)].points
+            if key=='home':
+                assert all('/assets/innovation-'+mode+'.svg' in content for mode in ('dark','light'))
+                assert content.count('class="path-entry"')==6 and 'data-direction=' not in content
+                assert {'plate','work','community','home-impact','threads','item-shui','item-library','item-digger','item-dipper'}<=pages[resolve(uri)].ids
+            if key.startswith('themes/'):
                 assert '/assets/x-dark.svg' in content and '/assets/x-light.svg' in content
+            if key=='research' or key.startswith('themes/'):
                 assert content.count('data-direction=')==4
                 for theme in ('ai','open-source','data','public-knowledge'):
                     link=urlsplit(edition['pages']['themes/'+theme]['url']).path
-                    assert f'href="{link}" data-direction="{theme}"' in content
+                    assert f'href="{link}"' in content and f'data-direction="{theme}"' in content
             if key=='atlas':
                 assert '<canvas' not in content
                 assert '/assets/engraving.svg' in content
@@ -227,6 +236,29 @@ def check_exports(pages, locs):
         assert set(ids)=={'publications','projects','news','courses','research','impact','themes'}
         assert ids['themes']=={'ai','open-source','data','public-knowledge'}
         table={name:json.loads(read(info['url']))['records'] for name,info in edition['collections'].items()}
+        structure=json.loads(read(edition['strategy']))
+        assert structure['language']==lang and edition['strategy'] in guide
+        cover=read(edition['pages']['home']['markdown'])
+        assert structure['mission'] in cover
+        for hub in ('research','impact'):
+            rows=structure[hub]
+            assert len(rows)==3 and len({r['id'] for r in rows})==3
+            cases={r['id']:r for r in table[hub]}
+            counterpart='impact' if hub=='research' else 'research'
+            for row in rows:
+                resolve(row['cite_url'])
+                assert row['cite_url'] in cover and row['name'] in cover
+                doc=read(edition['pages'][hub]['markdown'])
+                assert row['cite_url'] in doc
+                for ref in row['links']: resolve(ref['url'])
+                for key in row.get('agenda',row.get('cases')):
+                    record=cases[key]
+                    assert record['cite_url'] in doc
+                    if hub=='research': assert record['programme']==row['id']
+                    else: assert row['id'] in record['impact_areas']
+                for key in row.get('connections',row.get('research_ids')):
+                    target=next(x for x in structure[counterpart] if x['id']==key)
+                    assert target['cite_url'] in doc
         for theme in table.pop('themes'):
             assert theme['roadmap']['status']=='proposal'
             for dest in (theme['roadmap']['url'],theme['profile_url'],theme['story_url'],theme['related_theme_url']):
@@ -265,6 +297,9 @@ def check_exports(pages, locs):
             assert all(r['count']>=10 for r in board['traffic'])
         keys[lang]=ids
     assert keys['zh']==keys['en']
+    for hub in ('research','impact'):
+        routes = [[r['id'] for r in json.loads(read(e['strategy']))[hub]] for e in (zh,en)]
+        assert routes[0]==routes[1]
     assert set(locs)==seen
     print(f"{len(seen)} Markdown and JSON-LD pages, {len(keys['zh'])} bilingual collections, "
           f"{sum(len(v) for v in keys['zh'].values())} aligned records per language OK")

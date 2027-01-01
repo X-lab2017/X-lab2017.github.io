@@ -29,8 +29,7 @@
       }
     ],
     "reviewed": "2027-01-01",
-    "updated": "2027-01-01",
-    "feature": "数据基础设施~Infrastructure"
+    "updated": "2027-01-01"
   },
   {
     "id": "calgary",
@@ -58,8 +57,7 @@
       }
     ],
     "reviewed": "2027-01-01",
-    "updated": "2027-01-01",
-    "feature": "学术研究~Research"
+    "updated": "2027-01-01"
   },
   {
     "id": "chaoss",
@@ -88,7 +86,56 @@
     ],
     "reviewed": "2027-01-01",
     "updated": "2027-01-01",
-    "feature": "学生与社区~Community"
+    "feature": "人才培养~Education & mentoring"
+  },
+  {
+    "id": "opensoda",
+    "category": "practice",
+    "period": "2024",
+    "subject": "OpenSODA",
+    "work": "OpenRank",
+    "related": "atlas#rank",
+    "evidence": "公开评奖规则~Published award criteria",
+    "observation": "第二届开放原子大赛的 OpenSODA 赛项将 OpenRank 写入开源贡献奖评审规则。~OpenSODA made OpenRank a criterion for its open source contribution award in the second OpenAtom competition.",
+    "context": "开放原子开源基金会发布的规则规定，按参赛期间的协作记录计算贡献度，排名前 30 的参赛者获得该奖。华东师范大学是联合承办高校之一。~The OpenAtom Foundation’s rules specify that the top 30 participants by OpenRank, calculated from collaboration during the competition, qualify for the award. East China Normal University was one of the co-organisers.",
+    "limit": "这条记录说明一项合作赛事如何设计奖项。其他奖项另有规则，排名本身也不能证明选手的长期能力。~This documents one award in a jointly organised competition. Other prizes have separate criteria and the ranking does not establish long-term ability.",
+    "sources": [
+      {
+        "label": "开放原子大赛公告与评审规则~OpenAtom announcement and criteria",
+        "url": "https://www.openatom.org/journalism/detail/qNEFvZuQbln7"
+      }
+    ],
+    "reviewed": "2027-01-01",
+    "updated": "2027-01-01",
+    "feature": "开源治理~Open source governance"
+  },
+  {
+    "id": "tongji",
+    "category": "people",
+    "period": "2023–2024",
+    "subject": "同济大学计算机开放实验室~Tongji University Computer Open Lab",
+    "work": "OSS101",
+    "related": "learn#oss101",
+    "evidence": "课程仓库中的推荐~Course repository references",
+    "observation": "同济大学计算机开放实验室的两个课程仓库先后列出了 X-lab 的 OSS101 开源软件通识课程。~Two course repositories at Tongji University linked to X-lab’s OSS101 introduction to open source software.",
+    "context": "2023 年 7 月，一篇面向计算机系学生介绍开源的帖子附上了 OSS101 的课程链接。2024 年 7 月，《汇编语言程序设计》课程仓库中再次出现这条推荐。~A July 2023 discussion introducing computer science students to open source linked to OSS101. A similar recommendation appeared in an assembly language programming course repository in July 2024.",
+    "limit": "两份记录证明课程资源被推荐，无法据此判断课程采用范围、选修人数或学习效果。~The posts document a recommendation. They do not establish syllabus adoption, enrolment or learning outcomes.",
+    "sources": [
+      {
+        "label": "2023 年课程讨论~2023 course discussion",
+        "url": "https://gitee.com/tjopenlab/computer_tech/issues/I7N5KR"
+      },
+      {
+        "label": "2024 年课程讨论~2024 course discussion",
+        "url": "https://gitee.com/tjopenlab/computer_tech_2023-2024/issues/IADA59?skip_mobile=true"
+      },
+      {
+        "label": "OSS101 课程资料~OSS101 materials",
+        "url": "https://github.com/X-lab2017/oss101"
+      }
+    ],
+    "reviewed": "2027-01-01",
+    "updated": "2027-01-01"
   },
   {
     "id": "digital-commons",
@@ -120,7 +167,8 @@
       }
     ],
     "reviewed": "2027-01-01",
-    "updated": "2027-01-01"
+    "updated": "2027-01-01",
+    "feature": "科技研判~Technology foresight"
   },
   {
     "id": "devstats",

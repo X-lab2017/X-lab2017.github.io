@@ -1,0 +1,33 @@
+<div class="wrap pagebody research-more">
+  <section id="directions">
+    {{bar('',t('跨学科研究主题~Cross-cutting themes'),'atlas',T.atlas)}}
+    <p>{{t('两条线交汇成 X。我们研究 AI 如何拓展个人创造力，开源如何让别人接着创造。我们也研究协作数据怎样成为人人可以检验的公共知识。~Two lines form the X. One connects individual creativity with open collaboration. The other connects evidence with knowledge that anyone can test.')}}</p>
+    <div class="theme-keys">{% for d in themes.values() %}<a href="{{url(d.page)}}" class="ink-{{d.id}}" data-direction="{{d.id}}"><b>{{d.name}} {{ic('right',15)}}</b><span>{{d.question}}</span></a>{% endfor %}</div>
+  </section>
+  {{initiative()}}
+  <details class="more-research">
+    <summary>{{t('联合研究设想与十年议程~Joint study and ten-year agenda')}}</summary>
+    <section id="joint-study">
+  {{bar('2027 — 2037',t('AI 提高效率，也会让选择趋同吗？~Does working faster with AI lead us to make the same choices?'),'join#international',t('参与联合研究~Collaborate'))}}
+  <article class="manifesto"><div><h2>{{t('一项联合研究设想~Proposed joint study')}}</h2>{{direction_links(['ai','open-source'])}}</div><div>
+    <p>{{t('请一家企业提出一道真实的软件选型题。学生随机分成独立决策组和智能体协作组，另让智能体单独作答。统一时限，使用 AI 的各组额度相同。比较用时、判断质量和不同团队选择的重合程度。~An industry partner brings a real software selection problem. Students are randomly assigned to work alone or with an agent. Agents also tackle the task on their own. With a common deadline and equal budgets for AI use, we compare time, decision quality and overlap between choices.')}}</p>
+    <p>{{t('再假设原先选择的软件停止维护，请学生独立寻找替代方案。换一批人，一部分只读前人的结论，另一部分还能查看测试和失败记录。谁能发现错误，走出另一条路？~Suppose the chosen software loses support. Can students find alternatives unaided? Next, some new teams receive only the original conclusions. Others also see tests and failed attempts. Who can spot a mistake or find a different solution?')}}</p>
+    {{link('learn#openrank',t('从课堂中的贡献评价说起~How this relates to classroom assessment'))}}</div>
+  </article>
+  <article class="manifesto"><div><h2>{{t('十年后回看什么？~What would we revisit in ten years?')}}</h2>{{direction_links(['data','public-knowledge'])}}</div><div>
+    <p>{{t('我们建议在 2027 年开展联合试验，2030 年邀请其他高校独立复现，2037 年比较不同国家团队的长期记录。除了个人能否独立判断，还要追踪半年后谁在继续维护，哪些学校修改了教案，哪些组织调整了协作方式。~We propose a joint experiment in 2027, independent replication at other universities in 2030 and cross-country comparisons in 2037. Alongside individual judgement, we would track who maintains the work six months later, which teachers revise their lessons and which organisations change how they collaborate.')}}</p>
+    <p class="note">{{t('以上为拟议研究。涉及个人的研究材料经授权和去标识化后再公开。~These are proposed studies. We would share materials about participants only with permission and after de-identification.')}}</p>
+  </div></article>
+</section>
+</details>
+  <details class="more-research">
+    <summary>{{t('论文、复现资料与早期研究~Papers, replication materials and earlier work')}}</summary>
+    <section id="archive">{{bar('EVIDENCE',t('论文、数据与早期材料~Papers, data and earlier work'),'publications',T.publications)}}
+{{stack('ACM TOSEM · 2026',pubs.modelrank.title,'publications#modelrank')}}
+{{stack('ICSE · SEIP · 2024',pubs.leaderboard.title,'publications#leaderboard')}}
+{{stack('MSR 2024',items.npm.name,items.npm.repo)}}
+{{stack(t('组会研读档案~Seminar archive'),'Using knowledge units of programming languages to recommend reviewers for pull requests',gh+'/X-lab2017.github.io/blob/6ff125ccb46a24c362a98dfb87e54b0c2c65a587/docs/en/Members/blog/Using%20knowledge%20units%20of%20programming%20languages%20to_recommend%20reviewers%20for%20pull%20requests_%20an%20empirical%20study.md')}}
+</section>
+
+  </details>
+</div>

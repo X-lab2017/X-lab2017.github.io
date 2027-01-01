@@ -1,8 +1,7 @@
 <section>{{bar('',t('从哪里开始~Where to start'))}}
 <div class="plain-list">
-{{stack('News · Atom',t('按发布日期订阅新闻与活动~News and events by publication date'),'/data/'+lang+'/news.atom')}}
-{{stack('Numbers · JSON',t('项目、课程、开源数据和活动统计，分项标明口径。~Project, course, open source and activity figures with coverage dates.'),'/data/'+lang+'/numbers.json')}}
 {% for suffix,caption,detail in [
+  (strategy_url,'研究与影响索引~Research and impact map','按 agenda 关联研究问题，按 cases 查影响案例。愿景为长期目标。~Resolve agenda IDs in research.json and cases in impact.json. The mission is a long-term goal.'),
   ('/llms.txt','双语阅读目录~Bilingual reading guide','按研究问题查找正文和资料。~Find the relevant text and evidence.'),
   ('/data/index.json','机器可读目录~Machine-readable catalogue','各页的语言、摘要、引用地址、内容指纹和专题数据地址。~Languages, abstracts, citation URLs, content digests and dataset links.'),
   (url('neo-lab')+'index.md','十周年宣言~Anniversary declaration','整篇正文及文中出处。~The complete text and sources.'),

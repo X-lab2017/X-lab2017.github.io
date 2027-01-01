@@ -1,26 +1,26 @@
 # X-lab Open Laboratory · X-lab 开放实验室
 
-**How does innovation build on itself?** X-lab is a frontier research lab rooted in China and open to the world. We study how AI expands what one person can do and how open source lets others build on that work. Since 2017 we have brought students, researchers, industry partners and open source communities together around this question.
+**How does innovation build on itself?** Rooted in China and open to the world, X-lab studies how AI expands what one person can create and how open source lets others take that work further.
 
-[Website](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Publications](https://www.x-lab.info/en/publications/) · [Impact](https://www.x-lab.info/en/impact/) · [Research atlas](https://www.x-lab.info/en/atlas/) · [Anniversary essay](https://www.x-lab.info/en/neo-lab/) · [International collaboration](https://www.x-lab.info/en/join/#international) · [Agent guide](https://www.x-lab.info/en/agents/)
+[Home](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Impact](https://www.x-lab.info/en/impact/) · [Lab](https://www.x-lab.info/en/about/) · [Collaborate](https://www.x-lab.info/en/join/)
 
-Follow the two diagonals of the X. [AI](https://www.x-lab.info/en/themes/ai/) and [Open Source](https://www.x-lab.info/en/themes/open-source/) connect individual work to what others can build. [Data](https://www.x-lab.info/en/themes/data/) and [Public Knowledge](https://www.x-lab.info/en/themes/public-knowledge/) connect evidence to independent judgement. [OpenDigger 2.0](https://www.x-lab.info/en/opendigger-2/) is a research proposal spanning all four.
+- **Research** explores human–AI creativity, open collaboration and innovation dynamics. Find [publications](https://www.x-lab.info/en/publications/), [data and projects](https://www.x-lab.info/en/projects/) and the [research atlas](https://www.x-lab.info/en/atlas/).
+- **Impact** follows documented uses of research in technology foresight, open source governance and education. [Explore cases](https://www.x-lab.info/en/impact/#cases) or [suggest a correction](https://www.x-lab.info/en/impact/#share).
+- **Lab** introduces [our people](https://www.x-lab.info/en/people/), [news](https://www.x-lab.info/en/news/), [metrics](https://www.x-lab.info/en/numbers/) and [our vision for 2037](https://www.x-lab.info/en/neo-lab/).
 
-**[Who builds on our work?](https://www.x-lab.info/en/impact/)** Follow the evidence through other teams’ code, research, teaching and community records. [Suggest or correct a case](https://www.x-lab.info/en/impact/#share) · [Review process](portal/IMPACT.md) · [Case data](https://www.x-lab.info/data/en/impact.json) · [Atom](https://www.x-lab.info/data/en/impact.atom)
+For automated reading, start with the [bilingual index](https://www.x-lab.info/data/index.json), [research and impact map](https://www.x-lab.info/data/en/strategy.json) or [agent guide](https://www.x-lab.info/en/agents/). Cite public records by their stable URLs. Preserve the date, source, status and limitations.
 
-The [Neo Lab declaration](https://www.x-lab.info/en/neo-lab/) sets out our research agenda for 2027–2037. Its pixel-art night sky draws on two graduation photographs. The composite group portrait, original photographs, profiles and author lists are collected in [People](https://www.x-lab.info/en/people/). Citation files and bibliographic data retain the published bylines.
+**一个人的创造，如何成为更多人的起点？** 我们希望成为全球最具影响力的开放创新研究实验室之一，让世界更加理解创新如何发生、如何传播，以及如何持续积累。
 
-To replicate a study, start with the paper and materials linked from its publication record. Download the [BibTeX collection](https://www.x-lab.info/data/en/papers.bib) or follow the [machine-readable index](https://www.x-lab.info/data/index.json). To suggest a correction, open a pull request with the original source, the date and a brief explanation. The public site is built from this branch with MkDocs.
+[中文首页](https://www.x-lab.info/zh/) · [研究方向](https://www.x-lab.info/research/) · [社会影响](https://www.x-lab.info/impact/) · [实验室](https://www.x-lab.info/about/) · [参与合作](https://www.x-lab.info/join/)
 
-[中文首页](https://www.x-lab.info/zh/) · [十周年宣言](https://www.x-lab.info/neo-lab/) · [Agent 访问指南](https://www.x-lab.info/agents/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
+研究方向按个体与技术、组织与制度、知识与社会三个层次展开。社会影响从科技研判、开源治理与人才培养三个领域查证。两者可以交叉关联，一条案例可以回答多个研究问题。人工智能、开源、数据、公共知识是跨学科主题，可在[研究页](https://www.x-lab.info/research/#directions)和各个目录中查找。
 
-X-lab 是一家立足中国、走向全球的前沿实验室。这里维护实验室的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
-
-[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [全球影响力](https://www.x-lab.info/impact/) · [社会服务](https://www.x-lab.info/impact/#engagement) · [师生与校友](https://www.x-lab.info/people/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
+网站在 [main](https://github.com/X-lab2017/X-lab2017.github.io/tree/main) 维护。GitHub Pages 从 `gh-pages` 发布到 `www.x-lab.info`。独立项目仍使用各自的仓库和 Pages 路径。
 
 ## 网站内容
 
-- [关于我们](https://www.x-lab.info/about/#neo) 介绍研究目标、跨学科协作和人在 AI 辅助研究中的责任。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
+- [实验室](https://www.x-lab.info/about/) 集中呈现十年愿景、师生与校友、新闻与活动和数说 X-lab。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
 - [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 提出 2027—2037 年的研究问题与育人设想，以「开源点亮未来」作脚注。首页与宣言共用校园像素夜景，首页以三组外部使用记录呈现研究影响。首页的 X 连接「人工智能与开源」「数据与公共知识」。[研究图谱](https://www.x-lab.info/atlas/)保留完整的项目网络。模型派生网络在独立的研究页面展示。
 - [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。人物介绍、作者名单和两张毕业合影仅在师生页展示，原个人主页链接跳转到该页。保留书目数据与 BibTeX 的完整署名。两幅 AI 像素画取材于合影，合成画不作考证人物、年份或身份的依据。
 - 课程、教材、项目及个人服务按 2026 年学术简历与公开材料整理。页面区分个人经历、学校平台、实验室项目、合作研究及社区活动。简历与演讲材料原件不入库。编辑者可参考[校方介绍](https://www.ecnu.edu.cn/info/1094/70562.htm)、[水杉在线案例](https://www.ecnu.edu.cn/info/1094/66080.htm)、[中国科协记录](https://www.cast.org.cn/xw/qgxh/ZHXX/art/2025/art_d75616fd4acd4a63b89fe265e1b4f728.html)和[组会与论文档案](https://github.com/X-lab2017/open-research)。
@@ -44,7 +44,8 @@ X-lab 是一家立足中国、走向全球的前沿实验室。这里维护实�
 
 | 想更新的内容 | 文件 | 做法 |
 | --- | --- | --- |
-| 四个研究主题 | [themes.json](portal/data/themes.json) · [校验与关联](portal/themes.py) | 两种语言共用同一组 ID。新增论文、课程、案例、研究议题、项目、学生经历或故事时，在相应主题的 members 中登记 ID。动态继承项目主题，也可按目标地址指定 |
+| 研究方向与社会影响 | [strategy.json](portal/data/strategy.json) · [构建逻辑](portal/strategy.py) | 每组保留三个稳定 ID。关联研究问题、首选案例和延伸阅读。构建时生成反向关联与双语索引 |
+| 四个跨学科主题 | [themes.json](portal/data/themes.json) · [校验与关联](portal/themes.py) | 两种语言共用同一组 ID。新增论文、课程、案例、研究议题、项目、学生经历或故事时，在相应主题的 members 中登记 ID。动态继承项目主题，也可按目标地址指定 |
 | OpenDigger 2.0 | [研究规划](portal/theme/observatory.html) | 公开服务与拟建内容分列。阶段有变化时同步更新双语表述、主题数据和智能体指南 |
 | 全球影响力 | [案例记录](portal/data/impact.json) · [核查流程](portal/IMPACT.md) | 以使用者的公开材料说明谁在何时做了什么，保留适用范围、变化和更正。可用 [检索工具](portal/review_impact.py) 生成待核查清单 |
 | 十周年宣言 | [中文](portal/data/neo-lab.zh.md) · [English](portal/data/neo-lab.en.md) | 中英文共用六个分节锚点。段落间以空行分隔，保留二级标题前的注释与原始链接 |
@@ -70,6 +71,8 @@ X-lab 是一家立足中国、走向全球的前沿实验室。这里维护实�
 
 构建时，[siteexports.py](portal/siteexports.py) 从页面正文和相同的数据源生成目录、Markdown 及中英两份专题记录。编辑者只需维护原始材料。研究主题、论文、研究议程、项目、课程、影响力案例和动态保留跨语言一致的 ID，`cite_url` 指向站内条目，`source_url` 指向可用的原始资料。引用前核对论文出处、报告版本、统计窗口与项目归属。更新 ModelRank 示例时请同时核对原论文、图注、结构化样本字段和测试。
 
+[研究与影响索引](https://www.x-lab.info/data/zh/strategy.json)的 `research` 对应三个研究方向，`impact` 对应三个社会影响领域。通过 `agenda` 和 `cases` 可分别查找 `research.json` 和 `impact.json` 中的原始记录。案例选用与研究问题的联系由编辑维护，不代表已验证的因果关系。
+
 [研究主题索引](https://www.x-lab.info/data/en/themes.json)的 `record_ids` 按集合列出记录。每个集合的记录用 `themes` 列出所属方向。同一记录可能关联多个方向，请在集合内按 ID 去重。项目、成果、学生经历和影响力页面可用 `?theme=ai` 等参数筛选，同时保留原分类。首页首条案例来自数据主题的 `case`，换案例时请同步核对首页双语引文。
 
 [检查脚本](portal/check.py) 校验页面、目录、散列值、结构化数据和记录锚点。选取一项真实任务复核，例如仅用 [中英文目录](https://www.x-lab.info/data/index.json) 找到 ModelRank 原文及复现材料，分清论文的累计分析图与单日示例图。
@@ -93,7 +96,7 @@ python3 -m http.server 8000 --directory site
 
 ## 插图与研究图谱
 
-[plates.py](portal/plates.py) 在构建时生成首页双色版本的 X、研究图谱底图、主题连线和三幅研究插图。[四个研究入口](portal/theme/directions.html)使用原生链接，键盘、触屏和关闭脚本的浏览器均可访问。[map.html](portal/theme/map.html) 将主题绘制为可访问的链接，悬停或用方向键选择一个主题即可查看相邻主题。圆点大小随关联数量变化，连线来自编辑整理的主题关系。位置、颜色与装饰线条服务于阅读，不表达影响力排名或统计推断。
+[plates.py](portal/plates.py) 在构建时生成首页双色版本的 X、研究图谱底图、主题连线和三幅研究插图。[首页六个入口](portal/theme/home.html)和[四个主题页](portal/theme/directions.html)使用原生链接，键盘、触屏和关闭脚本的浏览器均可访问。[map.html](portal/theme/map.html) 将主题绘制为可访问的链接，悬停或用方向键选择一个主题即可查看相邻主题。圆点大小随关联数量变化，连线来自编辑整理的主题关系。位置、颜色与装饰线条服务于阅读，不表达影响力排名或统计推断。
 
 在研究图谱新增项目时请在 `BRANCHES` 的同一分支中添加 ID 和相应坐标，检查手机与桌面端点按范围，并在 `links.psv` 中记录一条有依据的关联。构建后检查两种语言的节点、连线与项目目录是否一致。
 

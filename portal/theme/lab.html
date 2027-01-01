@@ -1,44 +1,27 @@
 {% if key=='about' %}
-<section class="thesis" id="neo">
-<h2><a href="{{url('neo-lab')}}">{{t('迈向 Neo Lab · X-lab 十周年宣言~Towards a Neo Lab · Our tenth anniversary declaration')}}</a></h2>
-<p>{{t('X-lab 是一家立足中国、走向全球的前沿实验室。2017 年，我们从华东师范大学出发，致力于在人工智能与开源创新的交叉领域引领全球研究。衡量这一目标的尺度，是世界各地有多少独立团队能够使用我们的数据和方法，提出更好的解释，开辟新的研究方向。~X-lab is a frontier research lab rooted in China and open to the world. Founded at East China Normal University in 2017, we aim to lead research on AI and open source innovation. We will judge our progress by the independent teams that use our data and methods to develop better explanations and open new fields of research.')}}</p>
-<div class="pair">{{link('neo-lab',t('阅读宣言全文~Read the declaration'))}}{{link('neo-lab#questions',t('未来十年的问题~The next decade'))}}{{link('neo-lab#education',t('怎样培养人~Education'))}}</div>
-<p>{{t('谁能看见一项贡献的价值？开源社区需要识别长期维护，企业需要判断技术依赖，高校需要知道学生能否独立解决问题。我们将软件工程、网络科学、管理学与教育学带到同一张研究桌上，让开源治理标准、协作数据与课堂实践彼此检验。~What makes a contribution count? Communities need to recognise long-term maintenance, companies need to understand technical dependencies and universities need to assess independent thinking. We bring software engineering, network science, management and education together to test our ideas against governance standards, collaboration data and classroom practice.')}}</p>
-<div class="pair">{{link('impact#standards',t('开源治理标准~Governance standards'))}}{{link('learn#platform',t('水杉在线~ShuiShan Online'))}}{{link('impact#public',t('从国家战略到产业实践~Public priorities and industry'))}}</div></section>
-<section class="part">{{bar('NEO LAB　/　2017 — 2027',t('我们希望怎样组织研究~How we want to organise research'))}}
-<div class="triptych">{% for h,desc,dest,act in [
-('一起提问题~Frame questions together','让一线工程师讲清障碍，让政策研究者提出公共目标，让教师和学生把两者变成可以检验的研究设计。~Engineers describe constraints, policy researchers identify public goals, and students and teachers shape testable studies.','impact#industry','产业中的问题~Industry questions'),
-('人与智能体协作~Work with agents','智能体协助搜集证据、编写程序、复算结果。研究者对选题、解释、伦理和发表的结论负责，也记录方法在哪些条件下失效。~Agents gather evidence, write code and repeat analyses. Researchers remain responsible for questions, interpretations, ethics and the limits of their claims.','research#agents','人机协作研究~Human–agent studies'),
-('让下一届接着做~Build for successors','发表论文，也留下可复用的数据、教材与工具。把一次研究带回课堂，让新的学习者有机会提出不同的解释。~Publish the paper alongside reusable data, teaching materials and tools. Bring the work back to class and invite another interpretation.','stories#classroom','课程与论文~Teaching and research') ] %}
-<article><span class="kicker">0{{loop.index}}</span><h3>{{t(h)}}</h3><p>{{t(desc)}}</p>{{link(dest,t(act))}}</article>{% endfor %}</div>
+<div class="legacy-links" data-skip-md="true"><a id="directions" href="{{url('research#directions')}}">{{primary.research}} {{ic('right',16)}}</a></div>
+<section id="neo" class="lab-aim">
+  <div>
+    <p class="overline">{{t('十年愿景　/　2027–2037~Our ambition　/　2027–2037')}}</p>
+    <h2>{{mission}}</h2>
+    <div class="pair">{{link('neo-lab',t('迈向 Neo Lab · 十周年宣言~Towards a Neo Lab'))}}{{link('join',T.join)}}</div>
+  </div>
+  <div class="latest">
+    {{bar('',t('实验室动态~Latest from the lab'),'news',t('全部动态~All news'))}}
+    {% for item in news[:3] %}{{stack(item.date,item.title,'news#news-'+item.id)}}{% endfor %}
+  </div>
 </section>
-{{axes()}}
-<section class="part" id="principle">{{bar('THE QUESTION',t('一个长期的学术命题~Our long-term question'))}}
-<article class="manifesto"><h2>{{t('知识积累与创新能力~Knowledge and capacity')}}</h2><div>
-<p>{{t('一篇论文、一段代码或一组模型参数，都会增加人们可以接触到的知识。可是，后来者能否看懂、验证、修改，再去尝试原作者没有想到的用途？这决定了一项成果能在多大程度上扩展社会的创新能力。~A paper, a codebase or a set of weights adds to the knowledge people can access. Can others understand, verify and adapt that work for purposes its creators never imagined? That determines how far it expands society’s capacity to innovate.')}}</p>
-<p>{{t('我们想检验一个判断。在需求、资源和既有组织能力相近时，成果越容易被继承和独立验证，越可能有更多人同时探索不同的技术路径。要检验这一判断，需要看后来的复用、改进、失败和替代，也要考察许可、治理和教育创造的条件。~We want to test a proposition. Given similar needs, resources and organisational capabilities, easier reuse and independent verification may allow more people to pursue different approaches in parallel. Testing this requires tracing adaptations, failures and alternatives as well as licensing, governance and education.')}}</p>
-{{link(gh+'/COSP-Book/blob/main/book/current/methods.md',t('读本中的基本原理与方法~Principles and methods in the primer'),'more','out')}}
-</div></article></section>
-<section class="part">{{bar('LONG-TERM GOALS',t('我们想做成的三件事~What we aim to build'))}}
-<div class="goals">
-{% for title,detail,to,label in [
-('让开放创新可以被持续观察~Continuous observation','围绕 OpenDigger 2.0，逐步把代码、模型、数据与组织之间的关系接入同一套观测体系。希望不同团队能从公开记录出发，重做一张图、解释一次变化。~The OpenDigger 2.0 research agenda aims to connect code, models, datasets and organisations. Our goal is for independent teams to recreate a figure and explain a change from public records.','opendigger-2','OpenDigger 2.0 研究规划~OpenDigger 2.0 research plan'),
-('让不同贡献得到恰当评价~Evaluation for different contributions','分清项目影响、个人贡献、模型复用和开放程度。发布评价方法时，同时说明适用场景、对照方法与可能失效的条件。~Distinguish influence, individual contributions, model reuse and openness. Each method should state its intended setting, alternatives and conditions under which it may fail.','research#evaluation','开源评价学~Evaluatology'),
-('让人能把学到的方法带走~Learning that transfers','把研究问题带进课堂和社区。我们希望学生在资源有限时也能作出判断，离开原来的工具后可以重新解决问题，并留下别人能够继续改进的作品。~Bring research into classrooms and communities. Students should be able to make decisions under resource constraints, solve problems with new tools and leave work others can improve.','research#learning','AI 与开放教育~AI and education')
-] %}<article><span class="eyelabel">0{{loop.index}}</span><h3>{{t(title)}}</h3><p>{{t(detail)}}</p>{{link(to,t(label))}}</article>{% endfor %}
-</div></section>
-<section class="part">{{bar('RESEARCH CULTURE',t('我们怎样做研究~How we work'))}}
-{% for title,body,path,label in [
-('沿着关系追问~Follow the connections','读到一个榜单，我们习惯先问它记录了谁与谁的关系。从开发者与项目，到模型与模型，再到机构之间的共同维护。改变观察对象，往往就需要改变评价方法。~When we read a ranking, we ask whose relationships it records. Developer activity, model reuse and institutional maintenance call for different measures.','lineage','从一张图开始~Begin with a figure'),
-('让不同解释接受检验~Test competing explanations','同一组下载数据，可以用来讨论受关注程度。要判断哪些模型成了技术起点，还要追踪后来的开发。如果换一个时间窗口或对照组，结论还成立吗？~Downloads tell us about attention. To identify a technical starting point, we also follow later development. Does the conclusion survive a different observation window or comparison group?','publications#modelrank','比较下载与复用~Compare downloads and reuse'),
-('把研究过程开放出来~Open the process','我们欣赏能把原始材料、推理过程和局限讲清楚的工作。鼓励提交复现记录、反例和勘误。使用智能体时，说明它完成了什么，哪些步骤由人复核，哪些判断仍有疑问。~We value work that explains the evidence, reasoning and limitations. We welcome replications, counterexamples and corrections. For agent-assisted work, describe the agent’s role, the checks people performed and the remaining uncertainties.',gh+'/open-dipper/blob/main/docs/HARNESS.md','查看协作实践~See the workflow'),
-('把难题讲给初学者听~Teach the idea from first principles','把论文写成通识读本，把抽象关系画成可以探索的网络，把一场讨论放回课堂。能让不同背景的人检验同一个观点，也是研究成果的一部分。~We turn research into primers, draw networks people can explore and bring open questions into classrooms. Helping others test an idea is a research contribution in its own right.','learn','开放教育与知识传播~Open education') ] %}
-<article class="manifesto"><h2>{{t(title)}}</h2><div><p>{{t(body)}}</p>{{link(path,t(label))}}</div></article>
-{% endfor %}</section>
-<section class="part">{{bar('AI FOR ALL',t('让 AI 用得起，更用得好~Make AI affordable and help people use it well'))}}
-<article class="manifesto"><h2>{{t('数据、人才与价值~Data, people and value')}}</h2><div><p>{{t('《AI 普惠宣言》把开放技术和人的成长放在一起。以公开数据检验投入的效果，让学习者在真实协作中成长，让有用的成果获得持续维护的资源。我们用这三项长期目标来选择项目，并接受来自使用者的反馈。~Our AI for All manifesto brings open technology and human development together. We aim to test outcomes with open data, help people grow through collaboration and direct sustained support to useful work. These goals guide project selection and invite feedback.')}}</p><div class="pair">{{link(items.all.link,t('宣言全文~Manifesto'),'more','out')}}{{link(gh+'/ai-for-all/blob/main/PROGRESS.md',t('行动记录~Progress'),'more','out')}}</div></div></article>
-<article class="manifesto"><h2>{{t('灯泡右上方的 AI~The AI superscript')}}</h2><div><p>{{t('让 AI 成为认知升级的“指数”。保留灯泡与灯座，是为了记住开源社区的起点。开放、连接、对等、分享，构成我们坚持的 ONES 价值观。~The superscript expresses our hope that AI amplifies human thinking. The light bulb recalls our open source roots and the values we call ONES — Openness, Networking, Equality and Sharing.')}}</p>{{link('https://www.x-lab.info/xlab-ai-brand/',t('品牌故事与短片《指数点亮》~Brand story and film'),'more','out')}}</div></article></section>
-
+<section class="part" id="principle">
+  {{bar('',t('开源如何连接产学研~How we work across disciplines'),'stories',T.stories)}}
+  <div class="lab-lines">
+  {% for title,body,path,label in [
+    ('学术与技术~Research and engineering','我们做开源研究，也用开源做研究。学生和工程师一起维护数据、复现实验，把分歧留在公开的讨论中。~Open source is both our subject and our method. Students and engineers maintain data, reproduce experiments and discuss disagreements in public.','research','研究方向~Research'),
+    ('产业与政策~Industry and policy','企业需要判断技术依赖，公共机构关心长期投入。我们同合作伙伴一起把需求变成可以用数据和现场观察检验的问题。~Companies map dependencies. Public institutions weigh long-term investments. Together we turn those decisions into questions we can test with data and fieldwork.','impact','社会影响~Impact'),
+    ('校园与社区~Education and community','我们把社区里的真实问题带进大学课堂。学生从一次小修改开始，学习评审、维护和指导新人。~Community problems become university assignments. Students start with a small change and learn to review work, maintain projects and mentor newcomers.','learn','课程与实践~Courses & practice')
+  ] %}<article><h3>{{t(title)}}</h3><p>{{t(body)}}</p>{{link(path,t(label))}}</article>{% endfor %}
+  </div>
+</section>
+<div class="pair lab-history">{{link('archive',T.archive)}}{{link('https://www.x-lab.info/xlab-ai-brand/',t('视觉标识~Visual identity'),'more','out')}}{{link('agents',T.agents)}}</div>
 {% elif key=='people' %}
 {% include "people.html" %}
 <section id="coauthors" class="part">{{bar('CURRENT COLLABORATIONS',t('从近期作品认识研究者~Meet researchers through their work'),'publications',T.publications)}}

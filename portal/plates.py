@@ -252,6 +252,7 @@ def margin(idx):
 def write(dest,put):
     for dark in (True, False):
         put(dest/('assets/x-dark.svg' if dark else 'assets/x-light.svg'), crossing(dark))
+        put(dest/('assets/innovation-dark.svg' if dark else 'assets/innovation-light.svg'), crossing(dark, cover=True))
     put(dest/'assets/engraving.svg',engraving())
     for i in range(3):
         put(dest/f'assets/study-{i}.svg',vignette(i))
@@ -259,7 +260,7 @@ def write(dest,put):
         put(dest/f'assets/margin-{i}.svg',margin(i))
 
 
-def crossing(dark):
+def crossing(dark, cover=False):
     # X diagram. The four anchors are the only topical marks.
     r=Random(2037)
     out=['<svg viewBox="0 0 670 392" xmlns="http://www.w3.org/2000/svg">']
@@ -288,6 +289,7 @@ def crossing(dark):
             x=335+u*271+spread*(26*sin(turn)+14*cos(turn*2+ph))
             y=196+sgn*(109*u+38*sin(u*3.24)+8*sin(6.7*u))+spread*72*cos(turn)-10*spread*sin(turn*2+1)
             return (x,y)
+        traces = []
         for i in range(114):
             ph=i*2*pi/114
             extra=1.13 if i%11==0 else 1
@@ -304,10 +306,27 @@ def crossing(dark):
                 c1=[a+(b-a)*step/.003 for a,b in zip(left,x1)]
                 c2=[a+(b-a)*step/.003 for a,b in zip(right,x2)]
                 p.append('C'+' '.join('%.2f'%z for z in (*c1,*c2,*right)))
+            if cover and i%17==0:
+                traces.append(''.join(p))
             dash='stroke-dasharray="1.7 4" ' if i%9==0 else ''
             op=(.26+.23*abs(sin(ph*2.6)))*(.70 if i%3==0 else 1)
             a('<path d="' + ''.join(p) + f'" {dash}opacity="{op:.2f}" stroke-width="{1.05 if i%7==0 else .60}"/>')
         a('</g>')
+        if cover:
+            # Small samples of the same curves, not measured data.
+            for curve in traces:
+                a(f'<path d="{curve}" stroke="url(#flow{int(dark)}{k})" stroke-width=".85" opacity=".79" fill="none"/>')
+            for j in range(154):
+                u=r.uniform(-.98,.98)
+                x,y=pt(u,r.uniform(0,2*pi),r.uniform(.45,1.14))
+                col=colors[(0 if u<0 else 3) if k==0 else (2 if u<0 else 1)]
+                rad=round(.65+2.4*r.random()**6,2)
+                a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rad}" fill="{col}" opacity="{r.uniform(.5,.96):.2f}"/>')
+                if j%37==0:
+                    a(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="none" stroke="{col}" stroke-width=".7" opacity=".8"/>')
+    if cover:
+        a('</svg>')
+        return ''.join(out)
     for k,(x,y) in enumerate([(112,67),(558,67),(112,325),(558,325)]):
         col=colors[k]
         a(f'<g stroke="{col}" fill="none"><circle cx="{x}" cy="{y}" r="16" stroke-width=".8" opacity=".75"/><circle cx="{x}" cy="{y}" r="10.3" fill="{bg}" stroke-width="1.6"/></g>')

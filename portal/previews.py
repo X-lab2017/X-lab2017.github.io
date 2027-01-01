@@ -21,8 +21,7 @@ body > :not(.share), .cover-links, .abstract, figcaption, .map-label, .date {dis
 .share .identity h1:lang(zh-CN) {font-size:48px}
 .share.opening .identity h1:lang(en) {font-size:61px}
 .share.opening .identity h1:lang(zh-CN) {font-size:46px}
-.share.opening .cross-label span {font-size:14px}
-.share.opening .cross {margin-right:6px}
+.share.opening .signature-x {margin-right:6px}
 .share address {position:absolute; bottom:60px; left:64px;
   font:21px var(--sans); letter-spacing:.03em; color:var(--dim)}
 .share.essay-cover {background:var(--inverse)}
@@ -35,7 +34,7 @@ body > :not(.share), .cover-links, .abstract, figcaption, .map-label, .date {dis
 .share.essay-cover .guiding {font-size:23px}
 .share .lab-stamp {font-size:14px}
 .share.impact-cover {grid-template-columns:43% 55%;gap:2%;background:linear-gradient(95deg,var(--bg),var(--wash))}
-.share.impact-cover .identity h1:lang(en) {font-size:75px}
+.share.impact-cover .identity h1:lang(en) {font-size:72px}
 .share.impact-cover .pair {display:none}
 .share.impact-cover .imprint-labels i {display:none}
 """

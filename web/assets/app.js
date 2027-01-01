@@ -25,6 +25,24 @@ document.addEventListener('click',e=>{if(!burger.contains(e.target))menu(false)}
 const alt=$('.language'),altBase=alt.href.split(/[?#]/)[0];
 function localize(){alt.href=altBase+location.search+location.hash}
 localize();window.addEventListener('hashchange',localize);
+// Deep links into folded studies and bookmarks from earlier editions.
+function openReading() {
+ const dest=document.getElementById(location.hash.slice(1));
+ if(!dest)return;
+ if(dest.matches('.legacy-links a')){location.replace(dest.href);return}
+ const fold=dest.closest('details.inquiry, details.more-research');
+ if(fold && !fold.open){
+   fold.open=true;
+   requestAnimationFrame(()=>dest.scrollIntoView({block:'start'}));
+ }
+}
+openReading();window.addEventListener('hashchange',openReading);
+window.addEventListener('beforeprint',()=>{
+ for(const item of all('details:is(.inquiry,.more-research):not([open])')){
+   item.dataset.printOpen='';item.open=true;
+ }
+});
+window.addEventListener('afterprint',()=>{for(const item of all('details[data-print-open]')){item.open=false;delete item.dataset.printOpen}});
 function filter(group){
  const filters=all('[data-filter]');
  if(!filters.some(b=>b.dataset.filter===group))group='all';

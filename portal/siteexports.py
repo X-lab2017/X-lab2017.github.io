@@ -134,10 +134,12 @@ def metadata(key, ctx, description, data):
     main = {'@type':'WebPage','@id':uri+'#page','url':uri,'name':ctx['T'][key],
             'description':description, 'inLanguage':'zh-CN' if lang=='zh' else 'en',
             'publisher':{'@id':orgid}}
+    org['description'] = ctx['t']('立足中国、走向全球的跨学科开放创新研究实验室。~An interdisciplinary open innovation lab rooted in China and open to the world.')
     if key=='home':
         main['name'] = ctx['t']('X-lab 开放实验室~X-lab Open Laboratory')
         main['mainEntity'] = {'@id':orgid}
-        main['hasPart'] = [{'@type':'WebPage','url':host+url(a['page']),'name':a['name']} for a in ctx['themes'].values()]
+        main['hasPart'] = [{'@type':'WebPage','url':host+url(k),'name':ctx['primary'][k]} for k in ('research','impact')]
+        org['knowsAbout']=[a['name'] for a in ctx['programmes']]
     elif key.startswith('themes/'):
         theme=ctx['themes'][key.split('/')[-1]]
         main.update({'@type':'CollectionPage','name':theme['name']+' · '+theme['question'],
@@ -185,6 +187,9 @@ def metadata(key, ctx, description, data):
                 if record.get('doi'): o['identifier']='doi:'+record['doi']
             entries.append({'@type':'ListItem','position':len(entries)+1,'item':o})
         main.update({'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':entries}})
+    if key in ('research','impact'):
+        items=ctx['programmes'] if key=='research' else ctx['outcomes'].values()
+        main['hasPart']=[{'@type':'WebPageElement','url':a['cite_url'],'name':a['name'],'description':a['intro']} for a in items]
     return {'@context':'https://schema.org','@graph':[org, main]}
 
 class Reader(HTMLParser):
@@ -218,7 +223,7 @@ class Reader(HTMLParser):
         elif tag=='div' and 'id' in a and a['id'] in ('undergraduate','graduate','experience','courses'):
             self.text.append('\n\n<'+self.url+'#'+a['id']+'>\n\n')
         elif tag=='blockquote': self.text.append('\n\n> ')
-        elif tag in ('section','article'):
+        elif tag in ('section','article') or tag=='details' and 'inquiry' in a.get('class','').split():
             self.text.append('\n\n')
             if a.get('id'): self.text.append('<'+self.url+'#'+a['id']+'>\n\n')
         elif tag=='li': self.text.append('\n- ')
@@ -284,7 +289,7 @@ def write_feeds(dest, host, editions, put):
         zh = lang=='zh'
         root = 'zh/' if zh else 'en/'
         pages, records = edition['pages'], edition['records']
-        links = {'pages':pages, 'collections':{},'full_text':host+'/'+root+'llms-full.txt'}
+        links = {'strategy':edition['strategy'], 'pages':pages, 'collections':{},'full_text':host+'/'+root+'llms-full.txt'}
         links['numbers']=host+f'/data/{lang}/numbers.json'
         feed['editions'][lang]=links
         for name,entries in records.items():
@@ -297,10 +302,12 @@ def write_feeds(dest, host, editions, put):
     put(dest/'llms-full.txt','\n---\n\n'.join(text for lang in ('en','zh') for text in editions[lang]['texts']))
     dump('data/index.json',feed)
     lines=['# X-lab Open Laboratory · X-lab 开放实验室','',
-        '> X-lab is a frontier research lab rooted in China and open to the world. Since 2017 we have studied open source, AI and innovation. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
+        '> X-lab studies open innovation. Research follows how ideas emerge, spread and accumulate. Impact documents how others apply the work. 研究方向与社会影响均提供中英文原始记录。','',
         'The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.','',
         '## Data and sources','',
         f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',
+        f'- [Research]({host}/en/research/index.md) / [研究方向]({host}/research/index.md). [Impact]({host}/en/impact/index.md) / [社会影响]({host}/impact/index.md).',
+        f'- [Research & impact map]({host}/data/en/strategy.json) / [研究与影响索引]({host}/data/zh/strategy.json). The mission is aspirational. Resolve research agenda IDs in research.json and selected case IDs in impact.json. Connections are editorial, not claims of causation.',
         f'- [Themes]({host}/data/en/themes.json) / [研究主题]({host}/data/zh/themes.json). Follow record_ids by collection. Each record may appear under several themes. Count distinct IDs within each collection. OpenDigger 2.0 describes proposed research.',
         f'- [Publications in English]({host}/data/en/publications.json) / [中文]({host}/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
         f'- [Impact in English]({host}/data/en/impact.json) / [中文]({host}/data/zh/impact.json). Cite each dated observation with its limit and original sources. Records are cases, not a count of adopters.',

@@ -1,100 +1,55 @@
+{% from 'motifs.html' import symbol %}
 <section class="opening">
   <div class="wrap opening-grid">
     <div class="identity">
-      <p class="overline lab-stamp"><span aria-hidden="true" class="pixel-x"></span>{{t('X-lab 开放实验室　/　立足中国，走向全球~X-lab　/　Rooted in China. Open to the world.')}}</p>
+      <p class="overline lab-stamp"><span aria-hidden="true" class="pixel-x"></span>{{t('X-lab 开放实验室　 /　 立足中国，走向全球~X-lab　 /　 Rooted in China. Open to the world.')}}</p>
       {% if en %}
       <h1>How does innovation <em>build on itself?</em></h1>
-      <p class="abstract">We are a frontier research lab studying how AI and open source reshape innovation. We trace ideas across code, models and communities to see how one breakthrough makes another possible.</p>
+      <p class="abstract">X-lab is an interdisciplinary lab for open innovation. We study how AI expands what one person can create and how open source lets others take that work further.</p>
       {% else %}
       <h1>一个人的创造，<em>如何成为更多人的起点？</em></h1>
-      <p class="abstract">我们是研究人工智能与开源创新的跨学科前沿实验室。沿着代码、模型与社区之间的联系，我们追踪一项创造如何催生下一项突破。</p>
+      <p class="abstract">X-lab 是研究开放创新的跨学科实验室。我们以开源连接国家战略、产业需求与高等教育，探索 AI 时代创新如何发生、传播与积累。</p>
       {% endif %}
-      <div class="cover-links"><a href="{{url('research')}}" class="action">{{t('探索研究~Explore research')}}{{ic('right',18)}}</a>
-      <a href="{{url('neo-lab')}}" class="essay-link">{{t('迈向 Neo Lab~Towards a Neo Lab')}}{{ic('out',15)}}</a></div>
+      <div class="cover-links"><a class="goal-link" href="#community">{{t('我们的十年愿景~Our vision for 2037')}} {{ic('down',16)}}</a></div>
     </div>
-    {{cross()}}
-  </div>
-</section>
-<section class="wrap home-case" aria-labelledby="home-impact">
-  <div><a class="overline" href="{{url('impact')}}">{{T.impact}}</a>
-    <h2 id="home-impact"><a href="{{url('impact')}}">{{t('谁在我们的工作上继续创新？~Who builds on our work?')}}</a></h2></div>
-  <div class="proof-trail">
-  {% for anchor,caption in [
-    ('clickhouse','以 OpenDigger 的小时归档回填 GitHub 历史事件~Backfills GitHub events from OpenDigger archives'),
-    ('calgary','使用 17 项指标，研究 Maven 生态中的 175 个仓库~Used 17 metrics to study 175 Maven repositories'),
-    (lead_case.id,'获取 3,409 份文件，回查地区归属的计算方法~Retrieved 3,409 files and examined how location was assigned')
-  ] %}
-    <a class="proof-link{% if loop.last %} impact-bridge{% endif %}" href="{{url('impact#'+anchor)}}"><b>{{case_index[anchor].subject}}</b><span>{{t(caption)}}</span>{{ic('out',14)}}</a>
-  {% endfor %}
-  </div>
-</section>
-<section class="retrospect" id="community">
-  <div class="wrap">
-    <div class="anniversary">
-      <p class="overline"><span>{{t('十周年宣言~Tenth anniversary declaration')}}</span><span>2027–2037</span></p>
-      <h2><a href="{{url('neo-lab')}}">{{t('迈向~Towards a')}} <em>Neo Lab</em></a></h2>
-      <p class="vision-line">{{t('当每个人都有能力走得更快，人类能否因此走向更多不同的方向？~If we can all move faster, will we venture in more directions?')}}</p>
-      <p>{{t('我们从中国的创新实践出发，以开源连接国家战略、产业需求与高等教育。下一个十年，我们要与全球同行共同建设开放的科研基础设施，让不同国家的研究者从同一份证据出发，探索不同的技术未来。~In China, we study how open source brings national priorities, industry and higher education together. Over the next decade, we aim to build open research infrastructure with teams worldwide so we can explore different technological futures from shared evidence.')}}</p>
-      <div class="pair">{{link('neo-lab',t('阅读宣言~Read the declaration'))}}{{link('research#joint-study',t('联合研究~Joint research'))}}{{link('decade',t('十年历程~Our first decade'))}}</div>
-    </div>
-    <figure class="city-plate">
-      <a href="{{url('neo-lab')}}"><img src="{{asset('neo-night.webp')}}" alt="{{t('两道星轨在校园上空交汇成 X，远处的地球上亮起协作网络。阅读十周年宣言。~Two trails of light cross above the campus, with a network of lights on a distant globe. Read the anniversary declaration.')}}" width="1536" height="1024" loading="lazy"></a>
-      <figcaption><span>{{t('开源点亮未来~Open Source Lights the Future')}}</span><small>{{t('早期愿景 · AI 像素画~Early motto · AI pixel art')}}</small></figcaption>
+    <figure class="signature-x" id="threads" data-skip-md="true">
+      <img class="light" src="{{asset('innovation-light.svg')}}" width="670" height="392" alt="">
+      <img class="dark" src="{{asset('innovation-dark.svg')}}" width="670" height="392" alt="">
     </figure>
   </div>
 </section>
-<section class="wrap selected" id="work">
-  {{bar('',t('代表研究~Selected research'),'publications',t('全部学术成果~All publications'))}}
-  <div class="studies">
-    {% for id,short,venue,title,other,label in [
-      ('modelrank','ModelRank','ACM TOSEM','哪些开放模型成为后续创新的技术起点？~Which open models become the foundations of new ones?','lineage','派生网络~Model network'),
-      ('opendigger','OpenDigger','WWW','怎样衡量开源社区的健康与可持续性？~How can we tell whether an open source community is healthy?',items.digger.repo,'源码~Code'),
-      ('leaderboard','OpenRank','ICSE','公开贡献榜如何影响开发者协作？~How do public leaderboards change the way developers collaborate?','publications#course','课堂研究~Classroom study')
-    ] %}
-    {% set p=pubs[id] %}
-    <article class="study">
-      <a class="study-art" href="{{url('publications#'+id)}}" aria-label="{{short}}" data-skip-md="true"><img src="{{asset('study-'+loop.index0|string+'.svg')}}" alt="" width="480" height="210"><span>{{'%02d'|format(loop.index)}}</span></a>
-      <div class="journal"><h3><a href="{{url('publications#'+id)}}">{{short}}</a></h3><small>{{venue}} · {{p.year}}</small></div>
-      <p>{{t(title)}}</p>{{direction_links(tags.publications[id])}}
-      <div class="pair"><a href="{{p.url}}">{{t('论文~Paper')}} {{ic('out',13)}}</a><a href="{{p.second}}">{{p.label}} {{ic('out',13)}}</a><a {% if loop.first %}id="plate" {% endif %}href="{{target(other)}}">{{t(label)}} {{ic('right' if loop.index!=2 else 'out',13)}}</a></div>
-    </article>
+<div class="wrap main-index">
+  {% for hub,topics in [('research',programmes),('impact',outcomes.values())] %}
+  <section class="index-col {{hub}}" id="{{'work' if hub=='research' else 'home-impact'}}">
+    <h2><a href="{{url(hub)}}">{{primary[hub]}} {{ic('right',25)}}</a></h2>
+    {% for topic in topics %}
+    <a class="path-entry" href="{{url(hub+'#'+topic.id)}}">
+      {{symbol(topic.id)}}
+      <span><b>{{topic.name}}</b><small>{{topic.question if hub=='research' else topic.caption}}</small></span>
+      {{ic('right',17)}}
+    </a>
     {% endfor %}
-  </div>
-  {{initiative()}}
-</section>
-<section class="wrap front-stats" aria-label="{{T.numbers}}">
-  <div>{{link('numbers',T.numbers)}}<small>{{t('按官网选录统计~In the public catalogue')}}</small></div>
-  {% for value,name,part in [(counts.projects,'项目~Projects','outputs/projects'),(counts.publications,'论文、著作与报告~Publications','outputs/publications'),(counts.courses,'课程~Courses','outputs/courses'),(counts.impact,'影响力案例~Cases of reuse','reuse')] %}
-  <a href="{{url('numbers#'+part)}}"><strong>{{value}}</strong><span>{{t(name)}}</span></a>
+  </section>
   {% endfor %}
-</section>
-<div class="wrap updates">
-  <section>
-    {{bar('',T.news,'news',t('全部动态~All news'))}}
-    {% for item in news[:5] %}{{stack(item.date,item.title,'news#news-'+item.id)}}{% endfor %}
-    <div class="pair home-feeds">{{link('numbers#digger',t('OpenDigger 数据~OpenDigger metrics'))}}{{link('/data/'+lang+'/news.atom',t('订阅动态~Atom feed'))}}</div>
-  </section>
-  <section class="quick">
-    {{bar('',t('开放资源~Open resources'),'projects',t('全部项目~All projects'))}}
-    <ul>
-    {% for name,label,path,id in [
-      (t('研究图谱~Research atlas'),t('全部主题~All topics'),'atlas',''),
-      ('OpenDigger','开源数据~Data',items.digger.link,'item-digger'),
-      ('OpenDipper','开源北斗~Observatory',items.dipper.link,'item-dipper'),
-      ('全球开源发展报告~Global open source report','2026',items.gosd.link,''),
-      ('中国开源发展报告~China open source report','2026 · 评审稿~2026 draft',items.cosd.link,''),
-      ('开源评价学~Open Source Evaluatology','专著评审稿~Book draft',items.book.link,''),
-      ('开源通识读本~Open Source Primer','两个版本~Two editions','publications#cosp',''),
-      ('后互联网时代的乱弹~Tech, Human, Future','播客 · 收听节目~Listen to the podcast',items.future.link,''),
-      ('本科与研究生课程~University courses','课程资料~Syllabi','learn#courses',''),
-      ('开源知识库~Open source library','COSP',items.library.link,'item-library')
-    ] %}
-    <li><a {% if id %}id="{{id}}"{% endif %} href="{{target(path)}}"><span>{{t(name)}}</span><small>{{t(label)}}</small></a></li>
-    {% endfor %}</ul>
-  </section>
 </div>
-<section class="wrap invitation">
-  <div><p class="overline">{{t('国际合作~International collaboration')}}</p><h2>{{t('共同开辟新的研究方向~Research across borders')}}</h2></div>
-  <div><p>{{t('我们邀请世界各地的研究者、企业与开放社区，共同研究智能体对技术选择的影响，比较不同地区的开源生态，检验开放知识如何拓展教育机会。~We welcome partners worldwide to study how agents shape technology choices, compare open source ecosystems across regions and test how open knowledge expands access to education.')}}</p>
-  <div class="pair"><a href="{{url('join#international')}}">{{t('发起合作~Propose a study')}} {{ic('right',15)}}</a><a id="item-shui" href="{{url('learn#platform')}}">{{t('水杉在线~ShuiShan')}}</a><a href="{{url('join#build')}}">{{t('参与开源~Contribute')}}</a><a href="{{url('agents')}}">{{t('Agent 访问指南~AI agent guide')}}</a></div></div>
+<section class="decade-goal" id="community">
+  <div class="wrap">
+    <div>
+      <p class="overline">{{t('十年愿景~Our ambition')}}　/　2027–2037</p>
+      <h2>{{t('迈向 Neo Lab~Towards a Neo Lab')}}</h2>
+      <p class="goal-text">{{mission}}</p>
+      <a class="goal-link" href="{{url('neo-lab')}}">{{t('阅读十周年宣言~Read the anniversary declaration')}} {{ic('right',16)}}</a>
+    </div>
+    <figure>
+      <img src="{{asset('neo-night.webp')}}" width="1536" height="1024" loading="lazy"
+           alt="{{t('两道星轨在校园夜空交汇成 X 的像素画~Pixel illustration of two star trails crossing above the campus')}}">
+      <figcaption>{{t('开源点亮未来~Open Source Lights the Future')}}　·　{{t('早期口号~Our early motto')}}</figcaption>
+    </figure>
+  </div>
 </section>
+{# Preserve direct links from older newsletters without putting the catalogue back on the cover. #}
+<div class="legacy-links wrap" data-skip-md="true">
+{% for alias,ref in [('plate','lineage'),('item-digger','atlas#digger'),('item-dipper','atlas#dipper'),('item-library','atlas#library'),('item-shui','learn#platform')] %}
+<a id="{{alias}}" href="{{url(ref)}}">{{T.lineage if alias=='plate' else items[alias[5:]].name}} {{ic('right',16)}}</a>
+{% endfor %}
+</div>

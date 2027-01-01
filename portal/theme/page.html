@@ -30,9 +30,10 @@
 <link rel="alternate" type="text/markdown" href="{{home+url(key)}}index.md">
 {% if key in ['news','home','numbers'] %}<link rel="alternate" type="application/atom+xml" title="X-lab · {{T.news}}" href="{{home}}/data/{{lang}}/news.atom">{% endif %}
 {% if key=='numbers' %}<link rel="alternate" type="application/json" href="{{home}}/data/{{lang}}/numbers.json">{% endif %}
-{% if key=='impact' %}<link rel="alternate" type="application/atom+xml" title="X-lab Impact" href="{{home+impact_feed}}">{% endif %}
+{% if key in ['impact','research'] %}<link rel="alternate" type="application/atom+xml" title="X-lab Impact" href="{{home+impact_feed}}">{% endif %}
 <link rel="describedby" type="text/plain" href="{{home}}/llms.txt">
 <link rel="describedby" type="application/json" href="{{home}}/data/index.json">
+<link rel="describedby" type="application/json" href="{{home}}{{strategy_url}}">
 {% if collection %}<link rel="alternate" type="application/json" href="{{home}}/data/{{lang}}/{{collection}}.json">{% endif %}
 <script type="application/ld+json">{{schema|tojson}}</script>
 <meta property="og:url" content="{{home+url(key)}}"><meta property="og:title" content="{{heading}}"><meta property="og:type" content="{{'article' if key=='neo-lab' else 'website'}}"><meta property="og:description" content="{{description}}">
@@ -48,7 +49,7 @@
 <script>{let mode='{{"dark" if en else "light"}}';try{mode=localStorage.getItem('xlab-theme')||mode}catch(e){}document.documentElement.dataset.theme=mode}</script>
 <link rel="stylesheet" href="{{asset('design.css')}}">
 {% if key=='atlas' %}<link rel="stylesheet" href="{{asset('atlas.css')}}"><script defer src="{{asset('map.js')}}"></script>{% endif %}
-{% if key=='impact' %}<link rel="stylesheet" href="{{asset('impact.css')}}">{% endif %}
+{% if key in ['impact','research'] %}<link rel="stylesheet" href="{{asset('impact.css')}}">{% endif %}
 {% if key=='impact' %}<script defer src="{{asset('impact.js')}}"></script>{% endif %}
 {% if key!='home' %}<link rel="stylesheet" href="{{asset('research.css')}}">{% endif %}
 {% if key in ['home','neo-lab','people'] %}<link rel="stylesheet" href="{{asset('decade.css')}}">{% endif %}
@@ -56,6 +57,7 @@
 {% if key!='404' %}<script defer src="{{asset('count.js')}}" data-service="{{counter_origin}}"></script>{% endif %}
 {% if key in ['news','numbers'] %}<link rel="stylesheet" href="{{asset('bulletin.css')}}">
 <script defer src="{{asset('bulletin.js')}}"></script>{% endif %}
+<link rel="stylesheet" href="{{asset('strategy.css')}}">
 <noscript><style>
 #ask,#burger,#theme,.print-tabs,.chooser,.filters button {display:none}
 @media(max-width:1040px){.top{position:static}.head{flex-wrap:wrap;padding-top:6px;gap:0}#nav{position:static;display:grid;order:3;width:100%;grid-template-columns:repeat(2,1fr);padding:6px 0;border-bottom:none}#nav a{padding:4px 0}}
@@ -68,9 +70,9 @@
 <a class="skip" href="#main">{{t('跳转到正文~Skip to main content')}}</a>
 <header class="top"><div class="wrap head">{{logo()}}
 <nav id="nav" aria-label="{{t('主导航~Main navigation')}}">
-<a class="navmobile" href="{{url('home')}}">{{T.home}}</a>
-{% for k in ['research','publications','projects','learn','people','impact','news','numbers','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=='research' and (focus or key=='opendigger-2') %}aria-current="true"{% elif k=={'insights':'publications','atlas':'projects','lineage':'research','neo-lab':'about','decade':'about','archive':'projects','stories':'about'}.get(key) %}aria-current="true"{% endif %}>{{t('新闻~News') if k=='news' else t('数说~Numbers') if k=='numbers' else T[k]}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>{% endfor %}
-{% for k in ['neo-lab','insights','agents'] %}<a class="navmobile" href="{{url(k)}}">{{T[k]}}</a>{% endfor %}
+{% for k,label in primary.items() %}
+<a href="{{url(k)}}" {% if key==k %}aria-current="page"{% elif parents.get(key)==k %}aria-current="true"{% endif %}>{{label}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>
+{% endfor %}
 </nav>
 <div class="tools">
 <a class="github icon" href="{{gh}}" aria-label="GitHub" title="GitHub">{{ic('github',19)}}</a>
@@ -85,21 +87,27 @@
 {% elif focus %}{% include 'direction.html' %}
 {% elif key=='opendigger-2' %}{% include 'observatory.html' %}
 {% elif key=='neo-lab' %}{% include 'declaration.html' %}
-{% elif key=='impact' %}{% include 'impact.html' %}
+{% elif key in ['research','impact'] %}
+  {% include 'pillars.html' %}
+  {% if key=='research' %}{% include 'research.html' %}{% else %}{% include 'impact.html' %}{% endif %}
 {% else %}{% include 'section.html' %}{% endif %}
 </main>
-<footer><div class="wrap">
-<div class="foot-paths"><a href="{{url('research#directions')}}">{{t('四个研究主题~Research themes')}}</a>
-{{direction_links(themes)}}<a href="{{url('opendigger-2')}}">OpenDigger 2.0 {{ic('right',15)}}</a></div>
-<div class="foot-grid"><div><strong>{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</strong>
-<a href="mailto:wwang@dase.ecnu.edu.cn">{{t('联系实验室~Contact the lab')}}</a><a href="{{gh}}">GitHub {{ic('out',13)}}</a></div>
-{% for h,ls in [('研究与实践~Work','research publications projects insights impact'),('实验室~Laboratory','learn people about join'),('十年与未来~Past and future','neo-lab decade stories news archive'),('资料与索引~Resources','atlas lineage numbers agents')] %}
-<div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}{% if loop.first %}<a href="{{url('impact#engagement')}}">{{t('社会服务与合作~Public service')}}</a>{% endif %}{% if loop.last and key!='404' %}<a href="{{url(key)}}index.md">{{t('本页 Markdown~Page Markdown')}}</a>{% endif %}</div>
-{% endfor %}</div>
-<div class="end"><span>© 2017–{{copyright_year}} X-lab</span><div>
-<a href="{{url('numbers#audience')}}">{{t('访问统计与隐私~Web statistics & privacy')}}</a>
-<a href="https://www.x-lab.info/xlab-ai-brand/">{{t('品牌~Brand')}}</a><a href="{{gh}}/X-lab2017.github.io/tree/main">{{t('网站源码~Source')}}</a>
-</div></div></div></footer>
+<footer class="colophon">
+  <div class="wrap">
+    <div class="lab-meta"><strong>X-lab</strong><span>© 2017–{{copyright_year}}</span></div>
+    <div class="resource-nav" role="navigation" aria-label="{{t('常用入口~Quick links')}}">
+      {% for k,label in [('publications','学术成果~Publications'),('projects','数据与项目~Projects'),('people','师生与校友~People'),('news','新闻~News'),('numbers','数说 X-lab~Numbers'),('agents','Agent 指南~Agents')] %}
+      <a href="{{url(k)}}">{{t(label)}}</a>
+      {% endfor %}
+    </div>
+    <div class="lab-utility">
+      <a href="mailto:wwang@dase.ecnu.edu.cn">{{t('联系实验室~Contact')}}</a>
+      <a href="{{url('numbers#audience')}}">{{t('隐私~Privacy')}}</a>
+      {% if key!='404' %}<a href="{{url(key)}}index.md" lang="en">Markdown</a>{% endif %}
+      <a href="{{gh}}/X-lab2017.github.io/tree/main">{{t('源码~Source')}} {{ic('out',12)}}</a>
+    </div>
+  </div>
+</footer>
 <dialog id="searchbox" aria-labelledby="searchtitle"><div class="dlghead"><strong id="searchtitle">{{t('搜索 X-lab~Search X-lab')}}</strong><button type="button" class="icon" data-close aria-label="{{t('关闭~Close')}}">{{ic('close')}}</button></div>
 <label class="searchline">{{ic('find',19)}}<input id="query" autocomplete="off" type="search" placeholder="{{t('搜索论文、数据、课程、人物或提问~Search research, data, courses or people')}}" aria-label="{{t('查找实验室内容~Find lab content')}}"></label>
 <p id="queryinfo" aria-live="polite"></p><div id="results"></div></dialog>

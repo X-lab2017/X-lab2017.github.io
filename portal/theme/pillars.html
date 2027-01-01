@@ -1,0 +1,76 @@
+{% from 'motifs.html' import symbol %}
+{% set studying = key=='research' %}
+{% set topics = programmes if studying else outcomes.values() %}
+<section class="impact-cover hub-cover">
+  <div class="wrap">
+    <div class="identity">
+      <p class="overline">{{primary[key]}}</p>
+      {% if studying %}
+        <h1>{% if en %}How innovation <em>evolves</em>{% else %}创新如何<em>发生、传播与积累？</em>{% endif %}</h1>
+        <p class="abstract">{{description}}</p>
+        <div class="pair">{{link('publications',T.publications)}}{{link('projects',T.projects)}}{{link('atlas',T.atlas)}}</div>
+      {% else %}
+        <h1>{% if en %}Who builds <em>on our work?</em>{% else %}谁在我们的工作上<em>继续创新？</em>{% endif %}</h1>
+        <p class="abstract">{{t('一项成果开放之后，后来者能独立做成什么？我们从使用者的记录中，看研究如何进入决策、影响规则，帮助学生成长为社区骨干。~What can others now do on their own? We trace how people use our research to make judgements, shape rules and train the next generation.')}}</p>
+        <div class="pair">{{link('impact#cases',t('案例库~Case register'))}}{{link('impact#engagement',t('合作与标准~Partnerships & standards'))}}{{link('learn',t('课程~Courses'))}}</div>
+      {% endif %}
+    </div>
+    <div class="impact-plate" data-skip-md="true">
+      {% include 'imprint.html' %}
+      <div class="imprint-labels">
+        {% for topic in topics %}
+          <a href="#{{topic.id}}" data-branch="{{loop.index}}">
+            <span>{{topic.scope}}</span><strong>{{topic.name}} <i>{{ic('right',17)}}</i></strong>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap chapters" {% if studying %}id="agenda"{% endif %}>
+  {% for topic in topics %}
+  <section class="chapter" id="{{topic.id}}">
+    <div class="chapter-name">
+      {{symbol(topic.id)}}
+      <h2>{{topic.name}}</h2>
+    </div>
+    <div class="chapter-copy">
+      <h3>{{topic.question}}</h3>
+      <p>{{topic.intro}}</p>
+      {% if studying %}
+        <p class="research-design"><b>{{t('研究设想~Proposed study') if topic.id=='creation' else t('研究方法~Approach')}}</b> {{topic.study}}</p>
+        <div class="pair">
+          {% for ref in topic.links %}{{link(ref.url|replace(home,''),ref.name)}}{% endfor %}
+        </div>
+        {% for study in topic.agenda %}
+          {% set r=studies[study] %}
+          <details class="inquiry" id="{{r.id}}">
+            <summary>{{r.q}}</summary>
+            <div><h4>{{r.topic}}</h4><p>{{r.reason}}</p><p>{{r.how}}</p><p>{{r.plan}}</p>
+              <div class="pair">{{link(r.url,r.act)}}{% for i in r.ids %}{{link('atlas#'+i,items[i].name)}}{% endfor %}</div>
+            </div>
+          </details>
+        {% endfor %}
+      {% else %}
+        <div class="witnesses">
+          {% for case_id in topic.cases %}
+            {% set c=case_index[case_id] %}
+            <a href="#{{c.id}}"><span><b>{{c.subject}}</b><small>{{c.period}} · {{c.evidence}}</small></span>
+              <span>{{c.observation}}</span>{{ic('right',16)}}</a>
+          {% endfor %}
+        </div>
+        <div class="pair">
+          {% for ref in topic.links %}{{link(ref.url|replace(home,''),ref.name)}}{% endfor %}
+        </div>
+      {% endif %}
+      <div class="trace">
+        <span>{{t('社会影响~Impact') if studying else t('相关研究~Research')}}</span>
+        {% for k in (topic.connections if studying else topic.research_ids) %}
+          {% set related=outcomes[k] if studying else programme_index[k] %}
+          <a href="{{related.cite_url|replace(home,'')}}">{{related.name}} {{ic('out',13)}}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>

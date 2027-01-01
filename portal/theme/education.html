@@ -6,7 +6,7 @@
 <div><div class="eyelabel">{{'01' if k=='ug' else '02'}}　/　{{'UNDERGRADUATE' if k=='ug' else 'GRADUATE'}}</div><h2>{{t(name)}}</h2><p>{{t(lead)}}</p></div>
 <div>{% for id,level,title,q,body,path,act in courses if level==k %}
 <article class="syllabus" id="{{id}}"><h3>{{title}}</h3><p><strong>{{q}}</strong> {{body}}</p>
-{{direction_links(tags.courses[id])}}<div class="pair">{{link(path,act)}}{% if id=='introduction' %}{{link(gh+'/OpenTEA101',t('配套实验手册~Lab manual'))}}{% elif id=='governance' %}{{link(gh+'/OSSDevGov2022',t('往期课程作业~Earlier projects'))}}{{link('publications#course',t('课堂研究~Classroom study'))}}{% endif %}</div></article>{% endfor %}</div>
+{{direction_links(tags.courses[id])}}<div class="pair">{{link(path,act)}}{% if id=='oss101' %}{{link('impact#tongji',t('外校推荐记录~Teaching references'))}}{% elif id=='introduction' %}{{link(gh+'/OpenTEA101',t('配套实验手册~Lab manual'))}}{% elif id=='governance' %}{{link(gh+'/OSSDevGov2022',t('往期课程作业~Earlier projects'))}}{{link('publications#course',t('课堂研究~Classroom study'))}}{% endif %}</div></article>{% endfor %}</div>
 </div>{% endfor %}
 <p class="note">{{t('以上选自华东师范大学本科及研究生课程。链接含往期课程材料及延伸阅读，各学期的教学安排以学校通知为准。~Selected courses at East China Normal University. Links include earlier materials and related reading. Check the university schedule for current offerings.')}}</p>
 </section>

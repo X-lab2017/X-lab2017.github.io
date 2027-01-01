@@ -1,0 +1,23 @@
+{# Six small line drawings, using the same colours and curves as the X. #}
+{% macro symbol(name) -%}
+<svg class="motif motif-{{name}}" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width=".83" aria-hidden="true" data-skip-md="true">
+  {% if name=='creation' %}
+    {% for i in range(9) %}<ellipse cx="32" cy="26" rx="25" ry="10" transform="rotate({{(i-4)*13.5}} 32 26)"/>{% endfor %}
+    <circle cx="51" cy="14" r="2.7" fill="currentColor"/>
+  {% elif name=='diffusion' %}
+    {% for i in range(-5,6) %}<path d="M5 26 Q19 {{26+i*8}} 32 26 T59 26"/>{% endfor %}
+    {% for x,y in [(5,26),(32,26),(59,26),(19,6),(45,46)] %}<circle cx="{{x}}" cy="{{y}}" r="2.3" fill="currentColor"/>{% endfor %}
+  {% elif name=='accumulation' %}
+    {% for i in range(9) %}<ellipse cx="32" cy="{{12+i*3.5}}" rx="{{22-i*0.72}}" ry="8" transform="rotate(-18 32 26)"/>{% endfor %}
+  {% elif name=='foresight' %}
+    <circle cx="31" cy="26" r="22" stroke-dasharray="1 3"/>
+    {% for i in range(6) %}<circle cx="{{22+2*i}}" cy="{{31-i}}" r="{{6+2.5*i}}"/>{% endfor %}
+    <path d="M9 39L55 10M45 10H55V20"/><circle cx="41" cy="19" r="2.5" fill="currentColor"/>
+  {% elif name=='governance' %}
+    {% for i in range(6) %}<g transform="rotate({{i*60}} 32 26)"><ellipse cx="32" cy="15" rx="9" ry="11"/><circle cx="32" cy="7" r="2" fill="currentColor"/></g>{% endfor %}
+  {% else %}
+    {% for j in [-1,1] %}{% for i in range(7) %}<path d="M32 44 Q{{32+j*(1+3*i)}} {{13+i*3}} {{32+j*(5+3.5*i)}} {{5+4*i}}"/>{% endfor %}{% endfor %}
+    <circle cx="32" cy="44" r="2.4" fill="currentColor"/>
+  {% endif %}
+</svg>
+{%- endmacro %}

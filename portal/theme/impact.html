@@ -1,30 +1,5 @@
-{# The three engraved branches are a reading guide. Width does not encode magnitude. #}
-<section class="impact-cover">
-  <div class="wrap">
-    <div class="identity">
-      <p class="overline">{{T.impact}} <span>/</span> {{t('始于 2017 年~Since 2017')}}</p>
-      <h1>{% if en %}Who builds <em>on our work?</em>{% else %}谁在我们的工作上<em>继续创新？</em>{% endif %}</h1>
-      <p class="abstract">{{t('一个项目用我们的数据补全历史。一位学生开始带领一个社区。从使用者的代码、论文和社区记录中，看看 X-lab 的工作走到了哪里。~An archive becomes part of another project. A student takes the lead in a community. We follow X-lab’s work through the code, papers and accounts others publish.')}}</p>
-      <div class="pair">
-        <a href="#methods">{{t('我们如何核查~How we check the evidence')}} {{ic('right',15)}}</a>
-        <a href="#share">{{t('分享你的经历~Share your story')}} {{ic('right',15)}}</a>
-      </div>
-    </div>
-    <div class="impact-plate" data-skip-md="true">
-      {% include 'imprint.html' %}
-      <div class="imprint-labels">
-        {% for c in featured_cases %}
-        <a href="#{{c.id}}" data-branch="{{loop.index}}">
-          <span>{{c.feature}}</span><strong>{{c.subject}} <i>{{ic('right',18)}}</i></strong>
-        </a>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="wrap case-register" id="cases" aria-labelledby="case-heading">
-  <div class="case-heading"><h2 id="case-heading">{{t('案例选读~Selected cases')}}</h2>
+  <div class="case-heading"><h2 id="case-heading">{{t('案例库~Case register')}}</h2>
     <div class="case-options" role="group" aria-label="{{t('按主题浏览~Browse cases by topic')}}" hidden>
     {% for k,caption in [('all',t('全部~All'))]+impact_groups.items()|list %}
       <button type="button" data-topic="{{k}}" aria-pressed="{{'true' if k=='all' else 'false'}}">{{caption}} <span>{{impact_cases|length if k=='all' else impact_cases|selectattr('category','equalto',k)|list|length}}</span></button>

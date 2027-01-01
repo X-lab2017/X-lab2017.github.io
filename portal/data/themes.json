@@ -86,7 +86,8 @@
         "alibaba",
         "oss-discovery",
         "hypercrx",
-        "openatom"
+        "openatom",
+        "opensoda"
       ],
       "people": [
         "chen-liang",
@@ -253,6 +254,7 @@
         "cosp"
       ],
       "courses": [
+        "oss101",
         "software",
         "governance"
       ],
@@ -265,7 +267,9 @@
         "education-research",
         "alibaba",
         "oss-discovery",
-        "hypercrx"
+        "hypercrx",
+        "opensoda",
+        "tongji"
       ],
       "people": [
         "zhou-tianyi",
@@ -365,6 +369,7 @@
         "ose"
       ],
       "courses": [
+        "oss101",
         "introduction",
         "thinking",
         "software",
@@ -378,7 +383,8 @@
         "ucas",
         "wuhan2020",
         "chaoss",
-        "digital-commons"
+        "digital-commons",
+        "tongji"
       ],
       "people": [
         "wang-jie",

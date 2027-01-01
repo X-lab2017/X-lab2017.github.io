@@ -2,16 +2,16 @@
 import json, pathlib, shutil, hashlib
 from datetime import datetime, timezone, timedelta
 if __package__ == 'portal':
-    from . import siteexports as exports, plates, impact, themes, bulletin
+    from . import siteexports as exports, plates, impact, themes, bulletin, strategy
 else:
-    import siteexports as exports, plates, impact, themes, bulletin
+    import siteexports as exports, plates, impact, themes, bulletin, strategy
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
 GH="https://github.com/X-lab2017"
 PAGES={
  'home':'首页~Home','research':'研究方向~Research','publications':'学术成果~Publications','projects':'数据与项目~Projects','insights':'报告与洞察~Insights',
- 'learn':'人才培养~Education','people':'师生与校友~People','impact':'全球影响力~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
+ 'learn':'人才培养~Education','people':'师生与校友~People','impact':'社会影响~Impact','about':'实验室~Lab','join':'参与合作~Collaborate',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
  'decade':'十年历程~Our first decade','news':'新闻与活动~News & Events','atlas':'研究图谱~Research atlas',
  'numbers':'数说 X-lab~X-lab in Numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide',
@@ -32,7 +32,7 @@ def build(dest):
     stats=json.loads((ROOT/'activity.json').read_text(encoding='utf-8'))
     cutoff=datetime.fromisoformat(stats['until'].replace('Z','+00:00'))
     stamp=cutoff.astimezone(timezone(timedelta(hours=8))).strftime('%Y 年 %m 月 %d 日 %H:%M（北京时间）~') + cutoff.strftime('%d %b %Y, %H:%M UTC')
-    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py',ROOT/'bulletin.py',ROOT/'traffic.py'])).hexdigest()[:10]
+    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py',ROOT/'strategy.py',ROOT/'bulletin.py',ROOT/'traffic.py'])).hexdigest()[:10]
     people=[]
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()
@@ -115,17 +115,20 @@ def build(dest):
         args.update(themes.edition(args, {r[-1]:r[2] for r in rows('news')}))
         records=exports.records(args)
         themes.connect(args, records)
-        args['lead_case']=args['case_index'][args['themes']['data']['case']]
+        strategy_link=strategy.edition(args, records, dest, put)
         impact.feed(dest, HOST, lang, records['impact'], put)
         bulletin.news_feed(dest, args, put)
         bulletin.dashboard(dest, args, records, put)
         args['citations']=exports.write_citations(dest,lang,records['publications'],put)
         args.update(graph=plates.graph(data,args['links']),positions=plates.points())
-        editions[lang]=dict(records=records,pages={},texts=[])
+        editions[lang]=dict(records=records,pages={},texts=[],strategy=strategy_link)
         index=[]
         def index_item(name,desc,to,kind,extra=''):
             index.append([name,desc,target(to),kind,extra])
         for title,answer,to,keywords in guided: index_item(title,answer,to,t('常见问题~Guide'),keywords)
+        for hub, topics in [('research',args['programmes']), ('impact',args['outcomes'].values())]:
+            for row in topics:
+                index_item(row['name'],row['question'],hub+'#'+row['id'],titles[hub],row['scope']+' '+row['intro'])
         index_item(t('创始人与学术服务~Founder and academic service'),t('开源评价、数字教育与开放创新~Open source evaluation, education and open innovation'),'people#will',titles['people'],'王伟 Wei Wang Wang Wei Will 教授')
         for id,level,title,question,desc,href,cta in courses:
             index_item(title,question,'learn#'+id,levels[level]+' · '+titles['learn'],desc+' '+cta)
