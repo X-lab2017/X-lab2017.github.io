@@ -12,6 +12,7 @@
 ('让下一届接着做~Build for successors','发表论文，也留下可复用的数据、教材与工具。把一次研究带回课堂，让新的学习者有机会提出不同的解释。~Publish the paper alongside reusable data, teaching materials and tools. Bring the work back to class and invite another interpretation.','stories#classroom','课程与论文~Teaching and research') ] %}
 <article><span class="kicker">0{{loop.index}}</span><h3>{{t(h)}}</h3><p>{{t(desc)}}</p>{{link(dest,t(act))}}</article>{% endfor %}</div>
 </section>
+{{axes()}}
 <section class="part" id="principle">{{bar('THE QUESTION',t('一个长期的学术命题~Our long-term question'))}}
 <article class="manifesto"><h2>{{t('知识积累与创新能力~Knowledge and capacity')}}</h2><div>
 <p>{{t('一篇论文、一段代码或一组模型参数，都会增加人们可以接触到的知识。可是，后来者能否看懂、验证、修改，再去尝试原作者没有想到的用途？这决定了一项成果能在多大程度上扩展社会的创新能力。~A paper, a codebase or a set of weights adds to the knowledge people can access. Can others understand, verify and adapt that work for purposes its creators never imagined? That determines how far it expands society’s capacity to innovate.')}}</p>
@@ -21,7 +22,7 @@
 <section class="part">{{bar('LONG-TERM GOALS',t('我们想做成的三件事~What we aim to build'))}}
 <div class="goals">
 {% for title,detail,to,label in [
-('让开放创新可以被持续观察~Continuous observation','围绕 OpenDigger 2.0，逐步把代码、模型、数据与组织之间的关系接入同一套观测体系。希望不同团队能从公开记录出发，重做一张图、解释一次变化。~The OpenDigger 2.0 research agenda aims to connect code, models, datasets and organisations. Our goal is for independent teams to recreate a figure and explain a change from public records.','research#observatory','全球开源生态~Ecosystems'),
+('让开放创新可以被持续观察~Continuous observation','围绕 OpenDigger 2.0，逐步把代码、模型、数据与组织之间的关系接入同一套观测体系。希望不同团队能从公开记录出发，重做一张图、解释一次变化。~The OpenDigger 2.0 research agenda aims to connect code, models, datasets and organisations. Our goal is for independent teams to recreate a figure and explain a change from public records.','opendigger-2','OpenDigger 2.0 研究规划~OpenDigger 2.0 research plan'),
 ('让不同贡献得到恰当评价~Evaluation for different contributions','分清项目影响、个人贡献、模型复用和开放程度。发布评价方法时，同时说明适用场景、对照方法与可能失效的条件。~Distinguish influence, individual contributions, model reuse and openness. Each method should state its intended setting, alternatives and conditions under which it may fail.','research#evaluation','开源评价学~Evaluatology'),
 ('让人能把学到的方法带走~Learning that transfers','把研究问题带进课堂和社区。我们希望学生在资源有限时也能作出判断，离开原来的工具后可以重新解决问题，并留下别人能够继续改进的作品。~Bring research into classrooms and communities. Students should be able to make decisions under resource constraints, solve problems with new tools and leave work others can improve.','research#learning','AI 与开放教育~AI and education')
 ] %}<article><span class="eyelabel">0{{loop.index}}</span><h3>{{t(title)}}</h3><p>{{t(detail)}}</p>{{link(to,t(label))}}</article>{% endfor %}

@@ -250,8 +250,68 @@ def margin(idx):
 
 
 def write(dest,put):
+    for dark in (True, False):
+        put(dest/('assets/x-dark.svg' if dark else 'assets/x-light.svg'), crossing(dark))
     put(dest/'assets/engraving.svg',engraving())
     for i in range(3):
         put(dest/f'assets/study-{i}.svg',vignette(i))
     for i in range(4):
         put(dest/f'assets/margin-{i}.svg',margin(i))
+
+
+def crossing(dark):
+    # X diagram. The four anchors are the only topical marks.
+    r=Random(2037)
+    out=['<svg viewBox="0 0 670 392" xmlns="http://www.w3.org/2000/svg">']
+    a=out.append
+    guide='#72abac' if dark else '#54817c'
+    bg='#102324' if dark else '#fafaf5'
+    colors=['#83e2c5','#a5c5fe','#ffb178','#9ad9a9'] if dark else ['#007068','#2c549a','#b1531a','#297754']
+    for k,stops in enumerate([[colors[0], '#8bd7c9' if dark else '#2e837e',colors[3]],[colors[2],'#edbead' if dark else '#995773',colors[1]]]):
+        a(f'<defs><linearGradient id="flow{int(dark)}{k}" gradientUnits="userSpaceOnUse" x1="60" x2="610" y1="0" y2="0">')
+        for i,col in enumerate(stops):a(f'<stop offset="{i/2}" stop-color="{col}"/>')
+        a('</linearGradient></defs>')
+    a(f'<g fill="none" stroke="{guide}" opacity=".58" stroke-width=".8"><path d="M18 196H652M335 4V388" stroke-dasharray="2 6" opacity=".8"/>')
+    for rad,ds in [(125,'2 6'),(175,'none'),(186,'1 5')]:
+        a(f'<circle cx="335" cy="196" r="{rad}" stroke-dasharray="{ds}" opacity=".62"/>')
+    for ang in range(0,360,3):
+        a(f'<path transform="rotate({ang},335,196)" d="M513 196h{9 if ang%15==0 else 3.6}" opacity="{1 if ang%15==0 else .65}"/>')
+    for x,y in [(335,10),(335,382),(28,196),(642,196)]:a(f'<path d="M{x-5} {y}h10m-5 -5v10"/>')
+    a('</g>')
+    for k in (1,0):
+        a(f'<g fill="none" stroke="url(#flow{int(dark)}{k})">')
+        sgn=1-2*k
+        def pt(u,ph,extra):
+            t=abs(u)
+            spread=(.11+.9*t**1.12)*extra
+            turn=ph+u*4.65+1.3*k
+            x=335+u*271+spread*(26*sin(turn)+14*cos(turn*2+ph))
+            y=196+sgn*(109*u+38*sin(u*3.24)+8*sin(6.7*u))+spread*72*cos(turn)-10*spread*sin(turn*2+1)
+            return (x,y)
+        for i in range(114):
+            ph=i*2*pi/114
+            extra=1.13 if i%11==0 else 1
+            a0=-.97+.066*cos(3*ph+k)+r.uniform(-.025,.025)
+            a1=.97+.06*cos(ph*2-k)+r.uniform(-.022,.022)
+            step=(a1-a0)/10
+            x0,y0=pt(a0,ph,extra)
+            p=[f'M{x0:.2f},{y0:.2f}']
+            for j in range(10):
+                u=a0+j*step
+                v=u+step
+                left=pt(u,ph,extra);x1=pt(u+.001,ph,extra)
+                right=pt(v,ph,extra);x2=pt(v-.001,ph,extra)
+                c1=[a+(b-a)*step/.003 for a,b in zip(left,x1)]
+                c2=[a+(b-a)*step/.003 for a,b in zip(right,x2)]
+                p.append('C'+' '.join('%.2f'%z for z in (*c1,*c2,*right)))
+            dash='stroke-dasharray="1.7 4" ' if i%9==0 else ''
+            op=(.26+.23*abs(sin(ph*2.6)))*(.70 if i%3==0 else 1)
+            a('<path d="' + ''.join(p) + f'" {dash}opacity="{op:.2f}" stroke-width="{1.05 if i%7==0 else .60}"/>')
+        a('</g>')
+    for k,(x,y) in enumerate([(112,67),(558,67),(112,325),(558,325)]):
+        col=colors[k]
+        a(f'<g stroke="{col}" fill="none"><circle cx="{x}" cy="{y}" r="16" stroke-width=".8" opacity=".75"/><circle cx="{x}" cy="{y}" r="10.3" fill="{bg}" stroke-width="1.6"/></g>')
+        a(f'<circle fill="{col}" cx="{x}" cy="{y}" r="5.25"/>')
+        a(f'<path d="M{x} {y+(-16 if k<2 else 16)} V{3 if k<2 else 389}" fill="none" stroke="{col}" stroke-width=".85" opacity=".78"/>')
+    a('</svg>')
+    return ''.join(out)

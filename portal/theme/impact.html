@@ -31,9 +31,10 @@
     {% endfor %}
     </div>
   </div>
+  {{filter_themes()}}
   <div class="sr-impact" aria-live="polite" id="filter-report"></div>
   {% for c in impact_cases %}
-  <article class="impact-case" id="{{c.id}}" data-topic="{{c.category}}">
+  <article class="impact-case" data-themes="{{c.themes|join(' ')}}" id="{{c.id}}" data-topic="{{c.category}}">
     <details>
       <summary>
         <span class="case-name"><span class="case-type">{{c.category_label}} <i>·</i> {{c.period}}</span>
@@ -43,7 +44,7 @@
       </summary>
       <div class="case-body">
         <div class="case-left">
-          <p>{{c.evidence}}</p>
+          <p>{{c.evidence}}</p>{{direction_links(c.themes)}}
           <a href="{{c.related_url|replace(home, '')}}">{{c.work}} {{ic('right',14)}}</a>
           <small>{{t('核查日期~Checked')}} <time datetime="{{c.reviewed}}">{{c.reviewed}}</time></small>
         </div>

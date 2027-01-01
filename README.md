@@ -4,6 +4,8 @@
 
 [Website](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Publications](https://www.x-lab.info/en/publications/) · [Impact](https://www.x-lab.info/en/impact/) · [Research atlas](https://www.x-lab.info/en/atlas/) · [Anniversary essay](https://www.x-lab.info/en/neo-lab/) · [International collaboration](https://www.x-lab.info/en/join/#international) · [Agent guide](https://www.x-lab.info/en/agents/)
 
+Follow the two diagonals of the X. [AI](https://www.x-lab.info/en/themes/ai/) and [Open Source](https://www.x-lab.info/en/themes/open-source/) connect individual work to what others can build. [Data](https://www.x-lab.info/en/themes/data/) and [Public Knowledge](https://www.x-lab.info/en/themes/public-knowledge/) connect evidence to independent judgement. [OpenDigger 2.0](https://www.x-lab.info/en/opendigger-2/) is a research proposal spanning all four.
+
 **[Who builds on our work?](https://www.x-lab.info/en/impact/)** Follow the evidence through other teams’ code, research, teaching and community records. [Suggest or correct a case](https://www.x-lab.info/en/impact/#share) · [Review process](portal/IMPACT.md) · [Case data](https://www.x-lab.info/data/en/impact.json) · [Atom](https://www.x-lab.info/data/en/impact.atom)
 
 To replicate a study, start with the paper and materials linked from its publication record. Download the [BibTeX collection](https://www.x-lab.info/data/en/papers.bib) or follow the [machine-readable index](https://www.x-lab.info/data/index.json). To suggest a correction, open a pull request with the original source, the date and a brief explanation. The public site is built from this branch with MkDocs.
@@ -17,7 +19,7 @@ To replicate a study, start with the paper and materials linked from its publica
 ## 网站内容
 
 - [关于我们](https://www.x-lab.info/about/#neo) 介绍研究目标、跨学科协作和人在 AI 辅助研究中的责任。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
-- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 从毕业合影写起，提出未来十年的研究问题与育人设想。首页与师生页保留两张毕业合影。首页的 X 形研究图谱展示站内主题之间的联系，模型派生网络在独立的研究页面展示。
+- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 从毕业合影写起，提出未来十年的研究问题与育人设想。首页与师生页保留两张毕业合影。首页的 X 连接「人工智能与开源」「数据与公共知识」。[研究图谱](https://www.x-lab.info/atlas/)保留完整的项目网络。模型派生网络在独立的研究页面展示。
 - [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。毕业合影只配场景说明，不据照片判断人物、年份或身份。
 - 课程、教材、项目及个人服务按 2026 年学术简历与公开材料整理。页面区分个人经历、学校平台、实验室项目、合作研究及社区活动。简历与演讲材料原件不入库。编辑者可参考[校方介绍](https://www.ecnu.edu.cn/info/1094/70562.htm)、[水杉在线案例](https://www.ecnu.edu.cn/info/1094/66080.htm)、[中国科协记录](https://www.cast.org.cn/xw/qgxh/ZHXX/art/2025/art_d75616fd4acd4a63b89fe265e1b4f728.html)和[组会与论文档案](https://github.com/X-lab2017/open-research)。
 - 新内容采用中英双语、稳定锚点和站内搜索。更新模板后检查对应英文版、手机菜单、图注切换和筛选链接。英文版的学生姓名保留汉字和罗马字拼写，优先采用本人提供的署名。两张合影用于本网站的实验室历史与团队展示，转载前请联系实验室确认授权。
@@ -40,6 +42,8 @@ To replicate a study, start with the paper and materials linked from its publica
 
 | 想更新的内容 | 文件 | 做法 |
 | --- | --- | --- |
+| 四个研究主题 | [themes.json](portal/data/themes.json) · [校验与关联](portal/themes.py) | 两种语言共用同一组 ID。新增论文、课程、案例、研究议题、项目、学生经历或故事时，在相应主题的 members 中登记 ID。动态继承项目主题，也可按目标地址指定 |
+| OpenDigger 2.0 | [研究规划](portal/theme/observatory.html) | 公开服务与拟建内容分列。阶段有变化时同步更新双语表述、主题数据和智能体指南 |
 | 全球影响力 | [案例记录](portal/data/impact.json) · [核查流程](portal/IMPACT.md) | 以使用者的公开材料说明谁在何时做了什么，保留适用范围、变化和更正。可用 [检索工具](portal/review_impact.py) 生成待核查清单 |
 | 十周年宣言 | [中文](portal/data/neo-lab.zh.md) · [English](portal/data/neo-lab.en.md) | 中英文共用六个分节锚点。段落间以空行分隔，保留二级标题前的注释与原始链接 |
 | 栏目简介 | [summaries.psv](portal/data/summaries.psv) | 用一两句话说明页面回答的问题，同时用于页面描述、检索和结构化目录 |
@@ -62,7 +66,9 @@ To replicate a study, start with the paper and materials linked from its publica
 
 [双语目录](https://www.x-lab.info/llms.txt) 和 [JSON 目录](https://www.x-lab.info/data/index.json) 支持按语言、页面或专题读取资料。每个主要页面提供静态 HTML、同目录的 `index.md` 和 JSON-LD。Markdown 的 SHA-256 摘要可用于判断内容是否变化。主站以外的项目另行发布。
 
-构建时，[siteexports.py](portal/siteexports.py) 从页面正文和相同的数据源生成目录、Markdown 及中英两份专题记录。编辑者只需维护原始材料。论文、研究议程、项目、课程、影响力案例和动态保留跨语言一致的 ID，`cite_url` 指向站内条目，`source_url` 指向可用的原始资料。引用前核对论文出处、报告版本、统计窗口与项目归属。更新 ModelRank 示例时请同时核对原论文、图注、结构化样本字段和测试。
+构建时，[siteexports.py](portal/siteexports.py) 从页面正文和相同的数据源生成目录、Markdown 及中英两份专题记录。编辑者只需维护原始材料。研究主题、论文、研究议程、项目、课程、影响力案例和动态保留跨语言一致的 ID，`cite_url` 指向站内条目，`source_url` 指向可用的原始资料。引用前核对论文出处、报告版本、统计窗口与项目归属。更新 ModelRank 示例时请同时核对原论文、图注、结构化样本字段和测试。
+
+[研究主题索引](https://www.x-lab.info/data/en/themes.json)的 `record_ids` 按集合列出记录。每个集合的记录用 `themes` 列出所属方向。同一记录可能关联多个方向，请在集合内按 ID 去重。项目、成果、学生经历和影响力页面可用 `?theme=ai` 等参数筛选，同时保留原分类。首页首条案例来自数据主题的 `case`，换案例时请同步核对首页双语引文。
 
 [检查脚本](portal/check.py) 校验页面、目录、散列值、结构化数据和记录锚点。选取一项真实任务复核，例如仅用 [中英文目录](https://www.x-lab.info/data/index.json) 找到 ModelRank 原文及复现材料，分清论文的累计分析图与单日示例图。
 
@@ -85,9 +91,9 @@ python3 -m http.server 8000 --directory site
 
 ## 插图与研究图谱
 
-[plates.py](portal/plates.py) 在构建时生成 X 形底图、主题连线和三幅研究插图。[map.html](portal/theme/map.html) 将主题绘制为可访问的链接，悬停或用方向键选择一个主题即可查看相邻主题。圆点大小随关联数量变化，连线来自编辑整理的主题关系。位置、颜色与装饰线条服务于阅读，不表达影响力排名或统计推断。
+[plates.py](portal/plates.py) 在构建时生成首页双色版本的 X、研究图谱底图、主题连线和三幅研究插图。[四个研究入口](portal/theme/directions.html)使用原生链接，键盘、触屏和关闭脚本的浏览器均可访问。[map.html](portal/theme/map.html) 将主题绘制为可访问的链接，悬停或用方向键选择一个主题即可查看相邻主题。圆点大小随关联数量变化，连线来自编辑整理的主题关系。位置、颜色与装饰线条服务于阅读，不表达影响力排名或统计推断。
 
-新增主题时请在 `BRANCHES` 的同一分支中添加 ID 和相应坐标，检查手机与桌面端点按范围，并在 `links.psv` 中记录一条有依据的关联。构建后检查两种语言的节点、连线与项目目录是否一致。
+在研究图谱新增项目时请在 `BRANCHES` 的同一分支中添加 ID 和相应坐标，检查手机与桌面端点按范围，并在 `links.psv` 中记录一条有依据的关联。构建后检查两种语言的节点、连线与项目目录是否一致。
 
 站点、十周年宣言和影响力案例的中英文分享封面由 [previews.py](portal/previews.py) 从本地构建结果截取。修改标题、图谱或标志后，可在有中文字体的环境中安装 `playwright` 和 Chromium，运行 `python3 portal/previews.py`，检查 `web/assets` 中六张 1200 × 630 的预览图并重新构建。日常发布直接使用仓库中的预览图。
 

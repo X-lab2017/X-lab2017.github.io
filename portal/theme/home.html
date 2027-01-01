@@ -1,4 +1,3 @@
-{% from 'map.html' import atlas with context %}
 {% from 'photo.html' import album with context %}
 <section class="opening">
   <div class="wrap opening-grid">
@@ -6,16 +5,23 @@
       <p class="overline">{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</p>
       {% if en %}
       <h1>How does innovation <em>build on itself?</em></h1>
-      <p class="abstract">X-lab is an interdisciplinary research lab in Shanghai. We study how AI expands what one person can do and how open source lets others build on that work.</p>
+      <p class="abstract">X-lab is an interdisciplinary research lab in Shanghai. We study how AI expands what one person can do and how open source lets others test, adapt and build on that work.</p>
       {% else %}
       <h1>一个人的创造，<em>如何成为更多人的起点？</em></h1>
-      <p class="abstract">X-lab 是一间扎根上海的跨学科实验室。我们研究人工智能如何扩展个人的创新能力，开源又如何让这种能力在全社会持续积累。</p>
+      <p class="abstract">X-lab 是一间扎根上海的跨学科实验室。我们研究人工智能如何拓展个人的创新能力，开源又如何让这种能力在全社会持续积累。</p>
       {% endif %}
       <div class="cover-links"><a href="{{url('research')}}" class="action">{{t('探索研究~Explore research')}}{{ic('right',18)}}</a>
       <a href="{{url('neo-lab')}}" class="essay-link">{{t('十周年宣言~Anniversary essay')}}{{ic('out',15)}}</a></div>
     </div>
-    {{atlas()}}
+    {{cross()}}
   </div>
+</section>
+<section class="wrap home-case" aria-labelledby="home-impact">
+  <div><a class="overline" href="{{url('impact')}}">{{T.impact}}</a>
+    <h2 id="home-impact"><a href="{{url('impact')}}">{{t('谁在我们的工作上继续创新？~Who builds on our work?')}}</a></h2></div>
+  <div><h3>{{lead_case.subject}}</h3>
+    <p>{{t('开发者在一个国家，项目由另一个国家的机构发起，这笔贡献该算在哪里？一支独立研究团队为此查阅了 OpenDigger 的源码。~When developers and projects are based in different places, where does a contribution count? An independent team examined OpenDigger’s code to find out.')}}</p></div>
+  <a class="more impact-bridge" href="{{url('impact#'+lead_case.id)}}">{{t('查看证据~View the evidence')}} {{ic('right',16)}}</a>
 </section>
 <section class="wrap selected" id="work">
   {{bar('',t('代表研究~Selected research'),'publications',t('全部学术成果~All publications'))}}
@@ -29,16 +35,12 @@
     <article class="study">
       <a class="study-art" href="{{url('publications#'+id)}}" aria-label="{{short}}" data-skip-md="true"><img src="{{asset('study-'+loop.index0|string+'.svg')}}" alt="" width="480" height="210"><span>{{'%02d'|format(loop.index)}}</span></a>
       <div class="journal"><h3><a href="{{url('publications#'+id)}}">{{short}}</a></h3><small>{{venue}} · {{p.year}}</small></div>
-      <p>{{t(title)}}</p>
+      <p>{{t(title)}}</p>{{direction_links(tags.publications[id])}}
       <div class="pair"><a href="{{p.url}}">{{t('论文~Paper')}} {{ic('out',13)}}</a><a href="{{p.second}}">{{p.label}} {{ic('out',13)}}</a><a {% if loop.first %}id="plate" {% endif %}href="{{target(other)}}">{{t(label)}} {{ic('right' if loop.index!=2 else 'out',13)}}</a></div>
     </article>
     {% endfor %}
   </div>
-  <a class="impact-bridge" href="{{url('impact')}}">
-    <span class="overline">{{T.impact}}</span>
-    <span class="bridge-title">{{t('谁在我们的工作上继续创新？~Who builds on our work?')}}</span>
-    <span class="bridge-action">{{t('阅读案例~Explore the cases')}} {{ic('right',18)}}</span>
-  </a>
+  {{initiative()}}
 </section>
 <section class="retrospect" id="community">
   <div class="wrap">
@@ -69,12 +71,14 @@
     {{bar('',t('开放资源~Open resources'),'projects',t('全部项目~All projects'))}}
     <ul>
     {% for name,label,path,id in [
+      (t('研究图谱~Research atlas'),t('全部主题~All topics'),'atlas',''),
       ('OpenDigger','开源数据~Data',items.digger.link,'item-digger'),
       ('OpenDipper','开源北斗~Observatory',items.dipper.link,'item-dipper'),
       ('全球开源发展报告~Global open source report','2026',items.gosd.link,''),
       ('中国开源发展报告~China open source report','2026 · 评审稿~2026 draft',items.cosd.link,''),
       ('开源评价学~Open Source Evaluatology','专著评审稿~Book draft',items.book.link,''),
       ('开源通识读本~Open Source Primer','两个版本~Two editions','publications#cosp',''),
+      ('后互联网时代的乱弹~Tech, Human, Future','播客 · 收听节目~Listen to the podcast',items.future.link,''),
       ('本科与研究生课程~University courses','课程资料~Syllabi','learn#courses',''),
       ('开源知识库~Open source library','COSP',items.library.link,'item-library')
     ] %}

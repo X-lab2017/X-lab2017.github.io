@@ -11,6 +11,7 @@
 </section>
 <section class="part">{{bar('',t('专题数据~Data by subject'))}}
 <p>{{t('同一条记录在两个语种中使用相同的 id。cite_url 指向网站中的具体位置，source_url 指向原始资料。~Record IDs match across languages. The cite_url field identifies the relevant page or section. The source_url field identifies the primary source when available.')}}</p>
+<p>{{t('themes.json 按研究主题列出各集合的记录编号。同一条记录可有多个主题，请在集合内按 id 去重。Impact 的 category 单独说明证据类型。OpenDigger 2.0 是研究规划。~Use record_ids in themes.json to follow a theme across collections. A record may have several themes. Deduplicate by id within a collection. Impact category identifies the type of evidence separately. OpenDigger 2.0 is a research proposal.')}}</p>
 <div class="plain-list">
 {% for dataset,label in topics.items() %}
 <div><strong>{{t(label)}}</strong>{% for k in ([lang,'zh'] if en else [lang,'en']) %}<a href="/data/{{k}}/{{dataset}}.json">{{dataset}}.json · {{'English' if k=='en' else '中文'}}</a>{% endfor %}</div>

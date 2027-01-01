@@ -2,9 +2,9 @@
 import json, pathlib, shutil, hashlib
 from datetime import datetime, timezone, timedelta
 if __package__ == 'portal':
-    from . import siteexports as exports, plates, impact
+    from . import siteexports as exports, plates, impact, themes
 else:
-    import siteexports as exports, plates, impact
+    import siteexports as exports, plates, impact, themes
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
@@ -14,7 +14,8 @@ PAGES={
  'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'全球影响力~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
  'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'研究图谱~Research atlas',
- 'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide','404':'页面未找到~Page not found'}
+ 'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide',
+ **themes.TITLES, 'opendigger-2':'OpenDigger 2.0','404':'页面未找到~Page not found'}
 GROUPS=['开放数据~Open data','科学研究~Research','工具与平台~Tools','报告与标准~Reports & standards','教育与知识~Education','社会与未来~Society']
 LEGACY={'Home':'home','Home/about':'about','Home/news/news':'news','Home/events/events':'news','Achievements/achievements':'stories','Achievements/industrial_impact/industrial_impact':'stories','Achievements/publications/publications':'research','Members/members':'people','Project&Governance/projects/projects':'projects','Project&Governance/governance/standards':'insights#standards','Project&Governance/projects/opendigger README':'atlas#digger','Project&Governance/projects/hypercrx README':'atlas#crx'}
 def rows(name):
@@ -31,7 +32,7 @@ def build(dest):
     stats=json.loads((ROOT/'activity.json').read_text(encoding='utf-8'))
     cutoff=datetime.fromisoformat(stats['until'].replace('Z','+00:00'))
     stamp=cutoff.astimezone(timezone(timedelta(hours=8))).strftime('%Y 年 %m 月 %d 日 %H:%M（北京时间）~') + cutoff.strftime('%d %b %Y, %H:%M UTC')
-    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py'])).hexdigest()[:10]
+    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py'])).hexdigest()[:10]
     people=[]
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()
@@ -80,6 +81,7 @@ def build(dest):
         news=[(date, headline, url(ref[1:]) if ref.startswith('@') else data[ref]['link'])
               for date,headline,ref in items('news')]
         summaries=dict(items('summaries'))
+        summaries.update({('themes/'+d['id']):t(d['intro']) for d in themes.RAW})
         assert summaries.keys()==titles.keys()
         manifesto=exports.declaration((ROOT/'data'/f'neo-lab.{lang}.md').read_text(encoding='utf-8'),HOST)
         guided=items('answers'); stories=items('stories');activity=items('activities')
@@ -111,7 +113,10 @@ def build(dest):
                   roster=people,activity=activity,stories=stories,version=ver,asset=local,target=target,links=items('links'))
         args.update(topics=exports.TOPICS,declaration=manifesto,names_zh=names_zh)
         args.update(impact.edition(cases, lang, t, url, HOST))
+        args.update(themes.edition(args, [r[2] for r in rows('news')]))
         records=exports.records(args)
+        themes.connect(args, records)
+        args['lead_case']=args['case_index'][args['themes']['data']['case']]
         impact.feed(dest, HOST, lang, records['impact'], put)
         args['news_records']=records['news']
         args['citations']=exports.write_citations(dest,lang,records['publications'],put)
@@ -138,7 +143,13 @@ def build(dest):
         index_item('BibTeX',t('下载论文引用，或在论文条目下复制单项引用。~Download citations for all papers or copy an individual entry.'),'publications',titles['publications'],'references bibliography cite 论文 引用 文献')
         for p in pubs.values(): index_item(p['title'],p['summary'],'publications#'+p['id'],p['year']+' · '+labels[p['kind']],p['authors']+' '+p['journal']+' '+p['url'])
         for item in agenda: index_item(item['topic'],item['q'],'research#'+item['id'],titles['research'],item['how'])
+        for theme in args['themes'].values():
+            index_item(theme['name'], theme['question'], theme['page'], t('研究主题~Research theme'),
+                       theme['intro']+' '+theme['heading']+' '+themes.TITLES[theme['page']])
+        index_item('OpenDigger 2.0', summaries['opendigger-2'], 'opendigger-2', t('研究规划~Research proposal'),
+                   '全球开源科技态势感知 情报服务体系 开源北斗 智能体 OpenDipper observatory roadmap global open source technology intelligence')
         for key in list(titles)[1:-1]:
+            if key.startswith('themes/') or key=='opendigger-2': continue
             index_item(titles[key],summaries[key],key,t('栏目~Section'),PAGES[key])
         for case in records['impact']:
             index_item(case['subject'], case['observation'], 'impact#'+case['id'], titles['impact'],
@@ -155,7 +166,8 @@ def build(dest):
         for name,project,source in activity: index_item(name,project,source,t('交流档案~Seminar archive'))
         for kind,names in people:
             for name in names: index_item(name,t('2024 年官网名录~2024 directory'),'people#directory',titles['people'],kind)
-        for date,name,address in news: index_item(name,date,address,titles['news'])
+        for story in records['news']:
+            index_item(story['title'],story['date'],story['cite_url'].removeprefix(HOST),titles['news'])
         payload=json.dumps(dict(index=index,nodes=data,groups=groups,faq=len(guided)),ensure_ascii=False,separators=(',',':'))
         put(dest/'assets'/('index-'+lang+'.js'),'window.LAB='+payload+';')
         for key in PAGES:
@@ -163,9 +175,10 @@ def build(dest):
             path='404.html' if key=='404' else url(key).strip('/')+'/index.html'
             file=dest/path.lstrip('/')
             collection=next((c for c,p in exports.PAGES_FOR.items() if p==key),None)
+            if key.startswith('themes/'): collection='themes'
             schema=exports.metadata(key,args,summaries[key],records)
             body=env.get_template('page.html').render(**args,key=key,description=summaries[key],
-                                                     collection=collection,schema=schema)
+                                                     collection=collection,schema=schema,focus=args['themes'].get(key.split('/')[-1]) if key.startswith('themes/') else None)
             put(file,body)
             if key!='404':
                 uri=HOST+url(key)

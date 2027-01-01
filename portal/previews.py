@@ -19,6 +19,10 @@ body > :not(.share), .cover-links, .abstract, figcaption, .map-label, .date {dis
 .share .overline:lang(zh-CN) {font-size:21px}
 .share .identity h1:lang(en) {font-size:64px; line-height:1.1}
 .share .identity h1:lang(zh-CN) {font-size:48px}
+.share.opening .identity h1:lang(en) {font-size:61px}
+.share.opening .identity h1:lang(zh-CN) {font-size:46px}
+.share.opening .cross-label span {font-size:14px}
+.share.opening .cross {margin-right:6px}
 .share address {position:absolute; bottom:60px; left:64px;
   font:21px var(--sans); letter-spacing:.03em; color:var(--dim)}
 .share.essay-cover {background:var(--inverse)}
@@ -73,11 +77,15 @@ def capture(browser, lang, path, essay, impact=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--chromium',help='Optional path to an installed Chromium')
+    parser.add_argument('--home-only',action='store_true',help='Refresh the home covers only')
     parser.add_argument('--impact-only',action='store_true',help='Refresh the Impact covers only')
     args=parser.parse_args()
     with sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=args.chromium)
         for lang in ('en','zh'):
+            if args.home_only:
+                capture(browser,lang,'' if lang=='en' else 'zh/',False)
+                continue
             capture(browser,lang,'en/impact/' if lang=='en' else 'impact/',False,impact=True)
             if not args.impact_only:
                 capture(browser,lang,'' if lang=='en' else 'zh/',False)

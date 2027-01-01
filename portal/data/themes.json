@@ -1,0 +1,406 @@
+[
+  {
+    "id": "data",
+    "name": "数据~Data",
+    "question": "谁的贡献被看见？~Whose work counts?",
+    "opposite": "public-knowledge",
+    "intro": "一项技术被谁维护，又被谁接着开发？我们从公开记录重建这些联系，研究哪些贡献会被常用指标遗漏。~Who keeps a technology working, and who takes it further? We reconstruct those relationships from public records and look for contributions that common measures miss.",
+    "story": "archive",
+    "heading": "一笔贡献该算在哪里？~Where does a contribution count?",
+    "detail": "一位开发者住在上海，为一家欧洲机构发起的项目审查代码。按开发者所在地统计，和按发起机构归属统计，回答的是两个问题。用 OpenDigger 做地区比较时，先写清统计对象，再查看标签来源与缺失记录。~Imagine a developer in Shanghai reviewing a patch for a project started by a European organisation. Counting by the reviewer’s location and counting by the organisation’s location answer different questions. Before comparing regions with OpenDigger, specify whose location matters and check which labels are missing.",
+    "readings": [
+      [
+        "atlas#tags",
+        "核对标签来源~Inspect the labels"
+      ],
+      [
+        "atlas#rank",
+        "OpenRank 与协作贡献~OpenRank and collaboration"
+      ],
+      [
+        "lineage",
+        "ModelRank 与模型复用~ModelRank and model reuse"
+      ]
+    ],
+    "work": "opendigger",
+    "case": "digital-commons",
+    "profile": "han-fanyu",
+    "project": "digger",
+    "investigate": "用同一批项目分别按开发者、发起机构和维护组织统计。哪些结论会改变，哪些地区因资料缺失而被低估？~Compare the same projects by contributor, founder and maintainer location. Which conclusions change? Where do gaps in the data distort the comparison?",
+    "members": {
+      "projects": [
+        "digger",
+        "rank",
+        "model",
+        "dipper",
+        "tags",
+        "hours",
+        "lineage",
+        "galaxy",
+        "gauge",
+        "share",
+        "paper",
+        "npm",
+        "annual",
+        "crx",
+        "perf",
+        "mcp",
+        "gosd",
+        "cosd",
+        "dase",
+        "sound",
+        "book"
+      ],
+      "research": [
+        "evaluation",
+        "observatory"
+      ],
+      "publications": [
+        "opendigger",
+        "modelrank",
+        "leaderboard",
+        "course",
+        "gosd26",
+        "cosd26",
+        "ose",
+        "hypercrx",
+        "dynamics",
+        "evaluation",
+        "annotation",
+        "insight",
+        "tbench"
+      ],
+      "courses": [
+        "introduction",
+        "thinking",
+        "governance"
+      ],
+      "impact": [
+        "digital-commons",
+        "calgary",
+        "clickhouse",
+        "devstats",
+        "ant",
+        "ecosystems",
+        "academy",
+        "alibaba",
+        "oss-discovery",
+        "hypercrx",
+        "openatom"
+      ],
+      "people": [
+        "chen-liang",
+        "zhao-shengyu",
+        "han-fanyu",
+        "peng-jiaheng",
+        "wang-jie",
+        "huang-wenrui",
+        "chen-xiaowei"
+      ],
+      "stories": [
+        "archive",
+        "discovery",
+        "impact",
+        "plugin",
+        "geneva",
+        "classroom"
+      ],
+      "news": [
+        "@impact",
+        "@opendigger-2"
+      ]
+    }
+  },
+  {
+    "id": "ai",
+    "name": "人工智能~AI",
+    "question": "一个人能多做什么？~What can one person create?",
+    "opposite": "open-source",
+    "intro": "我们研究智能体怎样影响人的选择，也追踪开放模型怎样成为下一代技术的起点。个人效率、独立判断和团队探索的多样性，都值得分别衡量。~We study how agents change the choices people make and how open models become starting points for new work. Speed, independent judgement and the diversity of solutions call for different measures.",
+    "story": "access",
+    "heading": "如果人人都更快，选择会更相似吗？~If everyone works faster, do their choices converge?",
+    "detail": "我们计划让开发者独立或与智能体一起选用软件库，另设智能体独立完成的组别。限定相同时间，给使用 AI 的组别相同额度。再设想原有软件停止维护，观察参与者能否独立选择替代方案。~In a proposed study, developers would choose a software library alone or with an agent. Agents would also try the task on their own. All groups would have the same time limit, with equal budgets for AI use. If the library lost support, could the developers choose a replacement unaided?",
+    "readings": [
+      [
+        "research#joint-study",
+        "选型实验设计~Study design"
+      ],
+      [
+        "lineage",
+        "探索模型派生网络~Explore model lineages"
+      ],
+      [
+        "atlas#all",
+        "AI 普惠行动~AI for All"
+      ]
+    ],
+    "work": "modelrank",
+    "case": "ant",
+    "profile": "peng-jiaheng",
+    "project": "model",
+    "investigate": "同一任务交给不同团队，记录每组考察过的备选方案、排除理由和最终结果。换掉智能体，再看判断能否独立成立。~Give several teams the same task. Record the alternatives each considered, what they ruled out and why. Can they still justify the choice after switching tools?",
+    "members": {
+      "projects": [
+        "model",
+        "lineage",
+        "gauge",
+        "all",
+        "aios",
+        "atom",
+        "class",
+        "mcp",
+        "share",
+        "dipper",
+        "shui"
+      ],
+      "research": [
+        "agents",
+        "learning",
+        "evaluation"
+      ],
+      "publications": [
+        "modelrank",
+        "comrag",
+        "rbdq",
+        "annotation",
+        "cosd26",
+        "gosd26"
+      ],
+      "courses": [
+        "thinking",
+        "computing"
+      ],
+      "impact": [
+        "ant"
+      ],
+      "people": [
+        "bi-fenglin",
+        "han-fanyu",
+        "peng-jiaheng",
+        "zhang-zhen"
+      ],
+      "stories": [
+        "access",
+        "discovery"
+      ],
+      "news": [
+        "@opendigger-2"
+      ]
+    }
+  },
+  {
+    "id": "open-source",
+    "name": "开源~Open Source",
+    "question": "谁能接着做？~Who can take it further?",
+    "opposite": "ai",
+    "intro": "开源既是我们的研究对象，也是我们做研究的方式。我们和高校、企业、基金会及公共机构一起研究，什么条件让后来者有能力验证、修改和维护一项成果。~We study open source and conduct research in the open. With universities, companies, foundations and public institutions, we ask what enables others to verify, change and maintain a shared resource.",
+    "story": "wuhan",
+    "heading": "接手一项工作，代码够用吗？~What does it take to carry on someone else’s work?",
+    "detail": "在 Wuhan2020，志愿者核对求助信息。在软件社区，维护者审查修改、组织发布、带新人。许多决定一个项目能否延续的工作，都很难用代码行数解释。我们把协作记录与参与者的叙述放在一起读。~Volunteers verified requests for help in Wuhan2020. Software maintainers review patches, organise releases and mentor newcomers. Lines of code tell us little about this work. We read collaboration records alongside accounts from participants.",
+    "readings": [
+      [
+        "stories#wuhan",
+        "Wuhan2020"
+      ],
+      [
+        "atlas#research",
+        "开放科研~OpenResearch"
+      ],
+      [
+        "impact#standards",
+        "社区治理标准~Governance standards"
+      ]
+    ],
+    "work": "leaderboard",
+    "case": "chaoss",
+    "profile": "xia-xiaoya",
+    "project": "research",
+    "investigate": "把一个项目交给新团队。哪些测试、评审意见和失败记录能缩短接手时间？半年后还有谁在维护，谁开始指导新人？~When a new team takes over, which tests, review notes and failed attempts help them get started? Six months later, who still maintains the work and who mentors new contributors?",
+    "members": {
+      "projects": [
+        "research",
+        "wonder",
+        "wuhan",
+        "governance",
+        "oss",
+        "paper",
+        "rank",
+        "digger",
+        "crx",
+        "perf",
+        "npm",
+        "standards",
+        "book",
+        "tags",
+        "atom",
+        "lecture",
+        "primer"
+      ],
+      "research": [
+        "observatory",
+        "evaluation",
+        "agents"
+      ],
+      "publications": [
+        "leaderboard",
+        "course",
+        "hypercrx",
+        "opendigger",
+        "ose",
+        "dynamics",
+        "evaluation",
+        "tbench",
+        "cosp"
+      ],
+      "courses": [
+        "software",
+        "governance"
+      ],
+      "impact": [
+        "chaoss",
+        "wuhan2020",
+        "clickhouse",
+        "devstats",
+        "ecosystems",
+        "education-research",
+        "alibaba",
+        "oss-discovery",
+        "hypercrx"
+      ],
+      "people": [
+        "zhou-tianyi",
+        "wang-haoyue",
+        "lin-haiming",
+        "xia-xiaoya",
+        "zhao-shengyu",
+        "gu-yeming",
+        "lin-yiren",
+        "wu-taiwei",
+        "tang-yenan",
+        "zhang-xiangyu",
+        "zhang-xinran",
+        "si-qi",
+        "huang-wenrui",
+        "wang-jie",
+        "zhu-zhiwei",
+        "li-hongbin",
+        "han-fanyu",
+        "geng-hang"
+      ],
+      "stories": [
+        "wuhan",
+        "monograph",
+        "impact",
+        "plugin",
+        "review",
+        "classroom"
+      ],
+      "news": [
+        "@impact",
+        "@neo-lab",
+        "@opendigger-2"
+      ]
+    }
+  },
+  {
+    "id": "public-knowledge",
+    "name": "公共知识~Public Knowledge",
+    "question": "怎样形成自己的判断？~How do we judge for ourselves?",
+    "opposite": "data",
+    "intro": "我们把研究写进发展报告和通识读本，带进课堂和公共讨论。读者能否回到证据，形成自己的判断，再把方法带到新的问题上？~We bring research into reports, primers, classrooms and public conversations. Can readers check the evidence, reach their own conclusions and apply the method to a question of their own?",
+    "story": "voices",
+    "heading": "一份贡献记录，能证明学生学会了吗？~Does a record of contribution show that a student has learned?",
+    "detail": "在企业社区，研究者用贡献榜观察协作。到了课堂，教师还需要知道学生能否独立解决下一道题。两种场景共用一个方法，判断的依据却不同。把这些差异讲清楚，是公共知识的一部分。~In industry, a leaderboard can show how developers collaborate. In a classroom, teachers also need to know whether students can tackle a fresh task independently. One method can serve both settings if we explain what it can establish in each.",
+    "readings": [
+      [
+        "insights",
+        "全球与中国报告 · GOSD / COSD~Global and China reports · GOSD / COSD"
+      ],
+      [
+        "publications#cosp",
+        "开源通识读本 · COSP~China’s Open Source Primer · COSP"
+      ],
+      [
+        "learn#courses",
+        "本科与研究生课程~University courses"
+      ]
+    ],
+    "work": "course",
+    "case": "education-research",
+    "profile": "wang-jie",
+    "project": "primer",
+    "investigate": "请另一所学校的教师改写一份教学材料，保留删改理由。哪些结论需要新的例子，哪些解释仍能帮助学生独立判断？~Invite a teacher at another institution to adapt a lesson and explain the changes. Which claims need new examples, and which explanations still help students decide for themselves?",
+    "members": {
+      "projects": [
+        "gosd",
+        "cosd",
+        "lecture",
+        "primer",
+        "library",
+        "all",
+        "aios",
+        "atom",
+        "class",
+        "future",
+        "sound",
+        "annual",
+        "standards",
+        "dase",
+        "shui",
+        "literacy",
+        "governance",
+        "oss",
+        "book",
+        "wonder"
+      ],
+      "research": [
+        "learning",
+        "observatory"
+      ],
+      "publications": [
+        "course",
+        "gosd26",
+        "cosd26",
+        "cosp",
+        "ose"
+      ],
+      "courses": [
+        "introduction",
+        "thinking",
+        "software",
+        "computing",
+        "governance"
+      ],
+      "impact": [
+        "education-research",
+        "academy",
+        "openatom",
+        "ucas",
+        "wuhan2020",
+        "chaoss",
+        "digital-commons"
+      ],
+      "people": [
+        "wang-jie",
+        "huang-wenrui",
+        "xia-xiaoya",
+        "gu-yeming",
+        "wang-haoyue",
+        "zhao-shengyu"
+      ],
+      "stories": [
+        "primer",
+        "voices",
+        "geneva",
+        "classroom",
+        "review",
+        "access",
+        "monograph"
+      ],
+      "news": [
+        "@impact",
+        "@neo-lab"
+      ]
+    }
+  }
+]

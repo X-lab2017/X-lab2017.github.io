@@ -1,0 +1,75 @@
+{% set d=focus %}
+{% set peer=themes[d.opposite] %}
+{% set c=case_index[d.case] %}
+{% set person=profiles[d.profile] %}
+{% set story=story_index[d.story] %}
+{% set paper=pubs[d.work] %}
+{% set project=items[d.project] %}
+<div class="wrap subject ink-{{d.id}}">
+  <div class="subject-nav"><a href="{{url('research#directions')}}">{{T.research}}</a>
+    {% for other in themes.values() %}<a href="{{url(other.page)}}" class="ink-{{other.id}}"{% if other.id==d.id %} aria-current="page"{% endif %}>{{other.name}}</a>{% endfor %}</div>
+  <section class="subject-head" id="question">
+    <div><span class="subject-kicker">{{d.name}}</span><h1>{{d.question}}</h1><p>{{d.intro}}</p></div>
+    <div class="subject-print" data-skip-md="true">{{cross()}}</div>
+  </section>
+  <div class="subject-jumps">
+    <a href="#work">{{t('研究与方法~Research')}}</a><a href="#response">{{t('外部记录~Impact')}}</a><a href="#community">{{t('师生与实践~People')}}</a>
+    <a href="#next">{{t('下一项研究~Open question')}}</a><a href="#reading">{{t('相关资料~Reading list')}}</a>
+  </div>
+  <section class="subject-row" id="work">
+    <div><p class="overline">{{t('研究与方法~Research')}}</p><h2>{{d.heading}}</h2></div>
+    <div><p>{{d.detail}}</p>
+      <div class="pair">{% for path,label in d.readings %}{{link(path,label)}}{% endfor %}</div>
+      <div class="shelf">
+        <div><small>{{t('从这里开始~Start here')}}</small><h3><a href="{{url('atlas#'+d.project)}}">{{project.name}}</a></h3>
+          <p>{{project.desc}}</p><a href="{{project.link}}">{{t('原始资料~Original resource')}} {{ic('out',13)}}</a></div>
+        <div><small>{{paper.journal}} · {{paper.year}}</small><h3><a href="{{url('publications#'+paper.id)}}">{{t('论文与材料~Paper and materials')}}</a></h3><p>{{paper.summary}}</p>
+          {{link('publications#'+paper.id,t('论文与引用~Read and cite'))}}</div>
+      </div>
+    </div>
+  </section>
+  <section class="subject-row response" id="response">
+    <div><p class="overline">{{T.impact}}</p><h2>{{t('谁在我们的工作上继续创新？~Who builds on our work?')}}</h2></div>
+    <div><small>{{c.period}} · {{c.evidence}}</small><h3>{{c.subject}}</h3>
+      <p>{{c.observation}}</p><p class="limit">{{c.limit}}</p>
+      <div class="pair">{{link('impact#'+c.id,t('查看证据~View the evidence'))}}{{link(c.source_url,c.sources[0].label,'more','out')}}</div>
+    </div>
+  </section>
+  <section class="subject-row" id="community">
+    <div><p class="overline">{{t('师生与实践~In the lab')}}</p><h2>{{story[1]}}</h2></div>
+    <div><p>{{story[3]}}</p>
+      <div class="pair">{{link('stories#'+d.story,t('阅读故事~Read the story'))}}
+        {% if d.id=='public-knowledge' %}
+          {{link('learn#openrank',t('从贡献榜到大学课堂~From leaderboards to the classroom'))}}
+          {{link(items.future.link,t('完整收听《后互联网时代的乱弹》~Listen to Tech, Human, Future'),'more','out')}}
+          {{link(items.future.link+'listen.html',t('带着问题找节目~Find a passage by question'),'more','out')}}
+        {% endif %}
+      </div>
+      <div class="person-note"><a href="{{url('people#'+d.profile)}}">{{person[3]}} {{ic('right',14)}}</a><p>{{person[4]}}</p></div>
+    </div>
+  </section>
+  <section class="subject-row" id="next">
+    <div><p class="overline">{{t('下一项研究~Open question')}}</p><h2>{{t('怎样检验？~What would we test?')}}</h2></div>
+    <div><p>{{d.investigate}}</p><div class="pair">{{link('join#international',t('合作研究~Propose a joint study'))}}{{link('opendigger-2',t('OpenDigger 2.0 研究规划~OpenDigger 2.0 research plan'))}}</div></div>
+  </section>
+  <section class="subject-row" id="reading">
+    <div><p class="overline">{{t('相关资料~Further reading')}}</p><h2>{{t('继续探索~Explore this theme')}}</h2></div>
+    <div class="subject-library">
+      {% for series,page in [('research','research'),('projects','projects'),('publications','publications'),('courses','learn'),('people','people'),('impact','impact'),('stories','stories')] %}
+      <details{% if loop.first %} open{% endif %} id="browse-{{series}}">
+        <summary>{{T[page]}} <small>{{d.members[series]|length}}</small></summary>
+        <ul>
+        {% for rid in d.members[series] %}
+          {% if series=='people' %}<li><a href="{{url('people#'+rid)}}">{{profiles[rid][3]}}</a></li>
+          {% elif series=='stories' %}<li><a href="{{url('stories#'+rid)}}">{{story_index[rid][1]}}</a></li>
+          {% else %}{% set r=by_id[series][rid] %}<li><a href="{{r.cite_url|replace(home,'')}}">{{r.get('name') or r.get('title') or r.get('subject')}}</a>{% if r.get('scope')=='archive' %} <small>{{T.archive}}</small>{% endif %}</li>
+          {% endif %}
+        {% endfor %}
+        </ul>
+        {% if series in ['publications','projects','impact','people'] %}<a href="{{url(page)}}?theme={{d.id}}{{'#paths' if series=='people' else ('#cases' if series=='impact' else '')}}">{{t('按主题浏览~Browse filtered records')}} {{ic('right',15)}}</a>{% endif %}
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+  <a class="next-topic ink-{{peer.id}}" href="{{url(peer.page)}}"><span>{{peer.name}}</span><strong>{{peer.question}}</strong> {{ic('right',23)}}</a>
+</div>

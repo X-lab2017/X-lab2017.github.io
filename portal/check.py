@@ -111,7 +111,14 @@ def check_exports(pages, locs):
                 assert article['@type']=='Article' and len(article['hasPart'])==6
                 for section in article['hasPart']:
                     assert resolve(section['url'])==resolve(uri) and section['url'] in md
-            if key in ('home','atlas'):
+            if key=='home' or key.startswith('themes/'):
+                assert '<canvas' not in content and not pages[resolve(uri)].points
+                assert '/assets/x-dark.svg' in content and '/assets/x-light.svg' in content
+                assert content.count('data-direction=')==4
+                for theme in ('ai','open-source','data','public-knowledge'):
+                    link=urlsplit(edition['pages']['themes/'+theme]['url']).path
+                    assert f'href="{link}" data-direction="{theme}"' in content
+            if key=='atlas':
                 assert '<canvas' not in content
                 assert '/assets/engraving.svg' in content
                 plate=pages[resolve(uri)]
@@ -177,7 +184,17 @@ def check_exports(pages, locs):
                 assert '721,364' in model['description']
                 assert '5,777' in read(edition['pages']['lineage']['markdown'])
                 assert entries['cosd26']['status']=='review_draft'
-        assert set(ids)=={'publications','projects','news','courses','research','impact'}
+        assert set(ids)=={'publications','projects','news','courses','research','impact','themes'}
+        assert ids['themes']=={'ai','open-source','data','public-knowledge'}
+        table={name:json.loads(read(info['url']))['records'] for name,info in edition['collections'].items()}
+        for theme in table.pop('themes'):
+            assert theme['roadmap']['status']=='proposal'
+            for dest in (theme['roadmap']['url'],theme['profile_url'],theme['story_url'],theme['related_theme_url']):
+                resolve(dest)
+            assert set(theme['record_ids'])==set(table)
+            for group,rows in table.items():
+                assert all(set(r['themes']) and set(r['themes'])<=ids['themes'] for r in rows)
+                assert theme['record_ids'][group]==[r['id'] for r in rows if theme['id'] in r['themes']]
         keys[lang]=ids
     assert keys['zh']==keys['en']
     assert set(locs)==seen

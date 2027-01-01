@@ -1,0 +1,56 @@
+{% macro direction_links(ids) -%}
+<div class="direction-links">{% for id in ids %}<a href="{{url(themes[id].page)}}" class="ink-{{id}}">{{themes[id].name}}</a>{% endfor %}</div>
+{%- endmacro %}
+
+{% macro filter_themes() -%}
+<div class="subject-picker" data-subjects data-skip-md="true" hidden>
+  <label for="theme-choice">{{t('研究主题~Research theme')}}</label>
+  <select id="theme-choice"><option value="">{{t('全部主题~All themes')}}</option>
+    {% for d in themes.values() %}<option value="{{d.id}}">{{d.name}}</option>{% endfor %}
+  </select>
+  {% for d in themes.values() %}<a hidden class="ink-{{d.id}}" data-about="{{d.id}}" href="{{url(d.page)}}">{{d.question}} {{ic('right',13)}}</a>{% endfor %}
+  <span data-matches aria-live="polite"></span>
+  <button hidden type="button" data-clear>{{t('清除筛选~Reset filters')}}</button>
+</div>
+{%- endmacro %}
+
+{% macro cross() %}
+<figure class="cross" id="threads" aria-label="{{t('AI 与开源，数据与公共知识。选择一个方向。~AI and Open Source, Data and Public Knowledge. Choose a research theme.')}}">
+  <div class="cross-lines" aria-hidden="true">
+    <img class="light" src="{{asset('x-light.svg')}}" width="670" height="392" alt="">
+    <img class="dark" src="{{asset('x-dark.svg')}}" width="670" height="392" alt="">
+  </div>
+  {% for k in ["ai","open-source","data","public-knowledge"] %}{% set d=themes[k] %}
+  <a class="terminus ink-{{d.id}}" href="{{url(d.page)}}" data-direction="{{d.id}}"{% if key==d.page %} aria-current="page"{% endif %}>
+    <span class="cross-label"><b>{{d.name}}</b> <span>{{d.question}}</span></span>
+    <i aria-hidden="true"></i>
+  </a>
+  {% endfor %}
+</figure>
+{% endmacro %}
+
+{% macro axes() %}
+<div class="axis-list" id="directions">
+  {% for id, title, description in [
+    ('ai','创造怎样延续？~How does one person’s work carry forward?', '智能体可以帮人试验新的想法。团队公开代码、测试和失败记录后，下一个人能走多远？~An agent can help one person try an idea. When a team shares its code, tests and failed attempts, how much further can the next person go?'),
+    ('data','证据怎样成为公共知识？~How does evidence become public knowledge?', '从协作记录里辨认贡献，让同行、教师和决策者检验方法。他们发现的例外，会改变我们下一次的判断。~We trace contributions in public records. Researchers, teachers and policymakers can test the method. The exceptions they find change what we measure next.')
+  ] %}
+  <div class="axis-row">
+    <div><h2>{{t(title)}}</h2><p>{{t(description)}}</p></div>
+    {% for k in (id,themes[id].opposite) %}{% set d=themes[k] %}
+    <a class="axis-end ink-{{k}}" href="{{url(d.page)}}"><b>{{d.name}} {{ic('right',16)}}</b><span>{{d.question}}</span></a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro initiative() %}
+<section class="initiative">
+  <div><span class="overline">{{t('研究规划~Research proposal')}}</span><h2><a href="{{url('opendigger-2')}}">OpenDigger 2.0</a></h2></div>
+  <div><h3>{{t('全球开源科技态势感知与情报服务体系~A global observatory for open source technology')}}</h3>
+    <p>{{t('一项新技术发布后，哪些团队真的用上了它？我们计划从开源数据库、AI 计算与智能体入手，持续追踪采用、维护和技术路线的变化。~After a technology makes headlines, who keeps using it? We propose to track adoption, maintenance and changes in technical direction, starting with databases, AI computing and agents.')}}</p>
+    <div class="pair">{{link('opendigger-2',t('阅读研究规划~Read the plan'))}}{{link(items.digger.link,t('取用开放数据~Access public data'),'more','out')}}</div>
+  </div>
+</section>
+{% endmacro %}

@@ -1,6 +1,6 @@
 # route | short abstract for the page, search results and public catalogues
 home|X-lab 开放实验室于 2017 年创立于上海，研究人工智能如何扩展个人创新能力，以及开源如何让这种能力在全社会持续积累。~Founded in Shanghai in 2017, X-lab studies how artificial intelligence expands individual creativity and how open source lets others build on it.
-research|我们从软件工程、网络科学、教育学和公共治理出发，研究个人创造如何转化为社会持续创新的能力。~We bring software engineering, network science, education and governance to four questions about how innovation spreads.
+research|AI 能帮一个人走多远？开源怎样让他人接着走？我们从协作数据出发，让更多人有机会检验和使用研究成果。~We study how AI extends individual creativity and how open source lets others carry it forward. We use data to test our ideas and share what we learn.
 publications|选录团队参与的论文、著作与报告。每项列出原文、署名和版本，并附可用的复现材料。~Papers, books and reports with primary sources, citation exports and replication materials where available.
 projects|查找开源数据、研究方法、工具、报告和课程。早期项目单列在研究档案中。~Find open data, research methods, tools, reports and courses. Earlier projects are in the archive.
 insights|对读全球与中国开源发展报告，查阅统计口径、原始材料和治理标准。~Compare global and Chinese open source reports, their definitions, evidence and governance standards.
@@ -20,3 +20,4 @@ stories|从公益协作、课堂和产业实践回看研究问题的来历。~Ho
 neo-lab|人工智能如何扩展个人的创新能力，开源又如何将这种能力转化为整个社会可以持续积累的创新能力？~How does artificial intelligence expand an individual’s capacity to innovate, and how can open source turn that capacity into a lasting, growing ability to innovate across society?
 agents|无需运行 JavaScript 或登录。可按页读取 Markdown，按主题获取 JSON，并回到原始资料核对。~No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.
 404|这个地址没有对应的页面，请从首页或站内搜索继续查找。~This page could not be found. Try the homepage or site search.
+opendigger-2|全球开源科技态势感知与情报服务体系。了解 OpenDigger 的公共数据、开源北斗和三个拟建专题观测站。~A research plan for tracking global open source technology, connecting public data with OpenDipper and three proposed pilot observatories.

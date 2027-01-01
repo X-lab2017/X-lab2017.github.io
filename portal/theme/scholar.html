@@ -1,9 +1,10 @@
 {% if key=='publications' %}
+{{filter_themes()}}
 <div class="filters" aria-label="{{t('按类型浏览~Browse by type')}}"><button data-kind="all" aria-pressed="true">{{t('全部~All')}} · {{pubs|length}}</button>{% for i in ['paper','book','report'] %}<button data-kind="{{i}}">{{labels[i]}} · {{pubs.values()|selectattr('kind','equalto',i)|list|length}}</button>{% endfor %}<a class="export-all" href="/data/{{lang}}/papers.bib" download="xlab-papers-{{lang}}.bib">{{t('导出全部论文引用~Export all papers')}} · BibTeX {{ic('down',16)}}</a></div>
 <section id="works">
 {% for p in pubs.values() %}
-<article class="record" id="{{p.id}}" data-type="{{p.kind}}">
-<div class="recmeta"><strong>{{p.year}}</strong><span>{{labels[p.kind]}}</span></div>
+<article class="record" id="{{p.id}}" data-themes="{{tags.publications[p.id]|join(' ')}}" data-type="{{p.kind}}">
+<div class="recmeta"><strong>{{p.year}}</strong><span>{{labels[p.kind]}}</span>{{direction_links(tags.publications[p.id])}}</div>
 <div class="recbody"><span class="eyelabel">{{p.journal}}</span><h2><a href="{{p.url}}">{{p.title}}</a></h2>
 <div class="byline">{{p.authors}}</div><p>{{p.summary}}</p>
 <div class="pair">{{link(p.url,t('论文原文~Paper') if p.kind=='paper' else (t('讲读版全文~Lecture edition') if p.id=='cosp' else t('查阅原文~Read the work')),'more','out')}}

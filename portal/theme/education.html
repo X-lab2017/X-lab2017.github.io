@@ -6,9 +6,19 @@
 <div><div class="eyelabel">{{'01' if k=='ug' else '02'}}　/　{{'UNDERGRADUATE' if k=='ug' else 'GRADUATE'}}</div><h2>{{t(name)}}</h2><p>{{t(lead)}}</p></div>
 <div>{% for id,level,title,q,body,path,act in courses if level==k %}
 <article class="syllabus" id="{{id}}"><h3>{{title}}</h3><p><strong>{{q}}</strong> {{body}}</p>
-<div class="pair">{{link(path,act)}}{% if id=='introduction' %}{{link(gh+'/OpenTEA101',t('配套实验手册~Lab manual'))}}{% elif id=='governance' %}{{link(gh+'/OSSDevGov2022',t('往期课程作业~Earlier projects'))}}{{link('publications#course',t('课堂研究~Classroom study'))}}{% endif %}</div></article>{% endfor %}</div>
+{{direction_links(tags.courses[id])}}<div class="pair">{{link(path,act)}}{% if id=='introduction' %}{{link(gh+'/OpenTEA101',t('配套实验手册~Lab manual'))}}{% elif id=='governance' %}{{link(gh+'/OSSDevGov2022',t('往期课程作业~Earlier projects'))}}{{link('publications#course',t('课堂研究~Classroom study'))}}{% endif %}</div></article>{% endfor %}</div>
 </div>{% endfor %}
 <p class="note">{{t('以上选自王伟教授的教学实践。链接含往期课程材料及延伸阅读，各学期的教学安排以学校通知为准。~Selected courses taught by Wei Wang. Links include earlier materials and related reading. Check the university schedule for current offerings.')}}</p>
+</section>
+<section class="part" id="openrank">
+  {{bar('OPENRANK',t('一份贡献记录，能证明学生学会了吗？~What can a contribution tell us about learning?'),'themes/public-knowledge',t('公共知识~Public Knowledge'))}}
+  <p>{{t('一名学生借助 AI 找出错误，又帮同伴修好了程序。协作记录能告诉我们他帮助过谁。换一道题，他还能独立解释方法吗？这是我们把 OpenRank 带进课堂后，想继续追问的问题。~A student spots a bug with help from AI and works with a classmate to fix it. Their contribution history tells us who helped whom. Could the student explain the method independently on a new task? That is a question we want to pursue after using OpenRank in class.')}}</p>
+  {{stack(t('2024 · 企业社区~2024 · Industry'),t('在阿里巴巴七个开源项目中研究贡献榜与协作的关系~How public leaderboards relate to collaboration in seven Alibaba projects'),'publications#leaderboard')}}
+  {{stack(t('2024 · 大学课堂~2024 · Classroom'),t('用 OpenRank 研究开源课程中的贡献评价~Assessing contributions in an open source course with OpenRank'),'publications#course')}}
+  {{stack(t('2024–25 · 海外同行~2024–25 · Education'),t('美国和巴西的教育研究者在两篇论文中讨论了企业贡献榜研究~Researchers in the US and Brazil discussed the industry study in two papers'),'impact#education-research')}}
+  {{stack(t('2025 · 政策研究~2025 · Policy research'),t('《中国科学院院刊》的一篇文章引用了全球企业 OpenRank 排名~An article in the Bulletin of the Chinese Academy of Sciences used the global OpenRank ranking of companies'),'impact#academy')}}
+  <p class="note">{{t('后两条记录可以确认学术引用。教学系统是否实际部署、公共机构是否采纳，需要另行核实。~The latter two records document citations. Classroom deployment and adoption by public agencies each require separate evidence.')}}</p>
+  <div class="pair">{{link('research#joint-study',t('下一项联合研究~A proposed joint study'))}}{{link('atlas#rank',t('了解 OpenRank~Explore OpenRank'))}}</div>
 </section>
 <section class="part" id="platform">{{bar('EDUCATION RESEARCH',t('从大学课堂到全民数字素养~From university courses to digital literacy'))}}
 <article class="manifesto"><div><h2>{{t('水杉在线~ShuiShan Online')}}</h2><span class="eyelabel">{{t('华东师范大学 · 数字教育平台~ECNU · DIGITAL EDUCATION')}}</span></div><div>

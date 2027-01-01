@@ -8,6 +8,7 @@ from markdown import markdown
 from markupsafe import Markup
 
 TOPICS = {
+    'themes': '研究主题与跨栏目索引~Research themes and related records',
     'publications': '论文、著作与报告~Papers, books and reports',
     'research': '研究问题与设想~Questions and proposed studies',
     'projects': '项目与历史档案~Projects and archives',
@@ -15,7 +16,7 @@ TOPICS = {
     'impact': '全球影响力案例~Impact case notes',
     'news': '实验室动态~News',
 }
-PAGES_FOR = dict(publications='publications', research='research', projects='projects', courses='learn', impact='impact', news='news')
+PAGES_FOR = dict(themes='home', publications='publications', research='research', projects='projects', courses='learn', impact='impact', news='news')
 
 
 def declaration(source, host):
@@ -137,6 +138,16 @@ def metadata(key, ctx, description, data):
     if key=='home':
         main['name'] = ctx['t']('X-lab 开放实验室~X-lab Open Laboratory')
         main['mainEntity'] = {'@id':orgid}
+        main['hasPart'] = [{'@type':'WebPage','url':host+url(a['page']),'name':a['name']} for a in ctx['themes'].values()]
+    elif key.startswith('themes/'):
+        theme=ctx['themes'][key.split('/')[-1]]
+        main.update({'@type':'CollectionPage','name':theme['name']+' · '+theme['question'],
+                     'about':{'@type':'Thing','name':theme['name']},
+                     'relatedLink':[host+url(r) for r,_ in theme['readings']]+[ctx['case_index'][theme['case']]['cite_url']]})
+    elif key=='opendigger-2':
+        main.update({'@type':'WebPage','mainEntity':{'@type':'CreativeWork','name':'OpenDigger 2.0',
+                     'creativeWorkStatus':'Research proposal','url':uri,'inLanguage':main['inLanguage'],
+                     'description':description}})
     elif key=='will':
         main.update({'@type':'ProfilePage', 'mainEntity':{'@id':host+'/will/#person'}})
     elif key=='neo-lab':
@@ -282,6 +293,7 @@ def write_feeds(dest, host, editions, put):
         'The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.','',
         '## Data and sources','',
         f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',
+        f'- [Themes]({host}/data/en/themes.json) / [研究主题]({host}/data/zh/themes.json). Follow record_ids by collection. Each record may appear under several themes. Count distinct IDs within each collection. OpenDigger 2.0 describes proposed research.',
         f'- [Publications in English]({host}/data/en/publications.json) / [中文]({host}/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
         f'- [Impact in English]({host}/data/en/impact.json) / [中文]({host}/data/zh/impact.json). Cite each dated observation with its limit and original sources. Records are cases, not a count of adopters.',
         f'- [Bibliography]({host}/data/en/papers.bib): BibTeX for papers only. Review drafts and research agendas are listed separately.',
@@ -289,7 +301,8 @@ def write_feeds(dest, host, editions, put):
         f'- [Citation guide]({host}/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.']
     for lang,edition in editions.items():
         lines.extend(['','## '+('中文' if lang=='zh' else 'English'),''])
-        for key in ['home','neo-lab','research','publications','projects','insights','learn','people','will','impact','join','news','about','lineage','atlas','numbers','stories','decade','archive']:
+        for key in edition['pages']:
+            if key=='agents': continue
             p=edition['pages'][key]
             lines.append(f"- [{p['title']}]({p['markdown']}): {p['description']}")
     lines.extend(['','## Optional','', f'- [English pages]({host}/en/llms-full.txt)',f'- [中文正文合集]({host}/zh/llms-full.txt)',f'- [Both languages]({host}/llms-full.txt)'])

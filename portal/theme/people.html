@@ -6,15 +6,16 @@
 <section class="part" id="paths">
 {{bar('STUDENT STORIES　/　2018 – 2025',t('从 X-lab 走出来的同学们~Student and alumni stories'),'learn#community',t('社区培养~Mentoring'))}}
 <p class="intro">{{t('按入学年级选录同学们在项目、研究、竞赛和社区中的经历。年级和培养层次指当时的学习阶段，照片与下方名单各自独立。~Selected projects, studies, competitions and community experiences, grouped by year of entry. Degrees refer to the programme at that time. Names are transliterated in given name–family name order. The photographs are separate from this list.')}}</p>
+{{filter_themes()}}
 <div class="filters cohort-filters" role="group" aria-label="{{t('按培养层次筛选~Filter by programme')}}">
 <button data-level="all" aria-pressed="true">{{t('全部~All')}}</button>
 {% for lev in ['ug','msc','phd','eng'] %}<button data-level="{{lev}}" aria-pressed="false">{{levels[lev]}}</button>{% endfor %}
 <span aria-live="polite"><b data-total>{{paths|length}}</b> {{t('位同学~students')}}</span></div>
 <div class="paths">
 {% for id,y,degree,name,desc,reference in paths %}
-<article data-cohort="{{degree}}" class="path-row" id="{{id}}">
+<article data-themes="{{tags.people[id]|join(' ')}}" data-cohort="{{degree}}" class="path-row" id="{{id}}">
 <div><time>{{y}}{{t(' 级~')}}</time><span>{{levels[degree]}}</span></div>
-<h3><a href="#{{id}}">{{name}}</a>{% if en %}<span lang="zh-CN">{{names_zh[id]}}</span>{% endif %}</h3><p>{{desc}}</p>
+<h3><a href="#{{id}}">{{name}}</a>{% if en %}<span lang="zh-CN">{{names_zh[id]}}</span>{% endif %}</h3><div><p>{{desc}}</p>{{direction_links(tags.people[id])}}</div>
 {{link(reference,t('相关论文~Paper') if 'publications#' in reference else (t('读故事~Story') if 'stories#' in reference else t('延伸阅读~Explore')))}}
 </article>
 {% endfor %}</div>
