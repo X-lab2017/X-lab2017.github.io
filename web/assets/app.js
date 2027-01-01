@@ -22,7 +22,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 function menu(open){burger.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)}
 burger.onclick=()=>menu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!burger.contains(e.target))menu(false)});
-const alt=$('.language'),altBase=alt.href;
+const alt=$('.language'),altBase=alt.href.split(/[?#]/)[0];
 function localize(){alt.href=altBase+location.search+location.hash}
 localize();window.addEventListener('hashchange',localize);
 function filter(group){
