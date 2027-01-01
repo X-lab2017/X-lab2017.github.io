@@ -56,11 +56,18 @@ def validate():
         pages[home].urls.extend(item[2] for item in data['index'])
         for key,node in data['nodes'].items():
             pages[home].urls.append(node['link'])
+            references=[u for u,caption in node['related'] if caption]
+            assert len(references)==len(set(references))==len(node['related']),key
+            pages[home].urls.extend(references)
             peers=[target for target,label in node['edges']]
             assert peers and key not in peers and len(peers)==len(set(peers)),key
     assert indexes['zh'].keys()==indexes['en'].keys()
     for name in indexes['zh']:
         assert indexes['zh'][name]['scope']==indexes['en'][name]['scope']
+        refs=[u for u,_ in indexes['zh'][name]['related']]
+        assert ['/en'+u for u in refs]==[u for u,_ in indexes['en'][name]['related']]
+    for family in ['people','will','learn','impact','about','research','publications','stories','decade']:
+        assert pages[SITE/family/'index.html'].ids == pages[SITE/'en'/family/'index.html'].ids, family
     total=0
     for path,page in pages.items():
         for u in page.urls:

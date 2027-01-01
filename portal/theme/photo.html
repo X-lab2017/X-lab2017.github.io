@@ -1,0 +1,15 @@
+{% macro album() %}
+<figure class="print" id="photo" aria-label="{{t('校园合影~Campus photographs')}}">
+{% for code,height,title,alt in [
+('flowers',1459,'鲜花与学位服~Flowers and academic gowns','毕业季，师生捧着鲜花在校园草坪上合影。~Students and teachers with a bouquet on the campus lawn at graduation.'),
+('sun',1400,'阳光下的篮球~A basketball held up to the sun','同一片草坪上，毕业生举起篮球，前排同学坐在草地上。~At the same spot on the lawn, a graduate holds up a basketball while friends sit on the grass.') ] %}
+<a class="campus" data-print="{{loop.index0}}" href="{{asset('campus-'+code+'.webp')}}" {% if not loop.first %}hidden{% endif %} aria-label="{{t('查看原图~View full photograph')}} · {{t(title)}}">
+<img width="2048" height="{{height}}" {% if not loop.first %}loading="lazy"{% endif %} src="{{asset('campus-'+code+'.webp')}}" alt="{{t(alt)}}">
+<span class="loupe">{{ic('expand',17)}}</span>
+</a>
+{% endfor %}
+<figcaption><div aria-live="polite"><b data-count>01 / 02</b><span data-caption>{{t('鲜花与学位服~Flowers and academic gowns')}}</span></div><div class="print-tabs">
+{% for title in ['鲜花与学位服~Flowers and academic gowns','阳光下的篮球~A basketball held up to the sun'] %}<button data-select="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}" aria-label="{{t(title)}}" title="{{t(title)}}"><span>0{{loop.index}}</span></button>{% endfor %}
+</div></figcaption>
+<noscript><a href="{{asset('campus-sun.webp')}}">{{t('查看另一张合影~View the second photograph')}}</a></noscript></figure>
+{% endmacro %}

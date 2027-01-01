@@ -2,9 +2,17 @@
 
 [中文首页](https://www.x-lab.info/) · [English](https://www.x-lab.info/en/) · [创新星图](https://www.x-lab.info/atlas/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
 
-这里维护 X-lab 的中英文学术网站。首屏以开放创新的研究问题和可核对的模型派生图为入口。Neo Lab 是发展目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
+这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从国家战略、产业需求、高等教育、开源社区进入，沿着人物、课程、论文、标准和项目理解协作。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
-[研究议程](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [研究团队](https://www.x-lab.info/people/) · [研究档案](https://www.x-lab.info/archive/) · [迈向 Neo Lab](https://www.x-lab.info/about/#neo)
+[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [社会服务](https://www.x-lab.info/impact/) · [师生与校友](https://www.x-lab.info/people/) · [王伟](https://www.x-lab.info/will/) · [研究档案](https://www.x-lab.info/archive/) · [迈向 Neo Lab](https://www.x-lab.info/about/#neo)
+
+## 网站内容
+
+- [关于我们](https://www.x-lab.info/about/#neo) 介绍研究目标、跨学科协作和人在 AI 辅助研究中的责任。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
+- [首屏 X 图形](web/assets/threads.js) 是四类参与者和议题的概念图。线条和粒子仅作视觉表达，节点通向相应页面。研究数据图另见下方方法说明。
+- [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。毕业合影只配场景说明，不据照片判断人物、年份或身份。
+- 课程、教材、项目及个人服务按 2026 年学术简历与公开材料整理。页面区分个人经历、学校平台、实验室项目、合作研究及社区活动。简历与演讲材料原件不入库。编辑者可参考[校方介绍](https://www.ecnu.edu.cn/info/1094/70562.htm)、[水杉在线案例](https://www.ecnu.edu.cn/info/1094/66080.htm)、[中国科协记录](https://www.cast.org.cn/xw/qgxh/ZHXX/art/2025/art_d75616fd4acd4a63b89fe265e1b4f728.html)和[组会与论文档案](https://github.com/X-lab2017/open-research)。
+- 新内容采用中英双语、稳定锚点和站内搜索。更新模板后检查对应英文版、手机菜单、图注切换和筛选链接。两张合影用于本网站的实验室历史与团队展示，转载前请联系实验室确认授权。
 
 ## 编辑原则
 
@@ -18,6 +26,10 @@
 
 | 想更新的内容 | 文件 | 做法 |
 | --- | --- | --- |
+| 课程与阅读 | [courses.psv](portal/data/courses.psv) · [readings.psv](portal/data/readings.psv) | 课程区分本科和研究生，注明往期材料或延伸阅读。译著保留译者归属 |
+| 学生成长 | [paths.psv](portal/data/paths.psv) | 使用稳定 ID、入学年级、培养层次和可公开的经历。使用页面或成果链接补充背景 |
+| 课题与社会服务 | [projects.psv](portal/data/projects.psv) · [service.psv](portal/data/service.psv) | 注明所属单位、个人角色、年份和可公开的研究问题。避免披露未公开的合作细节 |
+| 人物与项目关联 | [connections.psv](portal/data/connections.psv) | 为星图主题添加相关人物、合作案例或课程入口，使用站内锚点 |
 | 研究问题和方法 | [agenda.psv](portal/data/agenda.psv) | 每个方向写清问题、依据、方法、下一步验证和公开资料 |
 | 论文、专著与报告 | [publications.psv](portal/data/publications.psv) | 记录类型、年份、期刊或版本、作者、摘要、原文及可选的复现实验。期刊文章按卷期或在线发表年份收录 |
 | 项目、方法、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和星图。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |

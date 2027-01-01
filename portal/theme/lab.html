@@ -1,10 +1,17 @@
 {% if key=='about' %}
 <section class="thesis" id="neo">
 <div class="kicker">X-LAB AI　/　NEO LAB</div>
-<h2>{{t('让更多人有能力发起创新~More people should be able to initiate innovation')}}</h2>
-<p>{{t('X-lab 开放实验室始于 2017 年。我们把开源世界当作研究人类创新的一个窗口。一次修改从哪里来，谁在其上继续工作，什么条件让陌生人能够接力？这些公开可查的关系，让宏大的问题有了可以观察和检验的对象。~X-lab began in 2017. We study human innovation through open source. Where did a change come from? Who built on it? Under what conditions can strangers continue one another’s work? Public records turn these questions into subjects for empirical research.')}}</p>
-<p>{{t('我们希望把 X-lab 建设成一间前沿实验室（Neo Lab）。围绕少数值得长期追问的问题，让师生、工程师和社区伙伴一起组织研究。智能体可以辅助搜集证据、编写程序和复算结果，研究者对问题的价值、证据的解释与发表的结论负责。~Our ambition is to build a Neo Lab, a frontier research laboratory organised around a few enduring questions. Students, researchers, engineers and community partners work together. Agents can assist with evidence gathering, programming and replication. People take responsibility for the questions, interpretations and published claims.')}}</p>
-{{link('research',T.research)}}
+<h2>{{t('十年之后，我们想建一间怎样的实验室？~What kind of lab do we want after ten years?')}}</h2>
+<p>{{t('2017 年，X-lab 从一群愿意一起做项目的师生出发。十年来，开源把教室、企业、学术共同体和公共机构带进了同一场对话。今天，我们希望在大学里建设一间跨学科的前沿实验室（Neo Lab），连接国家战略、产业需求与高等教育。~X-lab began in 2017 with students and teachers building projects together. Over a decade, open source has brought classrooms, companies, scholars and public institutions into conversation. Today we aim to build a new kind of interdisciplinary frontier lab within the university, a Neo Lab connecting national priorities, industry and higher education.')}}</p>
+<p>{{t('AI 能把一个人的创造力带到多远？开源能否让一个人的新发现，成为一群人继续探索的起点？在我们看来，研究前沿也存在于人和人、人和智能体、组织和组织之间。~How far can AI extend one person’s creativity? Can open source turn that person’s discovery into a starting point for many others? We see a research frontier in the relationships between people, agents and institutions.')}}</p>
+<p>{{t('以贡献评价为例。软件工程告诉我们一次修改怎样发生，网络科学帮助追踪协作关系，教育学追问人从中学到了什么，管理学与法学关心谁制定规则、谁享有权利、谁承担责任。不同学科对同一个问题给出互相补充、也可以彼此检验的解释。~Consider a single contribution. Software engineering tells us how a change happened. Network science traces who collaborated. Education asks what people learned. Management and law ask who makes the rules, who holds rights and who bears responsibility. Each discipline helps test the others’ explanations.')}}</p>
+<div class="pair">{{link('research',T.research)}}{{link('impact',t('从国家战略到产业实践~Public priorities and industry'))}}</div></section>
+<section class="part">{{bar('NEO LAB　/　2017 — 2027',t('我们希望怎样组织研究~How we want to organise research'))}}
+<div class="triptych">{% for h,desc,dest,act in [
+('一起提问题~Frame questions together','让一线工程师讲清障碍，让政策研究者提出公共目标，让教师和学生把两者变成可以检验的研究设计。~Engineers describe constraints, policy researchers identify public goals, and students and teachers shape testable studies.','impact#industry','产业中的问题~Industry questions'),
+('人与智能体协作~Work with agents','智能体协助搜集证据、编写程序、复算结果。研究者对选题、解释、伦理和发表的结论负责，也记录方法在哪些条件下失效。~Agents gather evidence, write code and repeat analyses. Researchers remain responsible for questions, interpretations, ethics and the limits of their claims.','research#agents','人机协作研究~Human–agent studies'),
+('让下一届接着做~Build for successors','发表论文，也留下可复用的数据、教材与工具。把一次研究带回课堂，让新的学习者有机会提出不同的解释。~Publish the paper alongside reusable data, teaching materials and tools. Bring the work back to class and invite another interpretation.','stories#classroom','课程与论文~Teaching and research') ] %}
+<article><span class="kicker">0{{loop.index}}</span><h3>{{t(h)}}</h3><p>{{t(desc)}}</p>{{link(dest,t(act))}}</article>{% endfor %}</div>
 </section>
 <section class="part">{{bar('THE QUESTION',t('一个长期的学术命题~Our long-term question'))}}
 <article class="manifesto"><h2>{{t('知识积累与创新能力~Knowledge and capacity')}}</h2><div>
@@ -33,13 +40,8 @@
 <article class="manifesto"><h2>{{t('灯泡右上方的 AI~The AI superscript')}}</h2><div><p>{{t('让 AI 成为认知升级的“指数”。保留灯泡与灯座，是为了记住开源社区的起点。开放、连接、对等、分享，构成我们坚持的 ONES 价值观。~The superscript expresses our hope that AI amplifies human thinking. The light bulb recalls our open source roots and the values we call ONES — Openness, Networking, Equality and Sharing.')}}</p>{{link('https://www.x-lab.info/xlab-ai-brand/',t('品牌故事与短片《指数点亮》~Brand story and film'),'more','out')}}</div></article></section>
 
 {% elif key=='people' %}
-<article class="manifesto person" id="will"><div><span class="kicker">FOUNDER</span><h2>{{t('王伟~Wei Wang')}}</h2><p>{{t('华东师范大学 · 教授~Professor · East China Normal University')}}</p></div>
-<div><h2>{{t('从开源评价到人机协作~From evaluating open source to human–agent collaboration')}}</h2>
-<p>{{t('王伟是 X-lab 开放实验室创始人、华东师范大学数据科学与工程学院教授。研究兴趣包括开源战略、开源评价学、数字生态系统和数据驱动的计算教育学。~Wei Wang founded X-lab and is a professor at the School of Data Science and Engineering, East China Normal University. His research spans open source strategy, evaluatology, digital ecosystems and data-driven computing education.')}}</p>
-<p>{{t('他从社区中的协作记录入手，研究贡献如何被识别、知识怎样沿网络传播。2024 年，他在国际评价科学与工程大会上系统介绍开源评价学框架。近期与合作者研究模型的多代复用，并尝试把 AI 智能体带进研究和教学过程。~His work uses collaboration records to study how contributions are recognised and knowledge travels. At the 2024 international conference on evaluation science and engineering he presented a framework for open source evaluatology. Recent collaborations investigate model reuse across generations and the role of AI agents in teaching and research.')}}</p>
-<p>{{t('他尤其关心人在下一次任务中能独立做什么。这个问题贯穿不同尺度。学生能否从使用工具走向发起项目？企业能否从引入技术走向共同维护？社会又能否从知识的积累走向创新能力的积累？~A recurring question is what someone can do independently next time. Can a student move from using a tool to starting a project? Can a firm become a co-maintainer? When does shared knowledge expand a society’s capacity to innovate?')}}</p>
-<div class="pair">{{link('https://faculty.ecnu.edu.cn/_s37/ww2_11384/main.psp',t('学校主页~Faculty profile'),'more','out')}}{{link('https://github.com/will-ww','GitHub','more','out')}}{{link('mailto:wwang@dase.ecnu.edu.cn',t('学术联系~Contact'),'more','out')}}</div></div></article>
-<section class="part">{{bar('CURRENT COLLABORATIONS',t('从近期作品认识研究者~Meet researchers through their work'),'publications',T.publications)}}
+{% include "people.html" %}
+<section id="coauthors" class="part">{{bar('CURRENT COLLABORATIONS',t('从近期作品认识研究者~Meet researchers through their work'),'publications',T.publications)}}
 <p class="intro">{{t('以下按公开署名列出合作作者，包含校外研究者。作者顺序沿用原作。~Collaborators are listed in publication order, including colleagues at other institutions.')}}</p>
 {% for i,tag in [('modelrank','模型复用 · ACM TOSEM~Model reuse · ACM TOSEM'),('ose','开源评价学 · 英文专著~Open Source Evaluatology · Monograph'),('dynamics','OpenRank 动力学~OpenRank dynamics'),('annotation','大语言模型与项目标注~Project annotation with language models')] %}
 <a class="stack" href="{{url('publications#'+i)}}"><strong>{{t(tag)}}</strong><span>{{pubs[i].authors}}</span>{{ic('right',18)}}</a>{% endfor %}</section>

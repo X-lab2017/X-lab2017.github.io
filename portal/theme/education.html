@@ -1,0 +1,33 @@
+<section id="courses">
+{{bar('TEACHING',t('本科与研究生课程~Undergraduate and graduate courses'),'people#paths',t('同学们的经历~Student stories'))}}
+<p class="intro">{{t('同一条 GitHub 记录，可以陪学生走很远。本科新生拿它练习数据分析，开发者用它讨论一次修改，研究生则会追问，谁在维持整个社区的协作？~A single GitHub event can go a long way. First-year students analyse it as data. Developers discuss the change. Graduate students ask who keeps that community working.')}}</p>
+{% for k,name,lead in [('ug','本科生课程~Undergraduate','学会读数据，参与真实开发。~Learn to read data and contribute.'),('grad','研究生课程~Graduate','把实践中的疑问变成可检验的研究问题。~Turn practical questions into research.') ] %}
+<div class="course-level" id="{{'undergraduate' if k=='ug' else 'graduate'}}">
+<div><div class="eyelabel">{{'01' if k=='ug' else '02'}}　/　{{'UNDERGRADUATE' if k=='ug' else 'GRADUATE'}}</div><h2>{{t(name)}}</h2><p>{{t(lead)}}</p></div>
+<div>{% for id,level,title,q,body,path,act in courses if level==k %}
+<article class="syllabus" id="{{id}}"><h3>{{title}}</h3><p><strong>{{q}}</strong> {{body}}</p>
+<div class="pair">{{link(path,act)}}{% if id=='introduction' %}{{link(gh+'/OpenTEA101',t('配套实验手册~Lab manual'))}}{% elif id=='governance' %}{{link(gh+'/OSSDevGov2022',t('往期课程作业~Earlier projects'))}}{{link('publications#course',t('课堂研究~Classroom study'))}}{% endif %}</div></article>{% endfor %}</div>
+</div>{% endfor %}
+<p class="note">{{t('以上选自王伟教授的教学实践。链接含往期课程材料及延伸阅读，各学期的教学安排以学校通知为准。~Selected courses taught by Wei Wang. Links include earlier materials and related reading. Check the university schedule for current offerings.')}}</p>
+</section>
+<section class="part" id="platform">{{bar('EDUCATION RESEARCH',t('从大学课堂到全民数字素养~From university courses to digital literacy'))}}
+<article class="manifesto"><div><h2>{{t('水杉在线~ShuiShan Online')}}</h2><span class="eyelabel">{{t('华东师范大学 · 数字教育平台~ECNU · DIGITAL EDUCATION')}}</span></div><div>
+<p>{{t('学生写下第一段程序时，最需要帮助的时刻往往发生在两次提交之间。第一次运行为什么出错？改过以后，自己能否解释原因？华东师范大学自主研发的“水杉在线”把编程练习、过程记录和个性化反馈放在一起。王伟牵头研发了这一平台。~When students write their first programs, the most important learning can happen between submissions. Why did the code fail? Can they explain the fix? Developed at East China Normal University under Wei Wang’s leadership, ShuiShan Online combines programming practice, learning records and personalised feedback.')}}</p>
+<p>{{t('2024 年，这项工作入选教育部首批“人工智能＋高等教育”应用场景典型案例。对于计算教育学研究，下一步可以继续追问，当 AI 给出了答案，怎样判断学生真正掌握了方法？~In 2024 the platform was selected for the Ministry of Education’s first group of AI in higher education cases. A question remains for education researchers. When AI supplies an answer, how can we tell if a student has understood the method?')}}</p>
+<div class="pair">{{link('https://www.ecnu.edu.cn/info/1094/66080.htm',t('学校案例介绍~University case study'),'more','out')}}{{link('research#learning',t('研究问题~Research questions'))}}</div>
+</div></article>
+<article class="manifesto" id="literacy"><h2>{{t('全民数字素养与技能~Digital literacy and skills')}}</h2><div><p>{{t('华东师范大学全民数字素养与技能培训基地依托数据科学与工程学院，联合不同学科的教师建设公共课程与评价工具。从数据与编程、信息系统与数字社会，到网络安全和人工智能，一套系列教材把大学积累的教学经验带给更广泛的学习者。~ECNU’s digital literacy training centre draws on faculty from different disciplines to develop public courses and assessment tools. A series of textbooks takes programming, digital society, security and AI beyond the university.')}}</p>
+<div class="pair">{{link('https://dl4all.ecnu.edu.cn/41872/list.htm',t('培训基地~Training centre'),'more','out')}}{{link('impact#programmes',t('数字教育研究课题~Education research'))}}</div></div></article></section>
+<section class="part" id="community">{{bar('OPEN SOURCE MENTORSHIP',t('在社区里学习，也成为别人的导师~From contributor to mentor'))}}
+<article class="manifesto"><h2>{{t('一次开源之夏~A summer in open source')}}</h2><div>
+<p>{{t('2023 年，黄温瑞、王婕、李鸿斌和朱志炜分别参与 OpenDigger 和 HyperCRX 的开源之夏任务。开源社区提供了不同于课堂的反馈。提出建议的是使用者，评审修改的是维护者，下一届同学还可能接手同一份代码。~In 2023, Huang Wenrui, Wang Jie, Li Hongbin and Zhu Zhiwei joined OpenDigger and HyperCRX projects through the Open Source Promotion Plan. Users suggest changes, maintainers review them and another student may inherit the code the following year.')}}</p>
+<p>{{t('同学们还参加过 Google Summer of Code、Google Season of Docs、Linux 基金会导师计划和阿里巴巴编程之夏。开发、文档、答疑和指导新成员，都是参与开源的方式。~Students have also taken part in Google Summer of Code, Google Season of Docs, Linux Foundation Mentorship and Alibaba Summer of Code. Writing documentation and helping new contributors are valuable ways to start.')}}</p>
+<div class="pair">{{link(gh+'/open-wonderland/issues/365',t('2023 年度记录~2023 record'))}}{{link('people#paths',t('浏览成长记录~Meet the students'))}}</div></div></article></section>
+<section class="part" id="reading">
+{{bar('BOOKS & TRANSLATIONS',t('教材与译著~Textbooks and translations'))}}
+<p class="intro">{{t('选录王伟主编、参编的教材，以及实验室和社区参与翻译的著作。~Selected teaching materials edited or co-authored by Wei Wang and Chinese translations by the lab and its communities. English titles are provided as reading aids.')}}</p>
+{% for k,h in [('book','教材~Textbooks'),('translation','译著~Translations')] %}
+<h3 class="bookgroup">{{t(h)}}</h3>
+{% for year,cat,title,credit,publisher in readings if cat==k %}
+<article class="register"><span>{{year}}</span><div><h4>{{title}}</h4><p>{{credit}}</p></div><small>{{publisher}}</small></article>
+{% endfor %}{% endfor %}</section>

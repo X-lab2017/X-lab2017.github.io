@@ -1,24 +1,47 @@
 {% set brief={
-'about':['OUR VISION','从研究开源现象，到理解开源世界如何运行，再到透过开源观察人类如何创新。~We began by studying open source activity. Today we ask what open collaboration tells us about the way people innovate.'],
+'impact':['PUBLIC ENGAGEMENT','从国家战略到产业需求，再回到大学的课堂。开源让不同机构在同一个问题上分享经验、比较证据、共同制定规则。~Open source connects national priorities, industrial needs and university classrooms. Different institutions can compare evidence and develop common rules.'],
+'will':['WEI WANG','华东师范大学数据科学与工程学院教授、博士生导师，X-lab 开放实验室创始人。~Professor and doctoral supervisor, School of Data Science and Engineering, East China Normal University. Founder of X-lab.'],
+'about':['ABOUT X-LAB','立足大学，面向社会。用开源的方法研究开源，透过开源观察人类创新。~A university lab working in public. We study open source in the open to understand how people innovate.'],
 'publications':['SELECTED PUBLICATIONS','论文、专著和研究报告。可从原文查阅作者与版本，沿复现材料和逐页来源核对证据。~Papers, books and reports, with original sources, review status and replication materials where available.'],
 'archive':['RESEARCH ARCHIVE','保留早期的实验、课程、协作方式和研究工具。这里的版本反映各项工作形成时的背景。~Earlier experiments, courses, tools and forms of collaboration, in their original context.'],
 'lineage':['RESEARCH FIGURE   /   01','一个开放模型的影响可以延续几代？从模型卡中的基座声明，寻找版本之间可查证的联系。~How far does a model’s influence travel? We trace base models declared in model cards.'],
 'projects':['PROJECT DIRECTORY','从一份数据、一个工具或一门课出发，找到相邻的研究与可以参与的项目。~Start with data, a tool or a course. Follow the connections to related work and ways to contribute.'],
-'decade':['2017 — 2027','从一门云计算课到全球开源观察。这里记录十年间的项目、作品，以及它们最初留下的线索。~From a cloud computing class to global observation, a decade of projects told through their original records.'],
-'stories':['FROM IDEA TO IMPACT','十个问题，十条可以循着原始记录走下去的探索路径。~Ten questions, ten trails through the original records.'],
-'research':['RESEARCH AGENDA','知识的积累，怎样转化为社会创新能力的积累？我们从四个方向研究这个问题。~When does accumulating knowledge increase society’s capacity to innovate? We approach this question from four directions.'],
+'decade':['2017 — 2027','从一门云计算课，到公益协作、开源治理与 AI 普惠。这十年里，师生和伙伴们把一个个问题带出了课堂。~A decade of cloud computing classes, volunteer work, governance and AI for All. Follow the people and the questions that went beyond the classroom.'],
+'stories':['LAB STORIES','有些研究始于一次公益行动，有些始于学生的作业。沿着当时留下的记录，重访那些问题第一次出现的地方。~Some studies begin in a volunteer effort, others in a classroom assignment. Follow the records back to where each question arose.'],
+'research':['RESEARCH AGENDA','知识的积累，怎样转化为社会创新能力的积累？我们从软件工程、网络科学、计算教育学和公共治理四个视角，研究 AI 时代的开放创新。~How does knowledge become a shared ability to innovate? We draw on software engineering, network science, computational education and public governance.'],
 'insights':['REPORTS & INSIGHTS','从全球趋势回到具体社区。选择一份报告，查看发布背景、数据口径与研究材料。~Connect global trends with individual communities. Explore releases, definitions and research materials.'],
-'learn':['OPEN EDUCATION','第一次体验 AI，第一次向项目提交修改，或者围绕一个问题开展研究。这里有不同的学习起点。~Try AI, make a first contribution or design a study. Choose a starting point for your own learning.'],
-'people':['PEOPLE','从研究兴趣、最新论文与共同作品，认识参与 X-lab 开放研究的人。~Meet the people behind X-lab through their research interests, publications and joint work.'],
-'join':['JOIN X-LAB','从一个可以说清楚的问题开始。选择适合你的参与方式，直接和对应的团队交流。~Begin with a question you can describe. Choose a path and contact the people working on it.'],
-'atlas':['X-LAB UNIVERSE','选择一个节点，沿连线了解项目、论文、数据与课程之间的关系。~Select a node to follow links between projects, papers, data and courses.'],
-'numbers':['OPEN RESEARCH DATA','从仓库创建、近期更新与跨项目协作，观察实验室的研究活动。~A view of our public work through repository creation, updates and participation.'],
+'learn':['EDUCATION','为开源培养人才，也通过开源培养人才。从本科第一门数据科学课，到研究生的社区治理研究，再到面向社会的数字素养教育。~We teach open source and teach through it, from a first data science course to graduate research on communities and digital literacy for the public.'],
+'people':['PEOPLE','从一个项目、一篇共同署名的论文、一段指导新人的经历，认识把 X-lab 连接起来的人。~Meet the people behind X-lab through projects, joint publications and the experience of mentoring others.'],
+'join':['WORK WITH US','无论你在大学、企业、公共机构还是开源社区，都可以带着一个具体问题来找我们。~Bring a specific problem from a university, company, public institution or open source community.'],
+'atlas':['X-LAB UNIVERSE','点选一个项目，沿连线找到相关工具与方法，也可以走近参与其中的同学、课堂和产业现场。~Select a project to explore related tools and methods, students, courses and industry studies.'],
+'numbers':['OPEN RESEARCH DATA','一门课、一次社区实践和一个研究项目，留下的记录各不相同。这里分别展示教学与社会服务选例、代码仓库和公开协作。~Courses, projects and contributors leave different traces. We present selected teaching and public work separately from repository activity.'],
 'news':['NEWS & EVENTS','实验室近期发布的研究、公共服务、课程与社区作品。~Recent research, services, courses and community work.'],
 '404':['404','这个地址没有对应的页面，你可以从首页或项目目录继续。~Try the homepage or project directory to continue.']}[key] %}
-<section class="pagehero"><div class="wrap"><div class="trail"><a href="{{url('home')}}">{{T.home}}</a> {{ic('next',12)}} {{brief[0]}}</div>
-<h1>{{T[key]}}</h1><p>{{t(brief[1])}}</p></div></section>
+{% set navs={
+'learn':[('learn#undergraduate','本科生~Undergraduate'),('learn#graduate','研究生~Graduate'),('learn#platform','水杉在线~ShuiShan'),('learn#community','社区导师~Mentoring'),('learn#reading','教材与译著~Books'),('learn#open','开放课程~Open courses')],
+'impact':[('impact#public','公共事务~Public interest'),('impact#industry','产业合作~Industry'),('impact#programmes','研究课题~Programmes'),('impact#standards','治理标准~Standards'),('will#service','学术与行业任职~Professional service')],
+'will':[('will#position','学术简介~Profile'),('will#experience','教学与科研~Appointments'),('will#service','社会服务~Service'),('people','师生与校友~People')],
+'people':[('people#photo','校园合影~Graduation'),('people#will','创始人~Founder'),('people#paths','学生成长~Students'),('people#coauthors','合作研究~Co-authors'),('people#directory','历史名录~Directory')],
+'about':[('about#neo','迈向 Neo Lab~Neo Lab'),('decade','十年历程~Our decade'),('stories','实验室故事~Stories'),('news','实验室动态~News'),('numbers','数说 X-lab~In numbers'),('archive','档案~Archives')],
+'projects':[('atlas','创新星图~Atlas'),('numbers','数说 X-lab~In numbers'),('archive','早期项目~Archives')],
+'publications':[('insights','报告与洞察~Reports'),('learn#reading','教材与译著~Textbooks'),('impact#standards','治理标准~Standards'),('archive','研究档案~Archives')],
+'numbers':[('learn','人才培养~Education'),('impact','社会服务~Engagement'),('people','师生与校友~People')],
+'stories':[('stories#wuhan','公益协作~Civic action'),('stories#classroom','开源课堂~Classroom'),('stories#impact','贡献评价~Evaluation'),('stories#geneva','国际交流~International exchange'),('decade','十年历程~Timeline')],
+'join':[('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
+'archive':[('decade','十年历程~Timeline'),('stories','实验室故事~Stories'),('people#directory','历史名录~Directory')]
+} %}
+<section class="pagehero"><div class="wrap">
+<svg class="engraving" viewBox="0 0 560 350" fill="none" aria-hidden="true">
+{% for i in range(38) %}<ellipse cx="280" cy="175" rx="{{220+i}}" ry="{{20+i*2.1}}" transform="rotate({{22+i*0.78}} 280 175)" stroke="currentColor" stroke-width=".9"/><ellipse cx="280" cy="175" rx="{{197+i}}" ry="{{19+i*2}}" transform="rotate({{ -18-i*0.83 }} 280 175)" stroke="currentColor" stroke-width=".9"/>{% endfor %}
+</svg>
+<div class="trail"><a href="{{url('home')}}">{{T.home}}</a> {{ic('next',12)}} {{brief[0]}}</div>
+<h1>{{t('社会服务与产业合作~Public service and industry') if key=='impact' else (t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{t(brief[1])}}</p>
+</div></section>
+{% if key in navs %}<div class="guidebar"><div class="wrap">{% for dest,tag in navs[key] %}<a href="{{url(dest)}}">{{t(tag)}} {{ic('down' if dest.startswith(key+'#') else 'right',14)}}</a>{% endfor %}</div></div>{% endif %}
 <div class="wrap pagebody">
-{% if key in ['publications','archive','lineage'] %}{% include "scholar.html" %}{% elif key=='projects' %}
+{% if key=='will' %}{% include 'profile.html' %}
+{% elif key=='impact' %}{% include 'impact.html' %}
+{% elif key in ['publications','archive','lineage'] %}{% include "scholar.html" %}{% elif key=='projects' %}
 <div class="filters" aria-label="{{t('按类型筛选~Filter by area')}}"><button data-filter="all" aria-pressed="true">{{t('全部~All')}} · {{current|length}}</button>{% for g in groups %}<button data-filter="{{loop.index0}}" aria-pressed="false">{{g}}</button>{% endfor %}{{link('atlas',T.atlas,'more','atlas')}}</div>
 <div class="cards" id="catalog">{% for i in current %}{{smallcard(i)}}{% endfor %}</div>
 <p class="note">{{t('目录按当前研究议程选录实验室、合作者与生态伙伴的工作。版本、许可与维护状态以各原站为准。~This directory includes lab projects, collaborations and ecosystem partners. See each project for ownership, licensing and releases.')}}</p>
@@ -28,14 +51,14 @@
 <div class="chart" id="chart"><noscript>{{link('projects',T.projects)}}</noscript></div>
 <div class="maphint"><span>{{items|length}} {{t('个节点~nodes')}} · {{links|length}} {{t('条关联~links')}}</span><span>{{t('主题关系图，距离不代表关联强度~Distance does not indicate strength')}}</span></div></div>
 <article id="detail" aria-live="polite"></article></div>
-<div class="atlasguide">{{t('换一条路径~Try another trail')}}{% for i in ['model','lineage','dipper','book','lecture','future'] %}<a href="#{{i}}">{{items[i].name}}</a>{% endfor %}</div>
+<div class="atlasguide">{{t('换一条路径~Try another trail')}}{% for i in ['digger','governance','wuhan','shui','standards','model','future'] %}<a href="#{{i}}">{{items[i].name}}</a>{% endfor %}</div>
 {% elif key=='research' %}
 <div class="archive-nav">{% for r in agenda %}<a href="#{{r.id}}">{{loop.index}}　{{r.topic}}</a>{% endfor %}</div>
 {% for r in agenda %}
 <article id="{{r.id}}" class="manifesto agendaitem"><div><span class="kicker">0{{loop.index}}　/　04</span><h2>{{r.topic}}</h2></div>
 <div><h3>{{r.q}}</h3><p>{{r.reason}}</p><p>{{r.how}}</p><div class="plan">{{r.plan}}</div>
 <div class="chips">{% for i in r.ids %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div>
-{{link(r.url,r.act)}}</div></article>{% endfor %}
+<div class="pair">{{link(r.url,r.act)}}{% for dest,description in {'agents':[('stories#access','普惠实践~AI access')],'evaluation':[('impact#standards','贡献者评估标准~Contributor standard'),('publications#opendigger','社区健康研究~Community health')],'learning':[('learn#computing','计算教育学课程~Graduate course'),('impact#programmes','教育课题~Educational research')],'observatory':[('impact#public','公共事务~Public work'),('stories#wuhan','公益协作~Civic action')]}[r.id] %}{{link(dest,t(description))}}{% endfor %}</div></div></article>{% endfor %}
 <section class="part" id="archive">{{bar('EVIDENCE',t('论文、数据与早期材料~Papers, data and earlier work'),'publications',T.publications)}}
 {{stack('ACM TOSEM · 2026',pubs.modelrank.title,'publications#modelrank')}}
 {{stack('ICSE · SEIP · 2024',pubs.leaderboard.title,'publications#leaderboard')}}
@@ -48,8 +71,9 @@
 <div class="manifesto"><h2>{{t('怎样衡量开源发展？~Measuring development')}}</h2><div><p>{{t('全球报告从发展目标、生态地图、影响力榜、技术全景和开放模型出发，归纳趋势与建议。中国报告追问这些变化落在哪些开发者、企业、基金会与产业场景中。两份报告的数据窗口和样本有差别，比较时应先核对统计范围。~The global report moves from development goals and ecosystems to rankings, technology and models. The China report examines the roles of developers, companies, foundations and industries. Check the observation periods and coverage before comparing figures.')}}</p><div class="pair">{{link(items.gosd.link,t('全球报告六章~Six global chapters'))}}{{link(gh+'/2026-COSD-Report/blob/main/report/v1.0/reading/06.md',t('中国报告主要洞察~China report findings'))}}</div></div></div>
 <div class="manifesto"><h2>{{t('模型开放与模型复用~Openness and reuse')}}</h2><div><p>{{t('模型开放分级检查技术材料和使用条件。ModelRank 从派生记录观察技术复用。一份材料更完整的模型是否更容易被改进？只有同时观察两个维度，才有可能回答这个问题。~Openness ratings check available materials and terms of use. ModelRank examines reuse through derivations. Studying both can help test whether more complete releases are easier to build on.')}}</p><div class="pair">{{link('lineage',T.lineage)}}{{link('publications#modelrank',t('论文与复现~Paper and replication'))}}</div></div></div></div>
 <section class="part" id="standards">{{bar('02',t('治理标准与产业实践~Standards and industry practice'))}}
-{{stack(t('团体标准 · 第 3 部分~Association standard · Part 3'),t('信息技术 开源治理 · 社区治理框架~Information technology · Open source governance framework for communities'),'https://www.ttbz.org.cn/StandardManage/Detail/101704/')}}
-{{stack(t('团体标准 · 第 5 部分~Association standard · Part 5'),t('信息技术 开源治理 · 开源贡献者评价模型~Information technology · Evaluation model for open source contributors'),'https://www.ttbz.org.cn/StandardManage/Detail/101699/')}}
+{{stack('T/CESA 1270',t('从企业到贡献者，查看五项开源治理团体标准~All five parts of the open source governance series'),'impact#standards')}}
+{{stack(t('团体标准 · 第 3 部分~Association standard · Part 3'),t('信息技术 开源治理 · 社区治理框架~Information technology · Open source governance framework for communities'),'https://www.ttbz.org.cn/Home/PdfFileStreamGet/c3QsMTAxNjk5')}}
+{{stack(t('团体标准 · 第 5 部分~Association standard · Part 5'),t('信息技术 开源治理 · 开源贡献者评估模型~Information technology · Evaluation model for open source contributors'),'https://www.ttbz.org.cn/Home/PdfFileStreamGet/c3QsMTAxNzA0')}}
 {{stack('OpenRank',t('在企业开源项目中跟踪社区贡献榜的应用~Studying a contribution leaderboard in industry'),'stories#impact')}}
 {{stack('OpenShare',t('生态伙伴 · 开发者贡献、成长与资源回馈~Ecosystem partner · Developer contributions, growth and support'),items.share.link)}}
 </section><section class="part">{{bar('03',t('历年资料与数据~Earlier work and data'))}}
@@ -59,10 +83,11 @@
 {{stack('2020',t('GitHub 2019 数字年报与分析材料~The 2019 GitHub report and analysis materials'),gh+'/github-analysis-report-2019')}}
 {{stack('OpenDigger',t('查看数据覆盖与更新状态~Check data coverage and freshness'),'https://open-digger.cn/data-status/')}}</section>
 {% elif key=='learn' %}
-{{bar('01',t('开放课程~Open courses'))}}{{cards('aios atom class')}}
-<section class="part">{{bar('02',t('开源通识读本~China’s Open Source Primer'),'https://www.x-lab.info/COSP-Book/',t('开源知识库~Open Source Atlas'))}}{{cards('lecture primer library')}}</section>
-<section class="part">{{bar('03',t('课堂之外~Beyond the classroom'))}}{{cards('future sound all')}}</section>
-<section class="part">{{bar('04',t('教学方法与学习记录~Teaching methods and learning records'))}}
+{% include 'education.html' %}
+<div id="open" class="part">{{bar('OPEN EDUCATION',t('自主学习与开放课程~Self-study and open courses'))}}</div>{{cards('aios atom class')}}
+<section class="part">{{bar('READING',t('开源通识读本~China’s Open Source Primer'),'https://www.x-lab.info/COSP-Book/',t('开源知识库~Open Source Atlas'))}}{{cards('lecture primer library')}}</section>
+<section class="part">{{bar('PUBLIC OUTREACH',t('课堂之外~Beyond the classroom'))}}{{cards('future sound all')}}</section>
+<section class="part">{{bar('PRACTICE',t('教学方法与学习记录~Teaching methods and learning records'))}}
 {{stack(t('课堂实践~Classroom practice'),t('个人实验 · 用 AI 从研究报告制作演讲、视频与传播材料~A personal experiment turning a research report into a talk and teaching video with AI'),'https://github.com/will-ww/llm-comparison-2026')}}
 {{stack('OpenRank',pubs.course.title,'publications#course')}}
 {{stack('OSS101',t('往期课程与学生作品~Past courses and student work'),items.oss.link)}}</section>
@@ -82,12 +107,17 @@
 {% elif key=='decade' %}
 <div class="pair intro">{{link('stories',T.stories)}}{{link('archive',T.archive)}}{{link('numbers',T.numbers)}}</div>
 <div class="archive-nav">{% for y,a,b,u,i in history %}<a href="#y{{y}}">{{y}}</a>{% endfor %}</div>
-{% for y,a,b,u,i in history %}<article class="milestone" id="y{{y}}"><span>{{y}}</span><div><h2>{{a}}</h2><p>{{b}}</p><div class="pair">{{link(u,t('投稿十周年~Send a memory') if y=='2027' else t('查阅原始记录~Source record'),'more','out')}}{% if y!='2027' %}{{link('atlas#'+i,t('延伸探索~Explore further'),'more','atlas')}}{% endif %}{% if y=='2024' %}{{link('https://www.ecnu.edu.cn/info/1094/68313.htm',t('开源评价学与研究中心~Evaluatology at ECNU'),'more','out')}}{% elif y=='2025' %}{{link('https://www.ecnu.edu.cn/info/1094/70562.htm',t('X-lab AI 开源社区~X-lab AI community'),'more','out')}}{% elif y=='2026' %}{{link('publications',t('年度成果选读~Selected work'))}}{% elif y=='2027' %}{{link('about#neo',t('迈向 Neo Lab~Towards a Neo Lab'))}}{% endif %}</div></div></article>{% endfor %}
+{% for y,a,b,u,i in history %}<article class="milestone" id="y{{y}}"><span>{{y}}</span><div><h2>{{a}}</h2><p>{{b}}</p><div class="pair">{{link(u,t('投稿十周年~Send a memory') if y=='2027' else t('查阅原始记录~Source record'),'more','out')}}{% if y!='2027' %}{{link('atlas#'+i,t('延伸探索~Explore further'),'more','atlas')}}{% endif %}{% if y=='2020' %}{{link('stories#wuhan',t('那次公益行动~Volunteer action'))}}{{link(gh+'/github-analysis-report-2019',t('年报分析~Annual analysis'))}}{% elif y=='2021' %}{{link('learn#governance',t('研究生开源课~Graduate course'))}}{% elif y=='2022' %}{{link('learn#reading',t('第一批开源译著~Early translations'))}}{% elif y=='2023' %}{{link('impact#standards',t('五项开源治理标准~Governance standards'))}}{{link('learn#community',t('开源之夏~OSPP'))}}{% elif y=='2024' %}{{link('learn#platform',t('水杉在线~ShuiShan Online'))}}{{link('https://www.ecnu.edu.cn/info/1094/68313.htm',t('开源评价学与研究中心~Evaluatology at ECNU'),'more','out')}}{% elif y=='2025' %}{{link('will#service',t('开源创新国际交流~International exchange'))}}{{link('https://www.ecnu.edu.cn/info/1094/70562.htm',t('X-lab AI 开源社区~X-lab AI community'),'more','out')}}{% elif y=='2026' %}{{link('publications',t('年度成果选读~Selected work'))}}{% elif y=='2027' %}{{link('about#neo',t('迈向 Neo Lab~Towards a Neo Lab'))}}{% endif %}</div></div></article>{% endfor %}
 <section class="part backglobe"><div>{{bar('X-LAB UNIVERSE',t('沿着项目继续探索~Explore the connections'))}}{{link('atlas',T.atlas)}}</div>{% include "orbit.html" %}</section>
 {% elif key=='stories' %}
-{% for id,title,q,body,ch,ref,refname in stories %}<article class="essay" id="{{id}}"><small>{{'%02d'|format(loop.index)}} / 10</small><div><h2>{{title}}</h2><h3>{{q}}</h3><p>{{body}}</p><div class="chips">{% for i in ch.split() %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div>{{link(ref,refname,'more','out')}}</div></article>{% endfor %}
+{% for id,title,q,body,ch,ref,refname in stories %}<article class="essay" id="{{id}}"><small>{{'%02d'|format(loop.index)}} / {{stories|length}}</small><div><h2>{{title}}</h2><h3>{{q}}</h3><p>{{body}}</p><div class="chips">{% for i in ch.split() %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div><div class="pair">{{link(ref,refname,'more','out')}}{% if id=='wuhan' %}{{link('people#wang-haoyue',t('参与者~Participants'))}}{{link('decade#y2020',t('回到 2020 年~Back to 2020'))}}{% elif id=='classroom' %}{{link('people#wang-jie',t('作者的经历~About the authors'))}}{{link('publications#leaderboard',t('对读企业研究~Compare the industry study'))}}{% endif %}</div></div></article>{% endfor %}
 {% elif key=='numbers' %}
-{% include "recent.html" %}
+<section>{{bar('BEYOND GITHUB',t('代码仓库之外~Beyond the repositories'))}}
+<div class="stats broad">
+{% for value,caption,page in [(courses|length,'本科与研究生课程~Courses','learn#courses'),(paths|length,'学生成长记录~Student profiles','people#paths'),(readings|length,'教材与译著条目~Teaching and translation entries','learn#reading'),(projects|length,'科研与合作课题~Research and industry studies','impact#industry')] %}
+<div><a href="{{url(page)}}"><strong>{{value}}</strong><span>{{t(caption)}} {{ic('out',14)}}</span></a></div>
+{% endfor %}</div><p class="note">{{t('按本站选录条目计数，包括王伟个人承担的教学、合作研究和团队作品。系列教材按一条计算，学生按姓名计数。这里的数字只描述本站选录范围。~Counts refer to the selections on this site, including Wei Wang’s teaching, collaborative research and work by the lab. A book series counts once, as does each student.')}}</p></section>
+<div class="part">{% include "recent.html" %}</div>
 {{miniStats()}}<p class="note">{{stats.years[0].year}}{{t(' 年至 ~ to ')}}{{stamp}}{{t(' · 统计公开发起记录。~ · Publicly visible openings only.')}}</p>
 <section class="part">{{bar('01',t('公开协作的年度变化~Annual participation'))}}
 <div class="filters" id="series">{% for k,title in [('accounts','发起账号~Authors'),('first','首次出现~First appearances'),('issues','议题~Issues'),('prs','合并请求~Pull requests')] %}<button data-series="{{k}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t(title)}}</button>{% endfor %}</div>
@@ -101,6 +131,13 @@
 {% elif key=='about' %}
 {% include "lab.html" %}
 {% elif key=='join' %}
+<section class="partner" id="team">{{bar('COLLABORATION',t('带一个真实问题来~Bring us a question'),'join#contact',t('联系实验室~Contact us'))}}
+<div class="triptych">
+{% for tag,name,text,to,act in [
+('PUBLIC','政府与公共机构~Public institutions','一项投入能否形成持续参与？说明地区、领域和希望观察的变化，一起确认哪些证据能帮助判断。~Which investments lead to sustained participation? Identify a location, field and outcome so we can discuss the evidence.','insights','报告与洞察~Explore reports'),
+('INDUSTRY','企业与开源社区~Industry and communities','从选型、社区治理或人才培养中的一道难题出发。先说问题和可公开的材料，再共同确定研究范围。~Describe a problem in adoption, governance or professional development. Start with public materials and agree on the scope together.','impact#industry','产业案例~Industry studies'),
+('UNIVERSITY','高校与青年研究者~Universities and students','选一门课、一个开放项目或一篇论文。欢迎带着复现实验、课堂实践或不同解释加入讨论。~Choose a course, project or paper. Bring a replication, teaching experience or alternative account to the discussion.','learn#courses','课程与实践~Courses') ] %}
+<article><span class="kicker">{{tag}}</span><h3>{{t(name)}}</h3><p>{{t(text)}}</p>{{link(to,t(act))}}</article>{% endfor %}</div></section>
 <div class="manifesto"><h2>{{t('共研一个前沿问题~Propose a study')}}</h2><div><p>{{t('欢迎对模型复用、人机协作、开放治理或 AI 教育有兴趣的同学、同行和社区伙伴。选一个具体问题，写下你看过的研究、已有材料、可能推翻原判断的证据和愿意完成的一步。~Students, researchers and community partners are welcome to work on model reuse, human–agent collaboration, governance or education. Describe one question, the related work, evidence that might change your mind and one step you can take.')}}</p><div class="pair">{{link('research',T.research)}}{{link('join#contact',t('联系研究团队~Contact the team'))}}</div></div></div>
 {% for label,title,detail,u,act in [
 ('01 · LEARN','加入学习与讨论~Learn and discuss','选择一篇论文，写下你的疑问或复现计划。在 OpenResearch 推荐论文，也可以先读一份往期分享。~Pick a paper and share a question or replication plan. Recommend a paper on OpenResearch or read an earlier discussion.',gh+'/open-research/issues/new/choose','推荐一篇论文~Recommend a paper'),
@@ -108,8 +145,8 @@
 ('03 · REVIEW','共同评审研究成果~Review our research','从《开源评价学》中挑选一处图表或论证，注明章节、证据和建议。欢迎勘误、案例与复现结果。~Choose a figure or argument in Open Source Evaluatology. Include the section, evidence and your suggestion.',gh+'/open-source-evaluatology/blob/main/CONTRIBUTING.md','参与公开评审~Review guide'),
 ('04 · COMMUNITY','提出新的共建想法~Propose a collaboration','在论坛说明你观察到的需求、想尝试的方法和希望获得的帮助。已有明确项目时，直接进入对应仓库。~Describe a need, an approach and the help you are looking for. Use the project repository for work with a specific team.','https://github.com/orgs/X-lab2017/discussions','进入社区论坛~Community forum'),
 ('05 · CONTACT','联系实验室~Contact the lab','学生交流、课题合作、成果引用或校友信息更新，请写信说明背景和来意。请避免在公开讨论区留下个人资料。~Email us about student opportunities, research, citations or alumni updates. Please keep personal details out of public discussions.','mailto:wwang@dase.ecnu.edu.cn','wwang@dase.ecnu.edu.cn')] %}
-<article class="manifesto" {% if loop.last %}id="contact"{% endif %}><div><span class="kicker">{{label}}</span><h2>{{t(title)}}</h2></div><div><p>{{t(detail)}}</p>{{link(u,t(act),'more','out')}}</div></article>{% endfor %}
+<article class="manifesto" id="{{label.split()[-1]|lower}}"><div><span class="kicker">{{label}}</span><h2>{{t(title)}}</h2></div><div><p>{{t(detail)}}</p>{{link(u,t(act),'more','out')}}</div></article>{% endfor %}
 {{link(gh+'/open-wonderland/blob/main/CoC.md',t('社区行为准则~Code of conduct'))}}
 {% else %}{{link('home',T.home,'btn primary')}}{% endif %}
-{% if key in ['people','about','projects','learn','research','insights','decade','stories'] %}<div class="part">{{banner()}}</div>{% endif %}
+{% if key in ['people','will','impact','about','projects','learn','research','insights','decade','stories'] %}<div class="part">{{banner()}}</div>{% endif %}
 </div>

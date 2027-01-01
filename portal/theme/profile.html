@@ -1,0 +1,34 @@
+<article class="leadership" id="position">
+<div><div class="kicker">WEI WANG　/　WILL</div>
+<h2>{{t('从一门课到一个开源社区~From a class to a community')}}</h2></div>
+<div class="personal">
+<blockquote>{{t('致力于成为连接国家战略、产业需求与高等教育的桥梁型领导者。~I aspire to be a leader who connects national priorities, the needs of industry and higher education.')}}</blockquote>
+<p>{{t('王伟是华东师范大学数据科学与工程学院教授、博士生导师，X-lab 开放实验室创始人。他参与筹建数据科学与大数据技术本科专业，牵头研发水杉在线，并担任学校全民数字素养与技能培训基地负责人。~Wei Wang is a professor and doctoral supervisor at East China Normal University’s School of Data Science and Engineering and the founder of X-lab. He helped establish the undergraduate programme in data science and big data technology, led the development of ShuiShan Online and heads the university’s digital literacy training centre.')}}</p>
+<p>{{t('他把教育、软件工程和开源治理放在一起研究。学生借助 AI 完成了一次作业，下一次能否独立判断？企业采用了开源技术，能否逐步参与维护？这些问题让他持续关注知识积累怎样转化为社会创新能力。~His work connects education, software engineering and open source governance. Can a student make an independent judgement after completing an assignment with AI? Can a company that adopts open source become a maintainer? Both questions concern how accumulated knowledge becomes a shared ability to innovate.')}}</p>
+<div class="pair">{{link('https://faculty.ecnu.edu.cn/_s37/ww2_11384/main.psp',t('学校主页~Faculty page'),'more','out')}}{{link('https://github.com/will-ww','GitHub','more','out')}}{{link('mailto:wwang@dase.ecnu.edu.cn','wwang@dase.ecnu.edu.cn','more','out')}}</div>
+</div></article>
+<section class="part" id="experience">{{bar('ACADEMIC APPOINTMENTS',t('教学与研究经历~Academic appointments'))}}
+{% for when,where,what in [
+('2019.06 —','华东师范大学~East China Normal University','数据科学与工程学院，研究员、教授。担任计算机科学教育教学部主任和全民数字素养与技能培训基地负责人，建设本科与研究生课程。~Researcher and professor, School of Data Science and Engineering. Leads the computer science teaching unit and the digital literacy training centre.'),
+('2009.08 — 2019.05','同济大学~Tongji University','计算机科学与技术系，讲师、副教授。其间赴美国佛罗里达大学和威斯康星大学麦迪逊分校访学。2017 年创立 X-lab。~Lecturer and associate professor in computer science. Visiting scholar at the University of Florida and the University of Wisconsin–Madison. Founded X-lab in 2017.') ] %}
+<div class="researchrow"><time>{{when}}</time><b>{{t(where)}}</b><p>{{t(what)}}</p></div>{% endfor %}
+<div class="pair section-end">{{link('learn#courses',t('五门课程~Five courses'))}}{{link('learn#reading',t('教材与译著~Books and translations'))}}{{link('impact#programmes',t('科研课题~Research projects'))}}</div></section>
+<section class="part">{{bar('RESEARCH',t('研究与实践~Research and practice'),'publications',T.publications)}}
+{% for title,body,path,label in [
+('开源评价与数字生态~Evaluation and digital ecosystems','从参与者的协作关系研究社区健康、贡献评价与开源供应链。与合作者探索 OpenRank、ModelRank 等网络评价方法，研究技术成果怎样在不同项目间传播。~He studies community health, contributions and supply chains through collaboration networks. Work with colleagues on OpenRank and ModelRank traces how technical work travels between projects.','research#evaluation','评价方法与模型复用~Evaluation and model reuse'),
+('AI 时代的教育~Education in the age of AI','将开源社区、课程与数字平台作为观察学习过程的场所，研究反馈、协作和智能体怎样影响学习者独立解决问题的能力。~He studies how feedback, collaboration and agents affect independent problem-solving in courses, communities and digital learning environments.','learn#platform','计算教育学与水杉在线~Computational education'),
+('战略与产业实践~Strategy and industry','参与开源治理系列标准、全球开源生态研究和开源创新国际交流，推动产业中的实际问题进入科研选题与课程建设。~Standards, studies of global open source and international exchange bring questions from industry into research and teaching.','impact#industry','合作课题~Industry projects') ] %}
+<article class="manifesto"><h2>{{t(title)}}</h2><div><p>{{t(body)}}</p>{{link(path,t(label))}}</div></article>{% endfor %}</section>
+<section class="part" id="service">{{bar('PROFESSIONAL SERVICE',t('学术与社会服务~Professional service'))}}
+<p class="intro">{{t('王伟个人的主要任职与服务经历，按 2026 年记录整理。~Selected professional roles held by Wei Wang, recorded in 2026.')}}</p>
+{% for area,org,role,source in service %}
+<div class="service-line"><h3>{{org}}</h3><p>{{role}}</p>{% if source %}{{link(source,t('公开记录~Record'),'more','out')}}{% endif %}</div>
+{% endfor %}</section>
+<section class="part">{{bar('SELECTED RECOGNITION',t('教学与团队荣誉选录~Selected recognition'))}}
+{% for year,who,title in [
+('2025','X-lab AI 开源社区~X-lab AI community','入选上海市 AI 开源奖励计划~Selected for Shanghai’s AI open source incentive programme'),
+('2024','OpenDigger','上海开源创新卓越成果特等奖~Shanghai open source innovation award, special prize'),
+('2023','教学团队~Teaching team','国家级教学成果二等奖，王伟为第三完成人~National Teaching Achievement Award, second prize. Wei Wang was the third listed contributor.'),
+('2023','课程建设~Course development','国家级一流本科课程，王伟担任课程负责人~National first-class undergraduate course led by Wei Wang')] %}
+<div class="researchrow"><time>{{year}}</time><b>{{t(who)}}</b><p>{{t(title)}}</p></div>{% endfor %}
+<div class="pair section-end">{{link('https://www.ecnu.edu.cn/info/1094/70562.htm',t('学校报道~University news'))}}{{link('people#paths',t('认识同学们~Meet the students'))}}</div></section>

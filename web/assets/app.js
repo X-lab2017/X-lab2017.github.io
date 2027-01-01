@@ -128,7 +128,7 @@ if($('#chart')){
  const net=window.LAB.nodes,chart=$('#chart'),pick=$('#pick'),panel=$('#detail');
  const svgNS='http://www.w3.org/2000/svg';
  function attrs(tag,obj){const x=document.createElementNS(svgNS,tag);for(let [k,v] of Object.entries(obj))x.setAttribute(k,v);return x}
- const short={lineage:tr('派生网络','Derivations'),gauge:'OpenGauge',atom:'AtomGit',library:tr('知识库','Library'),class:tr('交互课','LLM class'),sound:tr('乱弹声纹','Soundprint'),gosd:'GOSD',cosd:'COSD',lecture:tr('COSP 讲读','COSP Lectures'),primer:tr('COSP 研读','COSP Study'),future:tr('乱弹星图','Podcast'),annual:tr('年度报告','Annual report'),hours:tr('小时归档','GitHub archive'),paper:tr('ICSE 论文','ICSE paper'),tags:tr('标签库','Labels'),book:tr('开源评价学','Evaluatology'),standards:tr('治理标准','Standards'),mcp:'MCP',npm:'npm'};
+ const short={dase:'DaSE101',shui:tr('水杉在线','ShuiShan'),literacy:tr('数字素养','Literacy'),governance:tr('治理课程','Gov. course'),lineage:tr('派生网络','Derivations'),gauge:'OpenGauge',atom:'AtomGit',library:tr('知识库','Library'),class:tr('交互课','LLM class'),sound:tr('乱弹声纹','Soundprint'),gosd:'GOSD',cosd:'COSD',lecture:tr('COSP 讲读','COSP Lectures'),primer:tr('COSP 研读','COSP Study'),future:tr('乱弹星图','Podcast'),annual:tr('年度报告','Annual report'),hours:tr('小时归档','GitHub archive'),paper:tr('ICSE 论文','ICSE paper'),tags:tr('标签库','Labels'),book:tr('开源评价学','Evaluatology'),standards:tr('治理标准','Standards'),mcp:'MCP',npm:'npm'};
  const name=k=>short[k]||net[k].name;
  function render(){
   const hash=location.hash.slice(1),current=Object.hasOwn(net,hash)?hash:'model',obj=net[current];
@@ -138,9 +138,16 @@ if($('#chart')){
   for(let r of [195,285,391,462])svg.append(attrs('ellipse',{cx:500,cy:500,rx:r,ry:r,fill:'none',stroke:'var(--blue)','stroke-opacity':.18,'stroke-width':1.5,'stroke-dasharray':r===391?'0':'3 7'}));
   const center=made('strong','',name(current));chart.append(center);
   const head=made('div','cat'+obj.g);head.append(made('div','meta',obj.status));panel.append(head,made('h2','',obj.name),made('p','',obj.desc));
-  const links=made('div','pair');links.append(anchor(obj.link,'btn primary',tr('访问原站 ↗','Visit source ↗')));
+  const links=made('div','pair');links.append(anchor(obj.link,'btn primary',obj.link.startsWith('/')?tr('查看专题 →','Read more →'):tr('访问原站 ↗','Visit source ↗')));
   if(obj.repo&&obj.link!==obj.repo)links.append(anchor(obj.repo,'more',tr('项目仓库 ↗','Repository ↗')));
-  panel.append(links,made('h3','',tr('继续探索','Explore further')+' · '+obj.edges.length));
+  panel.append(links);
+  if(obj.related?.length){
+    const readings=made('div','atlas-refs');
+    readings.append(made('h3','',tr('相关人物与实践','People and practice')));
+    for(const [address,caption] of obj.related)readings.append(anchor(address,'',caption));
+    panel.append(readings);
+  }
+  panel.append(made('h3','',tr('继续探索','Explore further')+' · '+obj.edges.length));
   const neighbours=made('div','neighbours');panel.append(neighbours);
   const count=obj.edges.length;
   obj.edges.forEach(([i,label],k)=>{
@@ -161,4 +168,64 @@ if($('#chart')){
  pick.onchange=()=>location.hash=pick.value;$('#reset').onclick=()=>location.hash='model';
  window.addEventListener('hashchange',()=>{render();if(chart.getBoundingClientRect().bottom<180)chart.scrollIntoView({block:'center'})});render()
 }
+})();
+
+// One photograph at a time. Both originals remain available as links.
+(() => {
+  const album=document.querySelector('.print');
+  if (album) {
+    const tabs=[...album.querySelectorAll('[data-select]')];
+    const photos=[...album.querySelectorAll('[data-print]')];
+    function showPhoto(n,share=true) {
+      tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===n)));
+      photos.forEach((photo,i)=>photo.hidden=i!==n);
+      album.querySelector('[data-count]').textContent='0'+(n+1)+' / 02';
+      album.querySelector('[data-caption]').textContent=tabs[n].getAttribute('aria-label');
+      if(share){
+        const uri=new URL(location.href);
+        if(n===0)uri.searchParams.delete('photo');else uri.searchParams.set('photo',String(n+1));
+        history.replaceState(null,'',uri);
+        const langLink=document.querySelector('.language');
+        langLink.href=langLink.href.split(/[?#]/)[0]+uri.search+uri.hash;
+      }
+    }
+    if(new URLSearchParams(location.search).get('photo')==='2')showPhoto(1,false);
+    tabs.forEach((t,n)=>t.addEventListener('click',()=>showPhoto(n)));
+    album.addEventListener('keydown',e=>{
+      if(['ArrowRight','ArrowLeft'].includes(e.key)){
+        e.preventDefault();
+        const next=photos.findIndex(p=>p.hidden);
+        showPhoto(next); tabs[next].focus();
+      }
+    });
+    let start=null;
+    album.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+    album.addEventListener('touchend',e=>{
+      if(!start)return;
+      const end=e.changedTouches[0];
+      if(Math.abs(end.clientX-start.clientX)>58&&Math.abs(end.clientY-start.clientY)<36)showPhoto(photos.findIndex(p=>p.hidden));
+      start=null;
+    });
+  }
+  const rows=[...document.querySelectorAll('[data-cohort]')];
+  if(rows.length){
+    const filters=[...document.querySelectorAll('[data-level]')];
+    function filter(level){
+      if(!filters.some(f=>f.dataset.level===level))level='all';
+      filters.forEach(f=>f.setAttribute('aria-pressed',String(level===f.dataset.level)));
+      rows.forEach(r=>r.hidden=level!=='all' && r.dataset.cohort!==level);
+      document.querySelector('[data-total]').textContent=rows.filter(r=>!r.hidden).length;
+    }
+    const requested=()=>filter(rows.some(r=>'#'+r.id===location.hash)?'all':new URLSearchParams(location.search).get('level'));
+    filters.forEach(f=>f.addEventListener('click',()=>{
+      filter(f.dataset.level);
+      const uri=new URL(location.href);
+      uri.hash='paths';
+      if(f.dataset.level==='all')uri.searchParams.delete('level');else uri.searchParams.set('level',f.dataset.level);
+      history.replaceState(null,'',uri);
+      const langLink=document.querySelector('.language');
+      langLink.href=langLink.href.split(/[?#]/)[0]+uri.search+uri.hash;
+    }));
+    requested();window.addEventListener('hashchange',requested);
+  }
 })();

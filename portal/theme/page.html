@@ -2,7 +2,7 @@
 {% macro logo() %}<a class="logo" href="{{url('home')}}" aria-label="X-lab AI"><img class="light" src="{{asset('Horizontal_ColorLight.svg')}}" width="111" height="48" alt="X-lab AI"><img class="dark" src="{{asset('Horizontal_ColorDark.svg')}}" width="111" height="48" alt="X-lab AI"></a>{% endmacro %}
 {% macro link(to,name,cl="more",ico="right") %}<a href="{{target(to)}}" class="{{cl}}">{{name}} {{ic(ico,17)}}</a>{% endmacro %}
 {% macro bar(k,title,go='',gt='') %}<div class="sectionT"><div><div class="kicker">{{k}}</div><h2>{{title}}</h2></div>{% if go %}{{link(go,gt)}}{% endif %}</div>{% endmacro %}
-{% macro smallcard(i) %}{% set o=items[i] %}<article class="resource cat{{o.g}}" data-g="{{o.g}}" id="item-{{i}}"><div class="meta">{{o.status}}</div><h3><a href="{{o.link}}">{{o.name}} {{ic('out',17)}}</a></h3><p>{{o.desc}}</p><div class="rfoot">{{link('atlas#'+i,t('关联探索~Connections'),'more','atlas')}}{% if o.repo and o.repo!=o.link %}<a class="sub" href="{{o.repo}}">{{ic('github',15)}} GitHub</a>{% endif %}</div></article>{% endmacro %}
+{% macro smallcard(i) %}{% set o=items[i] %}<article class="resource cat{{o.g}}" data-g="{{o.g}}" id="item-{{i}}"><div class="meta">{{o.status}}</div><h3><a href="{{o.link}}">{{o.name}} {{ic('right' if o.link.startswith('/') else 'out',17)}}</a></h3><p>{{o.desc}}</p><div class="rfoot">{{link('atlas#'+i,t('关联探索~Connections'),'more','atlas')}}{% if o.repo and o.repo!=o.link %}<a class="sub" href="{{o.repo}}">{{ic('github',15)}} GitHub</a>{% endif %}</div></article>{% endmacro %}
 {% macro cards(ids) %}<div class="cards">{% for i in ids.split() %}{{smallcard(i)}}{% endfor %}</div>{% endmacro %}
 {% macro miniStats() %}<div class="stats">{% for value,label in [(stats.accounts,'发起账号~Distinct authors'),(stats.issues,'公开议题~Issues opened'),(stats.prs,'合并请求~Pull requests opened'),(stats.multi,'跨仓库发起账号~Multi-repo authors')] %}<div><strong>{{value|comma}}</strong><span>{{t(label)}}</span></div>{% endfor %}</div>{% endmacro %}
 {% macro banner() %}<div class="joinbox"><div><span class="kicker">OPEN COLLABORATION</span><h2>{{t('与我们一起研究开放创新~Study open innovation with us')}}</h2></div>{{link('join',T.join,'btn bright')}}</div>{% endmacro %}
@@ -10,23 +10,27 @@
 {% from 'figures.html' import plate, ornament with context %}
 <!doctype html><html lang="{{'en' if en else 'zh-CN'}}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{% set heading=(t('开源如何改变人类创新的方式？~How does open source change the way we innovate?') if key=='home' else T[key]) %}
+{% set heading=(t('开源，把我们连接在一起~Open source brings us together') if key=='home' else T[key]) %}
 <title>{{'X-lab AI · '+t('开放实验室~Open Laboratory')+' | '+heading if key=='home' else heading+' | X-lab AI'}}</title>
-<meta name="description" content="{{heading}} · {{t('X-lab AI 开放实验室，始于 2017 年。研究智能体与人的协作、开源评价学、全球开源生态与 AI 普惠教育。~X-lab AI studies human–agent collaboration, open source evaluation, global ecosystems and education for all.')}}">
+<meta name="description" content="{{heading}} · {{t('X-lab AI 开放实验室，始于 2017 年。以开源连接国家战略、产业需求与高等教育。探索 AI 时代的开放创新、人才培养与协作治理。~An interdisciplinary research lab connecting national priorities, industry and higher education through open source since 2017.')}}">
 {% if key!='404' %}<link rel="canonical" href="{{home+url(key)}}"><link rel="alternate" hreflang="zh-CN" href="{{home+url(key,en)}}"><link rel="alternate" hreflang="en" href="{{home+url(key,not en)}}">{% endif %}
 {% if key=='home' %}<script type="application/ld+json">{{{'@context':'https://schema.org','@type':'ResearchOrganization','name':'X-lab AI','alternateName':'X-lab 开放实验室','url':home+'/','foundingDate':'2017','founder':{'@type':'Person','name':'Wei Wang','alternateName':'王伟','url':'https://faculty.ecnu.edu.cn/_s37/ww2_11384/main.psp'},'sameAs':[gh]}|tojson}}</script>{% endif %}
-<meta property="og:title" content="X-lab AI · {{heading}}"><meta property="og:type" content="website"><meta property="og:image" content="https://www.x-lab.info/xlab-ai-brand/assets/film-poster.png">
+<meta property="og:title" content="X-lab AI · {{heading}}"><meta property="og:type" content="website"><meta property="og:image" content="{{home}}/assets/campus-flowers.webp">
 <link rel="icon" href="{{asset('Favicon_ColorLight.svg')}}" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('xlab-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 <link rel="stylesheet" href="{{asset('design.css')}}">
 <link rel="stylesheet" href="{{asset('research.css')}}">
+<link rel="stylesheet" href="{{asset('decade.css')}}">
+{% if key=='home' %}<script defer src="{{asset('threads.js')}}"></script>{% endif %}
 <script defer src="{{asset('index-'+lang+'.js')}}"></script><script defer src="{{asset('app.js')}}"></script>
 {% if key in ['home','lineage'] %}<script defer src="{{asset('lineage-data.js')}}"></script><script defer src="{{asset('lineage.js')}}"></script>{% endif %}
 {% if key=='decade' %}<script defer src="{{asset('universe.js')}}"></script>{% endif %}
 </head><body data-page="{{key}}" data-root="{{url('home')}}">
 <a class="skip" href="#main">{{t('跳转到正文~Skip to main content')}}</a>
-<header class="top"><div class="wrap head">{{logo()}}
-<nav id="nav" aria-label="{{t('主导航~Main navigation')}}">{% for k in ['home','research','publications','projects','learn','people','about'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% endif %}>{{T[k]}}</a>{% endfor %}
+<header class="top"><div class="wrap head">{% if key=='home' %}<a class="logo" href="{{url('home')}}" aria-label="X-lab AI"><img src="{{asset('Horizontal_ColorDark.svg')}}" width="111" height="48" alt="X-lab AI"></a>{% else %}{{logo()}}{% endif %}
+<nav id="nav" aria-label="{{t('主导航~Main navigation')}}"><a class="navmobile" href="{{url('home')}}">{{T.home}}</a>
+{% for k in ['research','publications','projects','learn','impact','people','about'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=={'will':'people','insights':'publications','atlas':'projects','lineage':'research','news':'about','decade':'about','archive':'projects','stories':'about','numbers':'about'}.get(key) %}aria-current="true"{% endif %}>{{T[k]}}</a>{% endfor %}
+<a class="navmobile" href="{{url('decade')}}">{{T.decade}}</a><a class="navmobile" href="{{url('insights')}}">{{T.insights}}</a>
 <a class="navmobile" href="{{url('join')}}">{{T.join}}</a><a class="navmobile" href="{{gh}}">GitHub {{ic('out',15)}}</a></nav>
 <div class="tools">
 <button class="icon" id="ask" title="{{t('搜索与问答~Search and answers')}} ( / )" aria-label="{{t('搜索与问答~Search and answers')}}">{{ic('find')}}</button>
@@ -40,9 +44,9 @@
 {% if key=='home' %}{% include "home.html" %}{% else %}{% include "section.html" %}{% endif %}
 </main>
 <footer><div class="wrap"><div class="foot-grid"><div>{{logo()}}<p>{{t('用开源的方法研究开源，透过开源观察人类创新。~We study open source in the open to understand how people innovate.')}}</p><a class="sub" href="mailto:wwang@dase.ecnu.edu.cn">wwang@dase.ecnu.edu.cn</a></div>
-{% for h,ls in [('探索~Explore','research publications projects insights learn'),('实验室~Laboratory','about people news decade archive'),('参与~Participate','lineage atlas stories numbers join')] %}<div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}</div>{% endfor %}</div>
+{% for h,ls in [('研究与实践~Work','research publications projects insights learn impact'),('实验室~Laboratory','about people will news decade archive'),('参与和探索~Explore','lineage atlas stories numbers join')] %}<div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}</div>{% endfor %}</div>
 <div class="end"><span>© 2017–{{copyright_year}} X-lab {{t('开放实验室~Open Laboratory')}}</span><div><a href="https://www.x-lab.info/xlab-ai-brand/">{{t('品牌资源~Brand')}}</a><a href="{{gh}}/X-lab2017.github.io/tree/main">{{t('网站源码~Source')}}</a><a href="{{gh}}">GitHub {{ic('out',13)}}</a></div></div></div></footer>
 <dialog id="searchbox" aria-labelledby="searchtitle"><div class="dlghead"><strong id="searchtitle">Ask X-lab</strong><button type="button" class="icon" data-close aria-label="{{t('关闭~Close')}}">{{ic('close')}}</button></div>
-<label class="searchline">{{ic('find',22)}}<input id="query" autocomplete="off" type="search" placeholder="{{t('搜索项目、成员或输入一个问题~Search or ask a question')}}" aria-label="{{t('查找实验室内容~Find lab content')}}"></label>
+<label class="searchline">{{ic('find',22)}}<input id="query" autocomplete="off" type="search" placeholder="{{t('搜索课程、人物、项目或提问~Search or ask a question')}}" aria-label="{{t('查找实验室内容~Find lab content')}}"></label>
 <p id="queryinfo" aria-live="polite"></p><div id="results"></div></dialog>
 </body></html>

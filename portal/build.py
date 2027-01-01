@@ -6,11 +6,11 @@ ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
 GH="https://github.com/X-lab2017"
 PAGES={
- 'home':'首页~Home','research':'研究议程~Research','publications':'学术成果~Publications','projects':'开放项目~Projects','insights':'报告与洞察~Insights',
- 'learn':'教育与传播~Education','people':'研究团队~People','about':'关于我们~About','join':'参与合作~Join us',
+ 'home':'首页~Home','research':'前沿研究~Research','publications':'学术成果~Publications','projects':'开放项目~Projects','insights':'报告与洞察~Insights',
+ 'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'社会服务~Engagement','about':'关于我们~About','join':'参与合作~Join us',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
  'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'创新星图~Innovation atlas',
- 'numbers':'数说 X-lab~X-lab in numbers','stories':'从想法到影响~From idea to impact','404':'页面未找到~Page not found'}
+ 'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','404':'页面未找到~Page not found'}
 GROUPS=['开放数据~Open data','科学研究~Research','工具与平台~Tools','报告与标准~Reports & standards','教育与知识~Education','社会与未来~Society']
 LEGACY={'Home':'home','Home/about':'about','Home/news/news':'news','Home/events/events':'news','Achievements/achievements':'stories','Achievements/industrial_impact/industrial_impact':'stories','Achievements/publications/publications':'research','Members/members':'people','Project&Governance/projects/projects':'projects','Project&Governance/governance/standards':'insights#standards','Project&Governance/projects/opendigger README':'atlas#digger','Project&Governance/projects/hypercrx README':'atlas#crx'}
 def rows(name):
@@ -70,6 +70,19 @@ def build(dest):
         guided=items('answers'); stories=items('stories');activity=items('activities')
         agenda=[dict(id=i,topic=s,q=q,reason=why,how=how,plan=plan,ids=ch.split(),url=link,act=act) for i,s,q,why,how,plan,ch,link,act in items('agenda')]
         pubs={i:dict(id=i,kind=k,year=year,journal=j,title=title,authors=names,summary=ab,url=first,second=second,label=label) for i,k,year,j,title,names,ab,first,second,label in items('publications')}
+        courses=items('courses')
+        paths=items('paths')
+        readings=items('readings')
+        projects=items('projects')
+        service=items('service')
+        levels={id:t(label) for id,label in [('ug','本科~Undergraduate'),('grad','研究生~Graduate'),('msc','硕士~Master’s'),('phd','博士~PhD'),('eng','工程博士~Engineering doctorate')]}
+        assert len({c[0] for c in courses})==len(courses) and len({s[0] for s in paths})==len(paths)
+        assert all(c[1] in levels for c in courses) and all(c[2] in levels for c in paths)
+        for ids,reference,label in items('connections'):
+            for node in ids.split():
+                data[node].setdefault('related',[]).append([url(reference),label])
+        for node in data.values():
+            node.setdefault('related',[])
         labels={k:t(v) for k,v in [('book','著作~Books'),('report','报告~Reports'),('paper','论文~Papers')]}
         current=[node['id'] for node in data.values() if node['scope']=='current']
         archive=[i for i in data if i not in current]
@@ -77,7 +90,7 @@ def build(dest):
             return key if key.startswith(('https://','mailto:')) else url(key)
         def local(a):
             return '/assets/'+a+'?v='+ver
-        args=dict(copyright_year=snapshot['asof'][:4],url=url,t=t,lang=lang,en=en,T=titles,home=HOST,gh=GH,groups=groups,items=data,history=history,news=news,stats=stats,stamp=t(stamp),
+        args=dict(copyright_year=history[-1][0],courses=courses,paths=paths,levels=levels,readings=readings,projects=projects,service=service,url=url,t=t,lang=lang,en=en,T=titles,home=HOST,gh=GH,groups=groups,items=data,history=history,news=news,stats=stats,stamp=t(stamp),
                   hubs=figure['hubs'],pubs=pubs,agenda=agenda,labels=labels,current=current,archive=archive,repo_info=by_name,inventory=inventory,cohorts=cohorts,independent=independent,
                   roster=people,activity=activity,stories=stories,version=ver,asset=local,target=target,links=items('links'))
         index=[]
@@ -85,10 +98,27 @@ def build(dest):
             index.append([name,desc,target(to),kind,extra])
         for title,answer,to,keywords in guided: index_item(title,answer,to,t('常见问题~Guide'),keywords)
         index_item(t('王伟 · 实验室创始人~Wei Wang · Founder'),t('华东师范大学教授，研究开源评价、数字教育与开放创新。~Professor at East China Normal University. Open source evaluation, education and open innovation.'),'people#will',titles['people'],'Will 王伟 Wei Wang 教授')
+        for id,level,title,question,desc,href,cta in courses:
+            index_item(title,question,'learn#'+id,levels[level]+' · '+titles['learn'],desc+' '+cta)
+        for id,year,level,name,desc,ref in paths:
+            index_item(name,desc,'people#'+id,year+' · '+levels[level],id.replace('-',' ')+' '+t('同学 成长 级~Student cohort'))
+        for year,category,title,credit,publisher in readings:
+            index_item(title,credit,'learn#reading',year+' · '+publisher,t('教材 译著~Books translations'))
+        for area,period,org,topic in projects:
+            index_item(org,topic,'impact#'+('industry' if area=='industry' else 'programmes'),period,t('合作 课题~Research projects'))
+        for area,org,role,ref in service:
+            index_item(org,role,'will#service',titles['will'],titles['impact']+' '+area)
+        index_item(t('五项开源治理标准~Five open source governance standards'),'T/CESA 1270 · 2023','impact#standards',titles['impact'],'标准 贡献者 企业治理 社区 governance standards')
+        index_item(t('毕业季合影~Graduation photos'),t('两张合影与同学的故事。~Two photographs and the stories of our students.'),'people#photo',titles['people'],'合照 校园 毕业照 group photo')
         for p in pubs.values(): index_item(p['title'],p['summary'],'publications#'+p['id'],p['year']+' · '+labels[p['kind']],p['authors']+' '+p['journal'])
         for item in agenda: index_item(item['topic'],item['q'],'research#'+item['id'],titles['research'],item['how'])
-        for key in list(titles)[1:-1]: index_item(titles[key],t('进入实验室栏目~Browse this section'),key,t('栏目~Section'),PAGES[key])
-        for node in data.values(): index_item(node['name'],node['desc'],'atlas#'+node['id'],groups[node['g']],node['status']+' '+node['id']+' '+node['repo'])
+        for key in list(titles)[1:-1]:
+            descriptor=t('学术简介、教学经历与社会服务~Research, teaching and professional service') if key=='will' else t('进入实验室栏目~Browse this section')
+            index_item(titles[key],descriptor,key,t('栏目~Section'),PAGES[key])
+        for node in data.values():
+            # Local topics have their own reading pages. External sources open in the atlas.
+            address=node['link'] if node['link'].startswith('/') else url('atlas#'+node['id'])
+            index.append([node['name'],node['desc'],address,groups[node['g']],node['status']+' '+node['id']+' '+node['repo']])
         for year,title,desc,link,key in history: index_item(title,desc,'decade#y'+year,year)
         for ident,title,question,body,chain,ref,refname in stories: index_item(title,question,'stories#'+ident,titles['stories'],body)
         for name,project,source in activity: index_item(name,project,source,t('交流档案~Seminar archive'))
