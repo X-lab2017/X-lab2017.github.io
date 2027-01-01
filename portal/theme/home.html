@@ -57,7 +57,7 @@
 
 <div class="wrap paperblock">{{bar('OPEN INFRASTRUCTURE',t('研究工具与学习资源~Tools for research and learning'),'projects',T.projects)}}
 <div class="labgrid">{% for i in ['digger','dipper','shui'] %}{{smallcard(i)}}{% endfor %}</div>
-<div class="pair">{{link('atlas',T.atlas,'more','atlas')}}{{link('numbers',T.numbers)}}{{link('insights',T.insights)}}{{link(items.library.link,items.library.name)}}{{link(items.all.link,t('AI 普惠宣言~AI for All manifesto'),'more','out')}}</div></div>
+<div class="pair">{{link('atlas',T.atlas,'more','atlas')}}{{link('numbers',T.numbers)}}{{link('insights',T.insights)}}<a class="more" id="item-library" href="{{items.library.link}}">{{items.library.name}} {{ic('out',17)}}</a>{{link(items.all.link,t('AI 普惠宣言~AI for All manifesto'),'more','out')}}</div></div>
 <section class="wash"><div class="wrap paperblock dates">{{bar('LAB NOTES',T.news,'news',t('更多动态~All news'))}}
 {% for date,name,i in news[:4] %}{{stack(date,name,items[i].link)}}{% endfor %}</div></section>
 

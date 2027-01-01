@@ -42,6 +42,10 @@
 {% elif key=='archive' %}
 {{bar('01 · PROJECT ARCHIVE',t('早期工作与研究材料~Earlier work and materials'),'decade',T.decade)}}
 <div class="cards">{% for i in archive %}{{smallcard(i)}}{% endfor %}</div>
+<div class="pair section-end" id="item-standards">
+{{link('impact#standards',t('五项开源治理标准~Governance standards'))}}
+{{link('insights#standards',t('标准与产业实践~Standards in practice'))}}
+</div>
 <section class="part">{{bar('02 · OPEN SEMINARS',t('研究组会与交流记录~Seminar archive'))}}
 {% for s,n in [('2025-Spring','2025 · 春季'),('2024-Autumn','2024 · 秋季'),('2024-Spring','2024 · 春季')] %}{{stack('OpenARS',s if en else n,gh+'/open-research/blob/main/OpenARS-'+s+'.md')}}{% endfor %}
 {{stack('2021 — 2024',t('开源研究分享组会~Research seminars'),gh+'/open-research/tree/main/agenda')}}

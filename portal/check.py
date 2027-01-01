@@ -53,6 +53,9 @@ def validate():
         data=json.loads(text.removeprefix('window.LAB=').strip().removesuffix(';'))
         indexes[lang]=data['nodes']
         home=SITE/('en' if lang=='en' else '')/'index.html'
+        # Public bookmarks for resources moved out of these former card collections.
+        assert 'item-library' in pages[home].ids
+        assert 'item-standards' in pages[home.parent/'archive'/'index.html'].ids
         pages[home].urls.extend(item[2] for item in data['index'])
         for key,node in data['nodes'].items():
             pages[home].urls.append(node['link'])
