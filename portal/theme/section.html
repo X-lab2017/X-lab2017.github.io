@@ -14,8 +14,8 @@
 <section class="pagehero tone-{{tone}}"><div class="wrap"><div>
 <h1>{{(t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{description}}</p></div>
 {% if key=='people' %}
-<figure class="pixel-class"><a href="#photo"><img width="1536" height="1024" src="{{asset('neo-campus.webp')}}" alt="{{t('两张毕业合影的像素艺术合成，查看校园原照~Pixel art inspired by two graduation photographs. View the originals.')}}"></a>
-<figcaption>{{t('AI 像素合影 · 取材于两张毕业照~AI pixel art based on two graduation photographs')}} <a href="#photo">{{t('查看原照~Originals')}} {{ic('right',14)}}</a></figcaption></figure>
+<figure class="pixel-class"><a href="#photo"><img width="1536" height="1024" src="{{asset('neo-campus.webp')}}" alt="{{t('上海校园星空下的师生像素合影，查看毕业原照~A pixel-art portrait of the lab under the Shanghai night sky. View the graduation photos.')}}"></a>
+<figcaption>{{t('AI 像素合影 · 取材于多张师生照片~AI pixel art inspired by photos of the lab')}} <a href="#photo">{{t('毕业原照~Graduation photos')}} {{ic('right',14)}}</a></figcaption></figure>
 {% elif key!='atlas' %}<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="{{asset('margin-'+tone|string+'.svg')}}"></div>{% endif %}
 </div></section>
 {% if key in navs %}<div class="guidebar"><div class="wrap">{% for dest,tag in navs[key] %}<a href="{{url(dest)}}">{{t(tag)}}</a>{% endfor %}</div></div>{% endif %}
