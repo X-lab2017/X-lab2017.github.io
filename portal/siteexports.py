@@ -14,7 +14,7 @@ TOPICS = {
     'projects': '项目与历史档案~Projects and archives',
     'courses': '本科与研究生课程~University courses',
     'impact': '全球影响力案例~Impact case notes',
-    'news': '实验室动态~News',
+    'news': '新闻与活动~News & Events',
 }
 PAGES_FOR = dict(themes='home', publications='publications', research='research', projects='projects', courses='learn', impact='impact', news='news')
 
@@ -115,10 +115,7 @@ def records(ctx):
         out['courses'].append(dict(id=key, title=title, level=ctx['levels'][level], question=question,
             description=summary, status='selected_teaching_materials', source_url=address(ref),
             source_label=label, cite_url=address('learn#'+key)))
-    for date,name,source in ctx['news']:
-        slug=date+'-'+hashlib.sha256(address(source).replace('/en/','/').encode()).hexdigest()[:10]
-        out['news'].append(dict(id=slug, date=date, title=name, source_url=address(source),
-                                cite_url=address('news#news-'+slug)))
+    out['news'] = ctx['news']
     out['impact'] = ctx['impact_cases']
     return out
 
@@ -150,6 +147,14 @@ def metadata(key, ctx, description, data):
         main.update({'@type':'WebPage','mainEntity':{'@type':'CreativeWork','name':'OpenDigger 2.0',
                      'creativeWorkStatus':'Research proposal','url':uri,'inLanguage':main['inLanguage'],
                      'description':description}})
+    elif key=='news':
+        main.update({'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':[
+            {'@type':'ListItem','position':i,'item':{'@type':'CreativeWork','name':item['title'],
+             'url':item['cite_url'],'datePublished':item['published'],'inLanguage':main['inLanguage']}}
+            for i,item in enumerate(data['news'],1)]}})
+    elif key=='numbers':
+        main.update({'@type':'CollectionPage','mainEntity':{'@type':'Dataset','name':main['name'],
+                     'description':description, 'url':host+'/data/'+lang+'/numbers.json'}})
     elif key=='people':
         main.update({'@type':'CollectionPage','about':{'@id':orgid}})
     elif key=='neo-lab':
@@ -280,11 +285,12 @@ def write_feeds(dest, host, editions, put):
         root = 'zh/' if zh else 'en/'
         pages, records = edition['pages'], edition['records']
         links = {'pages':pages, 'collections':{},'full_text':host+'/'+root+'llms-full.txt'}
+        links['numbers']=host+f'/data/{lang}/numbers.json'
         feed['editions'][lang]=links
         for name,entries in records.items():
             loc=f'data/{lang}/{name}.json'
             entry={'url':host+'/'+loc,'count':len(entries),'page':pages[PAGES_FOR[name]]['url']}
-            if name=='impact': entry['feed_url']=host+f'/data/{lang}/impact.atom'
+            if name in ('impact','news'): entry['feed_url']=host+f'/data/{lang}/{name}.atom'
             links['collections'][name]=entry
             dump(loc,dict(version=1,language=lang,collection=name,**entry,records=entries))
         put(dest/root/'llms-full.txt','\n---\n\n'.join(edition['texts']))
@@ -298,6 +304,8 @@ def write_feeds(dest, host, editions, put):
         f'- [Themes]({host}/data/en/themes.json) / [研究主题]({host}/data/zh/themes.json). Follow record_ids by collection. Each record may appear under several themes. Count distinct IDs within each collection. OpenDigger 2.0 describes proposed research.',
         f'- [Publications in English]({host}/data/en/publications.json) / [中文]({host}/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.',
         f'- [Impact in English]({host}/data/en/impact.json) / [中文]({host}/data/zh/impact.json). Cite each dated observation with its limit and original sources. Records are cases, not a count of adopters.',
+        f'- [News]({host}/data/en/news.json) / [新闻与活动]({host}/data/zh/news.json) · [Atom EN]({host}/data/en/news.atom) / [Atom 中文]({host}/data/zh/news.atom). Keep event date and publication date distinct.',
+        f'- [Numbers]({host}/data/en/numbers.json) / [数说 X-lab]({host}/data/zh/numbers.json). Each series has its own cutoff and scope. Null traffic means unavailable. Never infer visitors from mapped activities.',
         f'- [Bibliography]({host}/data/en/papers.bib): BibTeX for papers only. Review drafts and research agendas are listed separately.',
         f'- [引用说明]({host}/agents/index.md): 论文、报告和数据样本的引用边界。',
         f'- [Citation guide]({host}/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.']

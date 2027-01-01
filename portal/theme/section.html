@@ -5,7 +5,6 @@
 'about':[('neo-lab','十周年宣言~Declaration'),('decade','十年历程~Our decade'),('stories','实验室故事~Stories'),('news','实验室动态~News'),('numbers','数说 X-lab~In numbers'),('archive','档案~Archives')],
 'projects':[('atlas','主题索引~Topic index'),('numbers','数说 X-lab~In numbers'),('archive','早期项目~Archives')],
 'publications':[('insights','报告与洞察~Reports'),('learn#reading','教材与译著~Textbooks'),('impact#standards','治理标准~Standards'),('archive','研究档案~Archives')],
-'numbers':[('learn','人才培养~Education'),('impact','全球影响力~Impact'),('people','师生与校友~People')],
 'stories':[('stories#wuhan','公益协作~Civic action'),('stories#classroom','开源课堂~Classroom'),('stories#impact','贡献评价~Evaluation'),('stories#geneva','国际交流~International exchange'),('decade','十年历程~Timeline')],
 'join':[('join#international','国际合作~International research'),('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
 'archive':[('decade','十年历程~Timeline'),('stories','实验室故事~Stories'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')]
@@ -26,7 +25,7 @@
 <div class="filters" aria-label="{{t('按类型筛选~Filter by area')}}"><button data-filter="all" aria-pressed="true">{{t('全部~All')}} · {{current|length}}</button>{% for g in groups %}<button data-filter="{{loop.index0}}" aria-pressed="false">{{g}}</button>{% endfor %}</div>
 <div class="cards" id="catalog">{% for i in current %}{{smallcard(i)}}{% endfor %}</div>
 <p class="note">{{t('目录按当前研究议程选录实验室、合作者与生态伙伴的工作。版本、许可与维护状态以各原站为准。~This directory includes lab projects, collaborations and ecosystem partners. See each project for ownership, licensing and releases.')}}</p>
-<div class="pair endlinks">{{link('archive',t('早期项目与资料~Project archives'))}}{{link('numbers',t('查看仓库创建与更新记录~Repository activity'))}}</div>
+<div class="pair endlinks">{{link('archive',t('早期项目与资料~Project archives'))}}{{link('numbers#participation',t('查看仓库创建与更新记录~Repository activity'))}}</div>
 {% elif key=='atlas' %}
 {% from 'map.html' import atlas with context %}
 <div class="atlas-intro"><div>
@@ -117,8 +116,6 @@
 {{stack(t('课堂实践~Classroom practice'),t('个人实验 · 用 AI 从研究报告制作演讲、视频与传播材料~A personal experiment turning a research report into a talk and teaching video with AI'),'https://github.com/will-ww/llm-comparison-2026')}}
 {{stack('OpenRank',pubs.course.title,'publications#course')}}
 {{stack('OSS101',t('往期课程与学生作品~Past courses and student work'),items.oss.link)}}</section>
-{% elif key=='news' %}
-{% for item in news_records %}{{stack(item.date,item.title,news[loop.index0][2],'news-'+item.id)}}{% endfor %}
 <section class="part">{{bar('SEMINARS',t('历年组会~Seminar records'))}}
 {% for s,n in [('2025-Spring','2025 · 春季'),('2024-Autumn','2024 · 秋季'),('2024-Spring','2024 · 春季')] %}{{stack('OpenARS',s if en else n,gh+'/open-research/blob/main/OpenARS-'+s+'.md')}}{% endfor %}
 {{stack('2021 — 2024',t('开源研究分享组会~Research seminar archives'),gh+'/open-research/tree/main/agenda')}}</section>
@@ -137,26 +134,6 @@
 <div id="universe" class="by-topic"><a id="globe" href="{{url('atlas')}}">{{T.atlas}}</a><a id="motion" href="{{url('neo-lab')}}">{{T['neo-lab']}}</a></div>
 {% elif key=='stories' %}
 {% for id,title,q,body,ch,ref,refname in stories %}<article class="essay" id="{{id}}"><small>{{'%02d'|format(loop.index)}} / {{stories|length}}</small><div><h2>{{title}}</h2><h3>{{q}}</h3><p>{{body}}</p>{{direction_links(tags.stories[id])}}<div class="chips">{% for i in ch.split() %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div><div class="pair">{{link(ref,refname,'more','out')}}{% if id=='voices' %}{{link(items.future.link+'listen.html',t('带着问题找节目~Find a passage by question'),'more','out')}}{% elif id=='wuhan' %}{{link('people#wang-haoyue',t('参与者~Participants'))}}{{link('decade#y2020',t('回到 2020 年~Back to 2020'))}}{% elif id=='classroom' %}{{link('people#wang-jie',t('作者的经历~About the authors'))}}{{link('publications#leaderboard',t('对读企业研究~Compare the industry study'))}}{% endif %}</div></div></article>{% endfor %}
-{% elif key=='numbers' %}
-<section>{{bar('BEYOND GITHUB',t('代码仓库之外~Beyond the repositories'))}}
-<div class="stats broad">
-{% for value,caption,page in [(courses|length,'本科与研究生课程~Courses','learn#courses'),(paths|length,'学生成长记录~Student profiles','people#paths'),(readings|length,'教材与译著条目~Teaching and translation entries','learn#reading'),(projects|length,'科研与合作课题~Research and industry studies','impact#industry')] %}
-<div><a href="{{url(page)}}"><strong>{{value}}</strong><span>{{t(caption)}} {{ic('out',14)}}</span></a></div>
-{% endfor %}</div><p class="note">{{t('按本站选录条目计数，包括课程、合作研究和团队作品。系列教材按一条计算，学生按姓名计数。这里的数字只描述本站选录范围。~Counts refer to the selections on this site, including courses, collaborative research and work by the lab. A book series counts once, as does each student.')}}</p></section>
-<div class="part">{% include "recent.html" %}</div>
-{{miniStats()}}<p class="note">{{stats.years[0].year}}{{t(' 年至 ~ to ')}}{{stamp}}{{t(' · 统计公开发起记录。~ · Publicly visible openings only.')}}</p>
-<section class="part">{{bar('01',t('公开协作的年度变化~Annual participation'))}}
-<div class="filters" id="series">{% for k,title in [('accounts','发起账号~Authors'),('first','首次出现~First appearances'),('issues','议题~Issues'),('prs','合并请求~Pull requests')] %}<button data-series="{{k}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t(title)}}</button>{% endfor %}</div>
-<div id="hist" aria-live="polite" data-skip-md="true">{% for y in stats.years %}<div data-accounts="{{y.accounts}}" data-first="{{y.first}}" data-issues="{{y.issues}}" data-prs="{{y.prs}}"><b>{{y.accounts}}</b><i style="height:{{y.accounts/(stats.years|map(attribute='accounts')|max)*82}}%"></i><small>{{y.year}}</small></div>{% endfor %}</div>
-<details class="series-table"><summary>{{t('查阅年度明细~Annual figures')}}</summary>
-<div class="tablewrap"><table><thead><tr><th>{{t('年份~Year')}}</th><th>{{t('发起账号~Authors')}}</th><th>{{t('首次出现~First appearances')}}</th><th>Issues</th><th>PRs</th></tr></thead>
-<tbody>{% for y in stats.years %}<tr><td>{{y.year}}</td><td>{{y.accounts}}</td><td>{{y.first}}</td><td>{{y.issues}}</td><td>{{y.prs}}</td></tr>{% endfor %}</tbody></table></div></details>
-<p class="note">{{t('“首次出现”指该账号首次在样本内发起议题或合并请求。课程作业和仓库启用时间会影响年度变化。~First appearances count the year an account first opened an issue or pull request in the sample. Coursework and repository start dates affect comparisons.')}}</p></section>
-<section class="part">{{bar('02',t('哪些仓库有共同参与者？~Which repositories share authors?'))}}<div class="cols">{% for pair in stats.links[:6] %}<div class="pairrow"><div>{{pair.a}} <span>×</span> {{pair.b}}</div><strong>{{pair.shared}}</strong></div>{% endfor %}</div>
-<p class="note">{{t('按两个仓库都出现过的发起账号数排列，展示前六组。同一个账号可能出现在多组中。~Top six repository pairs by shared authors. An account may occur in several pairs.')}}</p></section>
-<section class="part">{{bar('03',t('数据范围与方法~Scope and methods'),gh+'/X-lab2017.github.io/blob/main/portal/activity.json',t('汇总数据~Aggregate data'))}}
-<div class="tablewrap"><table><thead><tr><th>{{t('仓库~Repository')}}</th><th>Issues</th><th>PRs</th><th>{{t('账号~Authors')}}</th></tr></thead><tbody>{% for r in stats.repos %}<tr><td><a href="{{gh}}/{{r.name}}/issues?q=is%3Aissue">{{r.name}}</a></td><td>{{r.issues}}</td><td>{{r.prs}}</td><td>{{r.accounts}}</td></tr>{% endfor %}</tbody></table></div>
-<p class="note">{{t('数据来自 GitHub 公开记录，按创建时间统计，含已关闭记录。仅计 GitHub 标记为 User 的账号，按账号 ID 去重。未计评论、评审和直接提交，未另行识别普通账号的自动化活动。样本不覆盖实验室全部工作，账号数不能用于推断成员人数。~Public GitHub records by creation time, including closed records. Only accounts of type User are counted, deduplicated by account ID. Comments, reviews and direct commits are excluded. Automation on ordinary accounts is not separately identified. The sample does not cover all lab work or measure lab membership.')}}</p>{{link(gh+'/X-lab2017.github.io/blob/main/portal/refresh.py',t('查看统计代码~View analysis code'))}}</section>
 {% elif key=='about' %}
 {% include "lab.html" %}
 {% elif key=='join' %}

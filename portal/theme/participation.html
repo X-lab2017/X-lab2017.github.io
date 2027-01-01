@@ -1,0 +1,19 @@
+<section>{{bar('BEYOND GITHUB',t('代码仓库之外~Beyond the repositories'))}}
+<div class="stats broad">
+{% for value,caption,page in [(courses|length,'本科与研究生课程~Courses','learn#courses'),(paths|length,'学生成长记录~Student profiles','people#paths'),(readings|length,'教材与译著条目~Teaching and translation entries','learn#reading'),(projects|length,'科研与合作课题~Research and industry studies','impact#industry')] %}
+<div><a href="{{url(page)}}"><strong>{{value}}</strong><span>{{t(caption)}} {{ic('out',14)}}</span></a></div>
+{% endfor %}</div><p class="note">{{t('按本站选录条目计数，包括课程、合作研究和团队作品。系列教材按一条计算，学生按姓名计数。这里的数字只描述本站选录范围。~Counts refer to the selections on this site, including courses, collaborative research and work by the lab. A book series counts once, as does each student.')}}</p></section>
+<div class="part">{% include "recent.html" %}</div>
+{{miniStats()}}<p class="note">{{stats.years[0].year}}{{t(' 年至 ~ to ')}}{{stamp}}{{t(' · 统计公开发起记录。~ · Publicly visible openings only.')}}</p>
+<section class="part">{{bar('01',t('公开协作的年度变化~Annual participation'))}}
+<div class="filters" id="series">{% for k,title in [('accounts','发起账号~Authors'),('first','首次出现~First appearances'),('issues','议题~Issues'),('prs','合并请求~Pull requests')] %}<button data-series="{{k}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{t(title)}}</button>{% endfor %}</div>
+<div id="hist" aria-live="polite" data-skip-md="true">{% for y in stats.years %}<div data-accounts="{{y.accounts}}" data-first="{{y.first}}" data-issues="{{y.issues}}" data-prs="{{y.prs}}"><b>{{y.accounts}}</b><i style="height:{{y.accounts/(stats.years|map(attribute='accounts')|max)*82}}%"></i><small>{{y.year}}</small></div>{% endfor %}</div>
+<details class="series-table"><summary>{{t('查阅年度明细~Annual figures')}}</summary>
+<div class="tablewrap"><table><thead><tr><th>{{t('年份~Year')}}</th><th>{{t('发起账号~Authors')}}</th><th>{{t('首次出现~First appearances')}}</th><th>Issues</th><th>PRs</th></tr></thead>
+<tbody>{% for y in stats.years %}<tr><td>{{y.year}}</td><td>{{y.accounts}}</td><td>{{y.first}}</td><td>{{y.issues}}</td><td>{{y.prs}}</td></tr>{% endfor %}</tbody></table></div></details>
+<p class="note">{{t('“首次出现”指该账号首次在样本内发起议题或合并请求。课程作业和仓库启用时间会影响年度变化。~First appearances count the year an account first opened an issue or pull request in the sample. Coursework and repository start dates affect comparisons.')}}</p></section>
+<section class="part">{{bar('02',t('哪些仓库有共同参与者？~Which repositories share authors?'))}}<div class="cols">{% for pair in stats.links[:6] %}<div class="pairrow"><div>{{pair.a}} <span>×</span> {{pair.b}}</div><strong>{{pair.shared}}</strong></div>{% endfor %}</div>
+<p class="note">{{t('按两个仓库都出现过的发起账号数排列，展示前六组。同一个账号可能出现在多组中。~Top six repository pairs by shared authors. An account may occur in several pairs.')}}</p></section>
+<section class="part">{{bar('03',t('数据范围与方法~Scope and methods'),gh+'/X-lab2017.github.io/blob/main/portal/activity.json',t('汇总数据~Aggregate data'))}}
+<div class="tablewrap"><table><thead><tr><th>{{t('仓库~Repository')}}</th><th>Issues</th><th>PRs</th><th>{{t('账号~Authors')}}</th></tr></thead><tbody>{% for r in stats.repos %}<tr><td><a href="{{gh}}/{{r.name}}/issues?q=is%3Aissue">{{r.name}}</a></td><td>{{r.issues}}</td><td>{{r.prs}}</td><td>{{r.accounts}}</td></tr>{% endfor %}</tbody></table></div>
+<p class="note">{{t('数据来自 GitHub 公开记录，按创建时间统计，含已关闭记录。仅计 GitHub 标记为 User 的账号，按账号 ID 去重。未计评论、评审和直接提交，未另行识别普通账号的自动化活动。样本不覆盖实验室全部工作，账号数不能用于推断成员人数。~Public GitHub records by creation time, including closed records. Only accounts of type User are counted, deduplicated by account ID. Comments, reviews and direct commits are excluded. Automation on ordinary accounts is not separately identified. The sample does not cover all lab work or measure lab membership.')}}</p>{{link(gh+'/X-lab2017.github.io/blob/main/portal/refresh.py',t('查看统计代码~View analysis code'))}}</section>

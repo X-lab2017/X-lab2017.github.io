@@ -57,7 +57,7 @@ X-lab 是一家立足中国、走向全球的前沿实验室。这里维护实�
 | 论文、专著与报告 | [publications.psv](portal/data/publications.psv) | 记录类型、年份、期刊或版本、作者、摘要、原文及可选的复现实验。期刊文章按卷期或在线发表年份收录 |
 | 项目、方法、课程 | [catalog.psv](portal/data/catalog.psv) | 用稳定的英文 ID 串联目录、搜索和主题索引。增减主题时同步修改下方的图谱布局。分组 0 至 5 依次是开放数据、科学研究、工具与平台、报告与标准、教育与知识、社会与未来 |
 | 主题关系 | [links.psv](portal/data/links.psv) | 写入两个已有 ID 和一条可解释的关系。每对只写一次，页面可双向探索 |
-| 动态 | [news.psv](portal/data/news.psv) | 最新在前，填写事件日期、标题和对应项目 ID |
+| 动态 | [news.psv](portal/data/news.psv) | 单行双语录入，参见下文的新闻与活动维护说明 |
 | 十年历程与故事 | [history.psv](portal/data/history.psv) · [stories.psv](portal/data/stories.psv) | 每条附一手出处。保留旧锚点，区分历史事实与未来邀请 |
 | 组会与人员 | [activities.psv](portal/data/activities.psv) · [roster.txt](portal/data/roster.txt) | 组会链接到公开记录。2024 年历史名录按原分组保留，新增名录请单独标明日期 |
 | Ask X-lab | [answers.psv](portal/data/answers.psv) | 问题、简短回答、站内目标、关键词。搜索索引在构建时生成，查询在浏览器内完成 |
@@ -106,6 +106,29 @@ python3 -m http.server 8000 --directory site
 取上述固定版本的 `network-nodes.csv` 和 `network-edges.csv` 至同一临时目录，运行 `python3 portal/lineage.py <目录>`。只需 Python 标准库。脚本核对方向、节点与版本 ID，按弱连通分量排布，输出几何坐标、边和六个注释点至 `web/assets/lineage-data.js`。页面对有向图计算下游高亮，不把样本计数解释为 ModelRank 分值。修改样本时同时修订图注、锚点、检查条件与范围说明。
 
 [ModelRank 论文与复现实验](https://github.com/zhingoll/ModelRank) 采用独立的 20 个月面板。网站派生图仅解释声明与关系。论文样本、分值、部署情况和能力评测各有不同的含义。
+
+## 新闻与活动、数说 X-lab
+
+- [News & Events](https://www.x-lab.info/en/news/) · [新闻与活动](https://www.x-lab.info/news/) · [英文 Atom](https://www.x-lab.info/data/en/news.atom) · [中文 Atom](https://www.x-lab.info/data/zh/news.atom)
+- [X-lab in Numbers](https://www.x-lab.info/en/numbers/) · [数说 X-lab](https://www.x-lab.info/numbers/) · [汇总 JSON](https://www.x-lab.info/data/zh/numbers.json) · [2026 年度记录](https://www.x-lab.info/data/zh/year-2026.md)
+
+### 录入一条新闻
+
+周度编辑时，在新闻页底部选择「起草双语动态」，导出本地草稿供审核。草稿不会上传。编辑核对来源后，在 [news.psv](portal/data/news.psv) 增加一行。沿用已经发布的 ID 即可保留旧书签。
+
+```text
+发生日期|中文标题~English headline|项目 ID、@站内页或 HTTPS 链接|类型|方向|中文地点~English location|发布日期|来源|固定 ID
+```
+
+日期用 YYYY-MM-DD。类型可选 lab、research、community、release、education、event、outreach。方向用空格分隔，可选 data、open-source、ai、public-knowledge。关联项目可以留空方向，继承项目已有标签。地点选填。来源用 site，年度档案选摘用 annual。固定 ID 用小写字母、数字和连字符。只提交已同意公开的内容。首页与时间线按发生日排列，订阅按发布日排列。站内搜索、Markdown、Atom、JSON 和年度记录与网页一起构建。
+
+### 统计范围和更新
+
+- 首页和专题使用同一份目录。项目只统计现行项目。每月核对出版状态、课程、项目和影响力来源。影响力案例单独维护，活动地点、成果使用地点和网页访问地分别展示。
+- [活动月表](portal/data/activity-calendar.json) 只存按月汇总的明细计数。时间线只节选部分活动，不能与月表相加。每次构建按发生日重新计算 ISO 周、月和年，年度记录使用已收录的新闻与出版记录。
+- [刷新脚本](portal/update_dashboard.py) 分别校验 OpenDigger 平台、制品、模型和 6 项仓库月度指标。仓库指标只保留完整月份，缺测不补零。日常构建使用[归档快照](portal/data/opendigger.json)，更新时先尝试取上次已发布值，失败的来源单独回退。固定仓库样本仍按下节的独立口径维护。地图底图取自 Natural Earth 1:110m 陆地数据，未绘制行政边界。
+- 网站访问没有默认采集器。演示数据和本地 CSV 只在当前标签页内计算。真实数据须由站点方从已有的第一方统计服务或边缘日志提取汇总。可选的构建输入 portal/data/audience.json 是经审核可公开的聚合数组，每项只含 date、hour（UTC）、country、channel、section、count。导入格式和枚举见访问页。每格不足 10 次应先安全合并或抑制，禁止上传原始日志、地址、标识符和密钥。缺少来源时 traffic 返回 null，不推算人数。
+
 
 ## 更新协作数据
 

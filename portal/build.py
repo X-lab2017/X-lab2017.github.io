@@ -2,9 +2,9 @@
 import json, pathlib, shutil, hashlib
 from datetime import datetime, timezone, timedelta
 if __package__ == 'portal':
-    from . import siteexports as exports, plates, impact, themes
+    from . import siteexports as exports, plates, impact, themes, bulletin
 else:
-    import siteexports as exports, plates, impact, themes
+    import siteexports as exports, plates, impact, themes, bulletin
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 ROOT=pathlib.Path(__file__).resolve().parent
 HOST="https://www.x-lab.info"
@@ -13,8 +13,8 @@ PAGES={
  'home':'首页~Home','research':'研究方向~Research','publications':'学术成果~Publications','projects':'数据与项目~Projects','insights':'报告与洞察~Insights',
  'learn':'人才培养~Education','people':'师生与校友~People','impact':'全球影响力~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
- 'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'研究图谱~Research atlas',
- 'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide',
+ 'decade':'十年历程~Our first decade','news':'新闻与活动~News & Events','atlas':'研究图谱~Research atlas',
+ 'numbers':'数说 X-lab~X-lab in Numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide',
  **themes.TITLES, 'opendigger-2':'OpenDigger 2.0','404':'页面未找到~Page not found'}
 GROUPS=['开放数据~Open data','科学研究~Research','工具与平台~Tools','报告与标准~Reports & standards','教育与知识~Education','社会与未来~Society']
 LEGACY={'Home':'home','Home/about':'about','Home/news/news':'news','Home/events/events':'news','Achievements/achievements':'stories','Achievements/industrial_impact/industrial_impact':'stories','Achievements/publications/publications':'research','Members/members':'people','Project&Governance/projects/projects':'projects','Project&Governance/governance/standards':'insights#standards','Project&Governance/projects/opendigger README':'atlas#digger','Project&Governance/projects/hypercrx README':'atlas#crx'}
@@ -32,7 +32,7 @@ def build(dest):
     stats=json.loads((ROOT/'activity.json').read_text(encoding='utf-8'))
     cutoff=datetime.fromisoformat(stats['until'].replace('Z','+00:00'))
     stamp=cutoff.astimezone(timezone(timedelta(hours=8))).strftime('%Y 年 %m 月 %d 日 %H:%M（北京时间）~') + cutoff.strftime('%d %b %Y, %H:%M UTC')
-    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py'])).hexdigest()[:10]
+    ver=hashlib.sha256(b''.join(x.read_bytes() for x in sorted((ROOT.parent/'web/assets').glob('*.*'))+sorted((ROOT/'data').glob('*'))+sorted((ROOT/'theme').glob('*.html'))+[ROOT/'activity.json',ROOT/'build.py',ROOT/'siteexports.py',ROOT/'plates.py',ROOT/'impact.py',ROOT/'themes.py',ROOT/'bulletin.py'])).hexdigest()[:10]
     people=[]
     for section in (ROOT/'data/roster.txt').read_text(encoding='utf-8').strip().split('## ')[1:]:
         key,*names=section.splitlines()
@@ -78,8 +78,7 @@ def build(dest):
             data[a]['edges'].append([b,label]);data[b]['edges'].append([a,label])
         assert all(node['edges'] for node in data.values())
         history=items('history')
-        news=[(date, headline, url(ref[1:]) if ref.startswith('@') else data[ref]['link'])
-              for date,headline,ref in items('news')]
+        news=bulletin.entries(rows('news'), t, url, data, HOST)
         summaries=dict(items('summaries'))
         summaries.update({('themes/'+d['id']):t(d['intro']) for d in themes.RAW})
         assert summaries.keys()==titles.keys()
@@ -113,12 +112,13 @@ def build(dest):
                   roster=people,activity=activity,stories=stories,version=ver,asset=local,target=target,links=items('links'))
         args.update(topics=exports.TOPICS,declaration=manifesto,names_zh=names_zh)
         args.update(impact.edition(cases, lang, t, url, HOST))
-        args.update(themes.edition(args, [r[2] for r in rows('news')]))
+        args.update(themes.edition(args, {r[-1]:r[2] for r in rows('news')}))
         records=exports.records(args)
         themes.connect(args, records)
         args['lead_case']=args['case_index'][args['themes']['data']['case']]
         impact.feed(dest, HOST, lang, records['impact'], put)
-        args['news_records']=records['news']
+        bulletin.news_feed(dest, args, put)
+        bulletin.dashboard(dest, args, records, put)
         args['citations']=exports.write_citations(dest,lang,records['publications'],put)
         args.update(graph=plates.graph(data,args['links']),positions=plates.points())
         editions[lang]=dict(records=records,pages={},texts=[])
@@ -165,6 +165,8 @@ def build(dest):
         for ident,title,question,body,chain,ref,refname in stories: index_item(title,question,'stories#'+ident,titles['stories'],body)
         for name,project,source in activity: index_item(project,t('组会与分享者~Seminars and speakers'),'people#speakers',titles['people'],name)
         index_item(t('2024 年师生与校友名录~2024 people and alumni directory'),titles['people'],'people#directory',titles['people'],' '.join(n for _,names in people for n in names))
+        for part,caption in [('audience','网站访问与智能体请求~Website traffic and agent requests'),('digger','OpenDigger 数据与协作~OpenDigger data and collaboration'),('outputs','科研与教学统计~Research and teaching statistics'),('reuse','成果复用统计~Reuse of our work')]:
+            index_item(t(caption),summaries['numbers'],'numbers#'+part,titles['numbers'])
         for story in records['news']:
             index_item(story['title'],story['date'],story['cite_url'].removeprefix(HOST),titles['news'])
         payload=json.dumps(dict(index=index,nodes=data,groups=groups,faq=len(guided)),ensure_ascii=False,separators=(',',':'))

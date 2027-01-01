@@ -13,9 +13,9 @@ join|欢迎带着研究问题、复现记录、数据更正或合作需求联系
 lineage|以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。~Follow 5,111 declared derivation links across a sample of 5,777 model versions.
 archive|保留历年项目、课程、研究工具和组会记录。这里的版本反映当时的工作。~Historical projects, courses, research tools and seminar records in their original context.
 decade|2017 至 2027 年，从云计算课程、公益协作到全球开源观察与 AI 普惠。~2017 to 2027, from cloud computing classes and volunteering to international research and AI for All.
-news|近期发表的研究、报告、课程与社区作品。~Recent research, reports, courses and community releases.
+news|论文与数据发布、开源社区协作、学术交流和校园活动。~Research releases, community exchanges and life at the lab.
 atlas|按主题查找项目、论文、课程和参与者。每项注明来源和相关工作的联系。~Follow annotated connections between projects, papers, courses and people.
-numbers|教学与社会服务选例、仓库快照和公开协作记录。每项统计单列样本和时间范围。~Teaching, public service, repository snapshots and collaboration records, with sample definitions and time windows.
+numbers|我们做了什么？谁在这些工作上继续创新？~Follow the work we share and see where others take it.
 stories|从公益协作、课堂和产业实践回看研究问题的来历。~How volunteering, teaching and industry work shaped our research questions.
 neo-lab|当每个人都有能力走得更快，人类能否因此走向更多不同的方向？X-lab 在第二个十年研究智能、开放协作与全球创新能力的演化。~If we can all move faster, will we venture in more directions? Our agenda for the next decade brings together AI, open collaboration and the evolution of innovation worldwide.
 agents|无需运行 JavaScript 或登录。可按页读取 Markdown，按主题获取 JSON，并回到原始资料核对。~No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.

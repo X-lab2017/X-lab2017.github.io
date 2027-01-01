@@ -39,9 +39,10 @@ def connect(ctx, records):
     items = {name:{r['id']:r for r in records[name]} for name in SERIES}
     for name in SERIES:
         if name=='news':
-            for record,ref in zip(records[name],ctx['news_refs'],strict=True):
-                record['themes']=tags['news'].get(ref) or tags['projects'].get(ref,[])
-                if not record['themes']:
+            for record in records[name]:
+                ref=ctx['news_refs'][record['id']]
+                record['themes']=record['themes'] or tags['news'].get(ref) or tags['projects'].get(ref,[])
+                if not record['themes'] or not set(record['themes']) <= ctx['themes'].keys():
                     raise ValueError(f'Add a theme for news reference {ref}')
                 tags['news'][record['id']]=record['themes']
             continue

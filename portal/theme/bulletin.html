@@ -1,0 +1,102 @@
+{# Static first. If scripting is disabled the timeline, primary counts and sources still work. #}
+<div class="wrap" id="lab">
+  <section class="hero">
+    <div>
+      <div class="over">{{t('X-lab 开放实验室　 /　 研究档案~X-lab Open Laboratory　 /　 Research archive')}}</div>
+      {% if key=='news' %}
+      <h1>{% if en %}News <em>&amp; Events</em>{% else %}新闻<em>与活动</em>{% endif %}</h1>
+      {% else %}
+      <h1>{% if en %}X-lab <em>in Numbers</em>{% else %}数说 <em>X-lab</em>{% endif %}</h1>
+      {% endif %}
+      <p>{{description}}</p>
+    </div>
+    <div class="actions">
+      {% if key=='news' %}
+      <a href="{{url('numbers')}}" class="textlink">{{T.numbers}}</a>
+      <a class="btn" href="/data/{{lang}}/news.atom">{{t('订阅动态 · Atom~Subscribe · Atom')}}</a>
+      {% else %}
+      <a class="textlink" href="{{url('news')}}">{{T.news}}</a>
+      <a class="btn" href="/data/{{lang}}/numbers.json">{{t('开放数据~Open data')}} · JSON</a>
+      {% endif %}
+    </div>
+  </section>
+  {% if key=='numbers' %}
+  <div class="tabs" role="navigation" aria-label="{{T.numbers}}">
+    {% for part,label in [('overview','总览~Overview'),('audience','网站访问~Web audience'),('digger','OpenDigger'),('outputs','科研与教学~Research & teaching'),('reuse','全球影响力~Impact'),('sources','数据说明~Sources')] %}
+    <a href="#{{part}}" {% if loop.last %}class="linkend"{% endif %}>{{t(label)}}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div id="view">
+    {% if key=='news' %}
+    <div class="feature">
+      <div><div class="over">{{t('焦点　 /　 2027 年 1 月 1 日~Featured　 /　 1 Jan 2027')}}</div>
+      <h2>{{t('迈向 Neo Lab~Towards a Neo Lab')}}</h2>
+      <p>{{t('当每个人都有能力走得更快，人类能否因此走向更多不同的方向？~Our tenth anniversary declaration asks how AI can help more people explore different paths to innovation.')}}</p>
+      <a class="textlink" href="{{url('neo-lab')}}">{{t('阅读十周年宣言~Read the declaration')}}</a></div>
+      <img src="{{asset('neo-night.webp')}}" alt="{{t('校园上空的 X 形星轨~X-shaped trails of light above the campus')}}">
+    </div>
+    <h2>{{t('时间线~Timeline')}}</h2>
+    {% for item in news %}
+    <article class="newsrow" id="news-{{item.id}}">
+      <div class="meta"><time>{{item.date}}</time><span class="over">{{item.type_label}}</span></div>
+      <div><h3><a href="{{item.get('source_url') or '#archive-note'}}">{{item.title}}</a></h3>
+      {% if item.where %}<p>{{item.where}}</p>{% endif %}{{direction_links(item.themes)}}</div>
+      <div class="small">{{t('年度活动选摘~Annual archive') if item.origin=='annual' else t('官网新闻~Website')}}</div>
+    </article>
+    {% endfor %}
+    {% else %}
+    <section id="overview" class="pad"><h2>{{t('全球足迹~Global connections')}}</h2>
+      {% for p in ['calgary','education-research','hypercrx'] %}
+      {{stack(case_index[p].subject,case_index[p].observation,'impact#'+p)}}
+      {% endfor %}
+      <p>{{calendar.year}} · {{calendar.total}} {{t('条年度活动明细，按月计数~itemised annual activity records, by month')}}</p>
+      <p>{{calendar.months|join(' · ')}}</p>
+    </section>
+    <section id="audience" class="pad"><h2>{{t('网站访问~Web audience')}}</h2>
+      <p>{% if not dashboard.traffic %}{{t('尚无已核验的访问统计。~No verified traffic figures are available yet.')}}{% endif %}</p></section>
+    <section id="digger" class="pad"><h2>OpenDigger</h2>
+      {{stack(od.code_at,(od.code|sum|comma)+t(' 条代码平台事件~ code platform events'),dashboard.sources.events)}}
+      {{stack(od.reg_at,(od.reg[1]|comma)+t(' 个制品包~ packages'),dashboard.sources.packages)}}
+      {{stack(od.hf_at,(od.hf[0]|comma)+t(' 个模型~ models'),dashboard.sources.packages)}}
+      {% for name,series in od.series.items() %}
+      {{stack(series.last,'X-lab2017/open-digger · '+name+' · '+series['values'][series.last]|string,series.url)}}
+      {% endfor %}
+      <p>{{t('只统计有观测记录的月份。~Only months with observations are shown.')}}</p>
+    </section>
+    <section id="outputs" class="pad"><h2>{{t('科研与教学~Research & teaching')}}</h2>
+    {% for k,a in [('projects','projects'),('publications','publications'),('courses','learn')] %}
+      <div id="outputs/{{k}}">{{stack(T[a],counts[k],a)}}</div>
+    {% endfor %}
+    </section>
+    <section id="reuse" class="pad"><h2>{{t('谁在我们的工作上继续创新？~Who builds on our work?')}}</h2>
+      {{stack(T.impact,counts.impact,'impact')}}</section>
+    <section id="sources"><h2>{{t('来源和统计口径~Sources and definitions')}}</h2>
+      <p>{{t('项目只统计现行目录，学术成果含评审稿和研究材料。活动按年度归档明细统计，地图不代表访问来源。~Only current project entries are counted. Publications include working papers and review editions. Activity counts come from itemised records, and the map shows no visitor locations.')}}</p>
+      <a href="/data/{{lang}}/numbers.json">JSON</a>
+    </section>
+    {% endif %}
+  </div>
+  <div class="actions backline year-links">
+    <span class="small">{{t('年度记录 · 按期汇编~Year in review · Markdown')}}</span>
+    {% for year,uri in dashboard.annual_records.items() %}<a class="textlink" href="{{uri.removeprefix(home)}}">{{year}}</a>{% endfor %}
+  </div>
+  {% if key=='news' %}
+  <div class="methods" id="archive-note">
+    <h3>{{t('关于活动记录~About these records')}}</h3>
+    <div><p>{{t('时间线按发生日期排列。年度活动选摘来自 2026 年活动档案，地点指活动举办地。订阅按收录日期更新。~The timeline follows event dates. Selected 2026 events come from the annual activity archive. Locations indicate venues. Subscriptions follow publication dates.')}}</p>
+    <div class="actions backline"><a class="textlink" href="/data/{{lang}}/news.json">News JSON</a>
+    <button hidden id="draft-open" type="button" class="textlink" data-a="write">{{t('起草双语动态~Draft a bilingual update')}}</button></div></div>
+  </div>
+  <dialog id="modal" aria-labelledby="draft-title"></dialog>
+  {% endif %}
+  <script type="application/json" id="lab-records">{{board|tojson}}</script>
+</div>
+{% if key=='numbers' %}
+<div class="wrap pagebody archive-sample">
+<details id="participation">
+  <summary>{{t('研究档案 · 仓库创建、年度协作与共同参与者~Research archive · Repository creation, annual participation and shared contributors')}}</summary>
+  {% include 'participation.html' %}
+</details>
+</div>
+{% endif %}

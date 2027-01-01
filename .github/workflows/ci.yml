@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: '23 22 * * *'  # 06:23 in China
+  workflow_dispatch:
+concurrency:
+  group: xlab-pages
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -26,4 +32,10 @@ jobs:
             mkdocs-material-
       - run: pip install mkdocs-material 
       - run: pip install mkdocs-static-i18n
+      - name: Update public OpenDigger snapshots
+        run: python3 portal/update_dashboard.py
+      - name: Check both editions and public data before publishing
+        run: |
+          python3 -m mkdocs build --strict
+          python3 portal/check.py
       - run: mkdocs gh-deploy --force

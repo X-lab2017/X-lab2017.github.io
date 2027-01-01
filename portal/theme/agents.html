@@ -1,5 +1,7 @@
 <section>{{bar('',t('从哪里开始~Where to start'))}}
 <div class="plain-list">
+{{stack('News · Atom',t('按发布日期订阅新闻与活动~News and events by publication date'),'/data/'+lang+'/news.atom')}}
+{{stack('Numbers · JSON',t('项目、课程、开源数据和活动统计，分项标明口径。~Project, course, open source and activity figures with coverage dates.'),'/data/'+lang+'/numbers.json')}}
 {% for suffix,caption,detail in [
   ('/llms.txt','双语阅读目录~Bilingual reading guide','按研究问题查找正文和资料。~Find the relevant text and evidence.'),
   ('/data/index.json','机器可读目录~Machine-readable catalogue','各页的语言、摘要、引用地址、内容指纹和专题数据地址。~Languages, abstracts, citation URLs, content digests and dataset links.'),
@@ -13,6 +15,8 @@
 <p>{{t('同一条记录在两个语种中使用相同的 id。cite_url 指向网站中的具体位置，source_url 指向原始资料。~Record IDs match across languages. The cite_url field identifies the relevant page or section. The source_url field identifies the primary source when available.')}}</p>
 <p>{{t('themes.json 按研究主题列出各集合的记录编号。同一条记录可有多个主题，请在集合内按 id 去重。Impact 的 category 单独说明证据类型。OpenDigger 2.0 是研究规划。~Use record_ids in themes.json to follow a theme across collections. A record may have several themes. Deduplicate by id within a collection. Impact category identifies the type of evidence separately. OpenDigger 2.0 is a research proposal.')}}</p>
 <div class="plain-list">
+{{stack('News · Atom',t('按发布日期订阅新闻与活动~News and events by publication date'),'/data/'+lang+'/news.atom')}}
+{{stack('Numbers · JSON',t('项目、课程、开源数据和活动统计，分项标明口径。~Project, course, open source and activity figures with coverage dates.'),'/data/'+lang+'/numbers.json')}}
 {% for dataset,label in topics.items() %}
 <div><strong>{{t(label)}}</strong>{% for k in ([lang,'zh'] if en else [lang,'en']) %}<a href="/data/{{k}}/{{dataset}}.json">{{dataset}}.json · {{'English' if k=='en' else '中文'}}</a>{% endfor %}</div>
 {% endfor %}

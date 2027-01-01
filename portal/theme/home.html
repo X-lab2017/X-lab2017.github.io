@@ -62,10 +62,17 @@
   </div>
   {{initiative()}}
 </section>
+<section class="wrap front-stats" aria-label="{{T.numbers}}">
+  <div>{{link('numbers',T.numbers)}}<small>{{t('按官网选录统计~In the public catalogue')}}</small></div>
+  {% for value,name,part in [(counts.projects,'项目~Projects','outputs/projects'),(counts.publications,'论文、著作与报告~Publications','outputs/publications'),(counts.courses,'课程~Courses','outputs/courses'),(counts.impact,'影响力案例~Cases of reuse','reuse')] %}
+  <a href="{{url('numbers#'+part)}}"><strong>{{value}}</strong><span>{{t(name)}}</span></a>
+  {% endfor %}
+</section>
 <div class="wrap updates">
   <section>
-    {{bar('',t('实验室动态~From the lab'),'news',t('全部动态~All news'))}}
-    {% for date,name,source in news[:5] %}{{stack(date,name,source)}}{% endfor %}
+    {{bar('',T.news,'news',t('全部动态~All news'))}}
+    {% for item in news[:5] %}{{stack(item.date,item.title,'news#news-'+item.id)}}{% endfor %}
+    <div class="pair home-feeds">{{link('numbers#digger',t('OpenDigger 数据~OpenDigger metrics'))}}{{link('/data/'+lang+'/news.atom',t('订阅动态~Atom feed'))}}</div>
   </section>
   <section class="quick">
     {{bar('',t('开放资源~Open resources'),'projects',t('全部项目~All projects'))}}

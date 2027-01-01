@@ -234,6 +234,30 @@ def check_exports(pages, locs):
             for group,rows in table.items():
                 assert all(set(r['themes']) and set(r['themes'])<=ids['themes'] for r in rows)
                 assert theme['record_ids'][group]==[r['id'] for r in rows if theme['id'] in r['themes']]
+        # Each headline is present without JS. Atom IDs must still resolve after edits.
+        news=table['news']
+        assert news==sorted(news,key=lambda r:r['date'],reverse=True)
+        atom=ET.fromstring(read(edition['collections']['news']['feed_url']))
+        assert [n.text for n in atom.findall('{*}entry/{*}id')]==[
+            r['cite_url'] for r in sorted(news,key=lambda r:r['published'],reverse=True)]
+        for r in news:
+            assert r['cite_url'] in read(edition['pages']['news']['markdown'])
+        board=json.loads(read(edition['numbers']))
+        assert board['language']==lang and board['page']==edition['pages']['numbers']['url']
+        for group in ('publications','projects','courses','news','impact'):
+            selected=sum(1 for r in table[group] if group!='projects' or r['scope']=='current')
+            assert board['counts'][group]==selected
+        calendar=board['activity_calendar']
+        assert sum(board['news_by_iso_week'].values())==sum(board['news_by_year_month'].values())==len(news)
+        for year,address in board['annual_records'].items():
+            summary=read(address)
+            assert all(r['cite_url'] in summary for r in news if r['date'].startswith(year))
+        assert calendar['total']==sum(calendar['months']) and len(calendar['months'])==12
+        for metric in board['od']['series'].values():
+            assert metric['last']==max(metric['values']) and all(v>=0 for v in metric['values'].values())
+        assert 'simulated' not in board and 'drafts' not in board
+        if board['traffic'] is not None:
+            assert all(r['count']>=10 for r in board['traffic'])
         keys[lang]=ids
     assert keys['zh']==keys['en']
     assert set(locs)==seen

@@ -1,14 +1,22 @@
-2027-01-01|OpenDigger 2.0 研究规划，拟从数据库、AI 计算与智能体三个专题起步~OpenDigger 2.0 proposes studies of databases, AI computing and agents|@opendigger-2
-2027-01-01|谁在我们的工作上继续创新？首批全球影响力案例上线~Who builds on our work? Explore the first X-lab Impact cases|@impact
-2027-01-01|迈向 Neo Lab · X-lab 开放实验室十周年宣言~Towards a Neo Lab · X-lab’s tenth anniversary declaration|@neo-lab
-2026-12-31|《开源通识读本》讲读版归档，研读版同步更新~The two editions of China’s Open Source Primer share their latest texts|lecture
-2026-12-31|《后互联网时代的乱弹》开放知识库、互动星图与数据肖像~Tech, Human, Future opens its archive, atlas and data portrait|sound
-2026-12-10|《2026 中国开源发展报告》评审稿开放逐页来源与复算材料~China report review draft shares a page-by-page source index|cosd
-2026-12-06|《2026 全球开源发展报告》六章研究材料归档~The global report team archives six chapters of research|gosd
-2026-12-04|ModelRank 研究发表于 ACM TOSEM，探讨模型复用影响力~ACM TOSEM publishes the ModelRank study on model reuse|model
-2026-12-04|OpenDigger 开放 GitHub 公开事件小时归档~OpenDigger shares hourly archives of public GitHub events|hours
-2026-11-02|《开源评价学》英文专著公开全文并邀请评审~Open Source Evaluatology opens for public review|book
-2026-10-30|AI 开源通识课程 AtomGit 版开放实践教学材料~AIOS101 shares hands-on learning materials for AtomGit|atom
-2026-10-29|AI 开源通识课 AIOS101 开放前六章自学评审~AIOS101 opens its first six chapters for review|aios
-2026-10-28|开源北斗首版上线，开放全球观测、AI 雷达与开源星系~OpenDipper introduces global observation, AI Radar and Open Galaxy|dipper
-2026-10-10|X-lab AI 发布《AI 普惠宣言》~X-lab AI releases its AI for All manifesto|all
+# date|headline (zh~en)|project ID, @page or https|type|themes (space separated)|place (zh~en)|published|origin|stable ID
+2027-01-01|OpenDigger 2.0 研究规划，拟从数据库、AI 计算与智能体三个专题起步~OpenDigger 2.0 proposes studies of databases, AI computing and agents|@opendigger-2|research|||2027-01-01|site|2027-01-01-e77df23b81
+2027-01-01|谁在我们的工作上继续创新？首批全球影响力案例上线~Who builds on our work? Explore the first X-lab Impact cases|@impact|lab|||2027-01-01|site|2027-01-01-699bdb21fc
+2027-01-01|迈向 Neo Lab · X-lab 开放实验室十周年宣言~Towards a Neo Lab · X-lab’s tenth anniversary declaration|@neo-lab|lab|||2027-01-01|site|2027-01-01-fa97c55691
+2026-12-31|《开源通识读本》讲读版归档，研读版同步更新~The two editions of China’s Open Source Primer share their latest texts|lecture|outreach|||2026-12-31|site|2026-12-31-5d56759062
+2026-12-31|《后互联网时代的乱弹》开放知识库、互动星图与数据肖像~Tech, Human, Future opens its archive, atlas and data portrait|sound|outreach|||2026-12-31|site|2026-12-31-a54091d0cf
+2026-12-26|走进暨南大学校园~Campus programme at Jinan University||event|public-knowledge||2027-01-01|annual|visit
+2026-12-21|杭州开源人工智能基金会发展论坛~Hangzhou Open Source AI Foundation forum||event|ai open-source||2027-01-01|annual|forum
+2026-12-10|《2026 中国开源发展报告》评审稿开放逐页来源与复算材料~China report review draft shares a page-by-page source index|cosd|outreach|||2026-12-10|site|2026-12-10-432ff00b9c
+2026-12-06|《2026 全球开源发展报告》六章研究材料归档~The global report team archives six chapters of research|gosd|outreach|||2026-12-06|site|2026-12-06-8718be013a
+2026-12-04|ModelRank 研究发表于 ACM TOSEM，探讨模型复用影响力~ACM TOSEM publishes the ModelRank study on model reuse|model|research|||2026-12-04|site|2026-12-04-b89a20f4c6
+2026-12-04|OpenDigger 开放 GitHub 公开事件小时归档~OpenDigger shares hourly archives of public GitHub events|hours|release|||2026-12-04|site|2026-12-04-80404671c7
+2026-11-21|开放原子开发者大会~OpenAtom Developer Conference||event|open-source||2027-01-01|annual|opensummit
+2026-11-02|《开源评价学》英文专著公开全文并邀请评审~Open Source Evaluatology opens for public review|book|outreach|||2026-11-02|site|2026-11-02-395d9e2b36
+2026-10-30|AI 开源通识课程 AtomGit 版开放实践教学材料~AIOS101 shares hands-on learning materials for AtomGit|atom|education|||2026-10-30|site|2026-10-30-a26c97899b
+2026-10-29|AI 开源通识课 AIOS101 开放前六章自学评审~AIOS101 opens its first six chapters for review|aios|education|||2026-10-29|site|2026-10-29-e84707f89b
+2026-10-28|开源北斗首版上线，开放全球观测、AI 雷达与开源星系~OpenDipper introduces global observation, AI Radar and Open Galaxy|dipper|release|||2026-10-28|site|2026-10-28-d1d8df9c5d
+2026-10-22|CNCC 中国计算机大会~China National Computer Congress 2026||event|ai open-source|成都~Chengdu|2027-01-01|annual|cncc
+2026-10-10|X-lab AI 发布《AI 普惠宣言》~X-lab AI releases its AI for All manifesto|all|lab|||2026-10-10|site|2026-10-10-feafc03297
+2026-07-07|AI for Good 全球峰会~AI for Good Global Summit 2026|https://aiforgood.itu.int/summit26/practical-information/|event|ai public-knowledge|日内瓦~Geneva|2027-01-01|annual|itu
+2026-05-10|软件工程教学研讨会~Software engineering education seminar||event|public-knowledge open-source|武汉~Wuhan|2027-01-01|annual|teaching
+2026-05-05|GOSIM 巴黎大会~GOSIM Paris 2026|https://paris2026.gosim.org/|event|ai open-source|巴黎~Paris|2027-01-01|annual|gosim

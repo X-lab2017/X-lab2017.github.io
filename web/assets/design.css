@@ -259,3 +259,34 @@ footer {background:var(--paper);border-top:1px solid var(--line);font-size:14px}
   h1,h2,h3 {break-after:avoid}
   p {orphans:3;widows:3}
 }
+
+/* Keep News and Numbers in the main navigation and all four counts in reach. */
+#nav {gap:clamp(12px,1.35vw,24px)}
+@media(min-width:1041px) and (max-width:1280px) {
+  .head {width:94%;gap:11px}
+  #nav {gap:clamp(8px,1vw,12px)}
+  #nav a {font-size:14px}
+  .tools {gap:13px}
+  .tools .language {padding-left:12px}
+  .head .logo {width:96px}
+}
+@media(max-width:1040px){#nav{gap:0}}
+.front-stats {border-block:1px solid var(--line);display:grid;grid-template-columns:1.2fr repeat(4,1fr);align-items:center;padding-block:27px;margin-top:32px}
+.front-stats .more {font:500 1.32rem/1.4 var(--serif);color:var(--ink)}
+.front-stats small {display:block;color:var(--dim);font-size:.86rem}
+.front-stats>a {border-left:1px solid var(--line);padding-left:clamp(14px,2.6vw,40px);display:grid;gap:3px}
+.front-stats strong {font:400 2.36rem/1.07 var(--serif);font-variant-numeric:lining-nums}
+.front-stats span {font-size:.94rem;color:var(--text)}
+.front-stats>a:hover span {color:var(--blue)}
+.home-feeds {margin-top:16px}
+@media(max-width:870px){
+  .front-stats {grid-template-columns:repeat(4,1fr);gap:20px 0;padding-block:21px}
+  .front-stats>div {grid-column:1/-1;display:flex;align-items:baseline;gap:8px 17px;flex-wrap:wrap}
+  .front-stats>a:first-of-type {border:0;padding-left:0}
+}
+@media(max-width:580px){
+  .front-stats {grid-template-columns:repeat(2,1fr)}
+  .front-stats>a:nth-of-type(odd){border:0;padding-left:0}
+  .front-stats strong {font-size:2rem}
+  .front-stats span{font-size:.88rem}
+}

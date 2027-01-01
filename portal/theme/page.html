@@ -28,6 +28,8 @@
 <link rel="alternate" hreflang="x-default" href="{{home+url(key,not en)}}">
 <link rel="alternate" hreflang="zh-CN" href="{{home+url(key,en)}}"><link rel="alternate" hreflang="en" href="{{home+url(key,not en)}}">
 <link rel="alternate" type="text/markdown" href="{{home+url(key)}}index.md">
+{% if key in ['news','home','numbers'] %}<link rel="alternate" type="application/atom+xml" title="X-lab · {{T.news}}" href="{{home}}/data/{{lang}}/news.atom">{% endif %}
+{% if key=='numbers' %}<link rel="alternate" type="application/json" href="{{home}}/data/{{lang}}/numbers.json">{% endif %}
 {% if key=='impact' %}<link rel="alternate" type="application/atom+xml" title="X-lab Impact" href="{{home+impact_feed}}">{% endif %}
 <link rel="describedby" type="text/plain" href="{{home}}/llms.txt">
 <link rel="describedby" type="application/json" href="{{home}}/data/index.json">
@@ -51,6 +53,8 @@
 {% if key!='home' %}<link rel="stylesheet" href="{{asset('research.css')}}">{% endif %}
 {% if key in ['home','neo-lab','people'] %}<link rel="stylesheet" href="{{asset('decade.css')}}">{% endif %}
 <link rel="stylesheet" href="{{asset('directions.css')}}">
+{% if key in ['news','numbers'] %}<link rel="stylesheet" href="{{asset('bulletin.css')}}">
+<script defer src="{{asset('bulletin.js')}}"></script>{% endif %}
 <noscript><style>
 #ask,#burger,#theme,.print-tabs,.chooser,.filters button {display:none}
 @media(max-width:1040px){.top{position:static}.head{flex-wrap:wrap;padding-top:6px;gap:0}#nav{position:static;display:grid;order:3;width:100%;grid-template-columns:repeat(2,1fr);padding:6px 0;border-bottom:none}#nav a{padding:4px 0}}
@@ -64,7 +68,7 @@
 <header class="top"><div class="wrap head">{{logo()}}
 <nav id="nav" aria-label="{{t('主导航~Main navigation')}}">
 <a class="navmobile" href="{{url('home')}}">{{T.home}}</a>
-{% for k in ['research','publications','projects','learn','people','impact','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=='research' and (focus or key=='opendigger-2') %}aria-current="true"{% elif k=={'insights':'publications','atlas':'projects','lineage':'research','news':'about','neo-lab':'about','decade':'about','archive':'projects','stories':'about','numbers':'about'}.get(key) %}aria-current="true"{% endif %}>{{T[k]}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>{% endfor %}
+{% for k in ['research','publications','projects','learn','people','impact','news','numbers','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=='research' and (focus or key=='opendigger-2') %}aria-current="true"{% elif k=={'insights':'publications','atlas':'projects','lineage':'research','neo-lab':'about','decade':'about','archive':'projects','stories':'about'}.get(key) %}aria-current="true"{% endif %}>{{t('新闻~News') if k=='news' else t('数说~Numbers') if k=='numbers' else T[k]}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>{% endfor %}
 {% for k in ['neo-lab','insights','agents'] %}<a class="navmobile" href="{{url(k)}}">{{T[k]}}</a>{% endfor %}
 </nav>
 <div class="tools">
@@ -76,6 +80,7 @@
 </div></div></header>
 <main id="main">
 {% if key=='home' %}{% include 'home.html' %}
+{% elif key in ['news','numbers'] %}{% include 'bulletin.html' %}
 {% elif focus %}{% include 'direction.html' %}
 {% elif key=='opendigger-2' %}{% include 'observatory.html' %}
 {% elif key=='neo-lab' %}{% include 'declaration.html' %}
