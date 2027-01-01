@@ -1,10 +1,10 @@
 {% if key=='about' %}
 <section class="thesis" id="neo">
 <h2><a href="{{url('neo-lab')}}">{{t('迈向 Neo Lab · X-lab 十周年宣言~Towards a Neo Lab · Our tenth anniversary declaration')}}</a></h2>
-<p>{{t('X-lab 由王伟于 2017 年创立。我们希望在开源与人工智能驱动的创新研究领域走在世界最前列。判断这项工作是否有价值，要看世界各地的研究者能否用我们的数据、方法和工具独立验证结论，提出我们没有想到的新问题。~Founded by Wei Wang in 2017, we aim to lead research into how open source and AI shape innovation. Our test is whether independent researchers worldwide use our data, methods and tools to challenge our claims and ask new questions.')}}</p>
+<p>{{t('2017 年，X-lab 从华东师范大学出发。我们希望成为全球研究人工智能与开源创新的领先实验室。衡量这一目标的尺度，是世界各地有多少独立团队能够使用我们的数据和方法，提出更好的解释，开辟新的研究方向。~X-lab began at East China Normal University in 2017. Our ambition is to lead global research on AI and open source innovation. We will judge our progress by the independent teams that use our data and methods to develop better explanations and open new fields of research.')}}</p>
 <div class="pair">{{link('neo-lab',t('阅读宣言全文~Read the declaration'))}}{{link('neo-lab#questions',t('未来十年的问题~The next decade'))}}{{link('neo-lab#education',t('怎样培养人~Education'))}}</div>
-<p>{{t('以贡献评价为例。软件工程告诉我们一次修改怎样发生，网络科学帮助追踪协作关系，教育学追问人从中学到了什么，管理学与法学关心谁制定规则、谁享有权利、谁承担责任。不同学科对同一个问题给出互相补充、也可以彼此检验的解释。~Consider a single contribution. Software engineering tells us how a change happened. Network science traces who collaborated. Education asks what people learned. Management and law ask who makes the rules, who holds rights and who bears responsibility. Each discipline helps test the others’ explanations.')}}</p>
-<div class="pair">{{link('research',T.research)}}{{link('impact#public',t('从国家战略到产业实践~Public priorities and industry'))}}</div></section>
+<p>{{t('谁能看见一项贡献的价值？开源社区需要识别长期维护，企业需要判断技术依赖，高校需要知道学生能否独立解决问题。我们将软件工程、网络科学、管理学与教育学带到同一张研究桌上，让开源治理标准、协作数据与课堂实践彼此检验。~What makes a contribution count? Communities need to recognise long-term maintenance, companies need to understand technical dependencies and universities need to assess independent thinking. We bring software engineering, network science, management and education together to test our ideas against governance standards, collaboration data and classroom practice.')}}</p>
+<div class="pair">{{link('impact#standards',t('开源治理标准~Governance standards'))}}{{link('learn#platform',t('水杉在线~ShuiShan Online'))}}{{link('impact#public',t('从国家战略到产业实践~Public priorities and industry'))}}</div></section>
 <section class="part">{{bar('NEO LAB　/　2017 — 2027',t('我们希望怎样组织研究~How we want to organise research'))}}
 <div class="triptych">{% for h,desc,dest,act in [
 ('一起提问题~Frame questions together','让一线工程师讲清障碍，让政策研究者提出公共目标，让教师和学生把两者变成可以检验的研究设计。~Engineers describe constraints, policy researchers identify public goals, and students and teachers shape testable studies.','impact#industry','产业中的问题~Industry questions'),
@@ -43,8 +43,14 @@
 {% include "people.html" %}
 <section id="coauthors" class="part">{{bar('CURRENT COLLABORATIONS',t('从近期作品认识研究者~Meet researchers through their work'),'publications',T.publications)}}
 <p class="intro">{{t('以下按公开署名列出合作作者，包含校外研究者。作者顺序沿用原作。~Collaborators are listed in publication order, including colleagues at other institutions.')}}</p>
-{% for i,tag in [('modelrank','模型复用 · ACM TOSEM~Model reuse · ACM TOSEM'),('ose','开源评价学 · 英文专著~Open Source Evaluatology · Monograph'),('dynamics','OpenRank 动力学~OpenRank dynamics'),('annotation','大语言模型与项目标注~Project annotation with language models')] %}
-<a class="stack" href="{{url('publications#'+i)}}"><strong>{{t(tag)}}</strong><span>{{pubs[i].authors}}</span>{{ic('right',18)}}</a>{% endfor %}</section>
+<div class="credits">
+{% for i,p in pubs.items() %}
+  <article id="credit-{{i}}"><div><small>{{p.year}} · {{p.journal}}</small><h3><a href="{{url('publications#'+i)}}">{{p.title}}</a></h3><p>{{p.authors}}</p></div>
+  <div class="pair">{{link(p.url,t('原文~Source'),'more','out')}}{% if p.kind=='paper' %}<a href="/data/{{lang}}/citations/{{i}}.bib" download>BibTeX {{ic('down',14)}}</a>{% endif %}</div></article>
+{% endfor %}
+</div></section>
+<section class="part" id="books">{{bar('BOOKS',t('教材与译著署名~Book and translation credits'),'learn#reading',t('课程书目~Reading list'))}}
+{% for year,cat,title,credit,publisher in readings %}<article class="register"><span>{{year}}</span><div><h4>{{title}}</h4><p>{{credit}}</p></div><small>{{publisher}}</small></article>{% endfor %}</section>
 <section class="part">{{bar('RESEARCH COMMUNITY',t('在大学与社区之间~University and community'))}}
 {{stack('2025.10.17',t('华东师大 X-lab AI 开源社区入选上海市 AI 开源奖励计划~ECNU’s X-lab AI community selected for Shanghai’s AI open source incentive programme'),'https://www.ecnu.edu.cn/info/1094/70562.htm')}}
 {{stack('2024.12.11',t('开源评价学框架与华东师大国际（开源）评价科学与工程研究中心~The research centre at ECNU and the framework for open source evaluatology'),'https://www.ecnu.edu.cn/info/1094/68313.htm')}}

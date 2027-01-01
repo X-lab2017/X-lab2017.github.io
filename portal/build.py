@@ -11,7 +11,7 @@ HOST="https://www.x-lab.info"
 GH="https://github.com/X-lab2017"
 PAGES={
  'home':'首页~Home','research':'研究方向~Research','publications':'学术成果~Publications','projects':'数据与项目~Projects','insights':'报告与洞察~Insights',
- 'learn':'人才培养~Education','people':'师生与校友~People','will':'王伟~Wei Wang','impact':'全球影响力~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
+ 'learn':'人才培养~Education','people':'师生与校友~People','impact':'全球影响力~Impact','about':'关于我们~About','join':'参与合作~Collaborate',
  'lineage':'开放模型派生网络~Model derivation network','archive':'研究档案~Research archive',
  'decade':'十年历程~Our first decade','news':'实验室动态~News','atlas':'研究图谱~Research atlas',
  'numbers':'数说 X-lab~X-lab in numbers','stories':'实验室故事~Lab stories','neo-lab':'十周年宣言~Anniversary declaration','agents':'Agent 访问指南~Agent guide',
@@ -126,17 +126,17 @@ def build(dest):
         def index_item(name,desc,to,kind,extra=''):
             index.append([name,desc,target(to),kind,extra])
         for title,answer,to,keywords in guided: index_item(title,answer,to,t('常见问题~Guide'),keywords)
-        index_item(t('王伟 · 实验室创始人~Wei Wang · Founder'),t('华东师范大学教授，研究开源评价、数字教育与开放创新。~Professor at East China Normal University. Open source evaluation, education and open innovation.'),'people#will',titles['people'],'Will 王伟 Wei Wang 教授')
+        index_item(t('创始人与学术服务~Founder and academic service'),t('开源评价、数字教育与开放创新~Open source evaluation, education and open innovation'),'people#will',titles['people'],'王伟 Wei Wang Wang Wei Will 教授')
         for id,level,title,question,desc,href,cta in courses:
             index_item(title,question,'learn#'+id,levels[level]+' · '+titles['learn'],desc+' '+cta)
         for id,year,level,name,desc,ref in paths:
-            index_item(name,desc,'people#'+id,year+' · '+levels[level],id.replace('-',' ')+' '+names_zh[id]+' '+t('同学 成长 级~Student cohort'))
+            index_item(t('学生与校友~Students and alumni'),desc,'people#'+id,year+' · '+levels[level],name+' '+id.replace('-',' ')+' '+names_zh[id]+' '+t('同学 成长 级~Student cohort'))
         for year,category,title,credit,publisher in readings:
-            index_item(title,credit,'learn#reading',year+' · '+publisher,t('教材 译著~Books translations'))
+            index_item(title,publisher,'learn#reading',year+' · '+t('教材与译著~Books'), credit)
         for area,period,org,topic in projects:
             index_item(org,topic,'impact#'+('industry' if area=='industry' else 'programmes'),period,t('合作 课题~Research projects'))
         for area,org,role,ref in service:
-            index_item(org,role,'will#service',titles['will'],titles['impact']+' '+area)
+            index_item(org,role,'people#service',titles['people'],titles['impact']+' '+area)
         index_item(t('五项开源治理标准~Five open source governance standards'),'T/CESA 1270 · 2023','impact#standards',titles['impact'],'标准 贡献者 企业治理 社区 governance standards')
         index_item(t('毕业季合影~Graduation photos'),t('两张合影与同学的故事。~Two photographs and the stories of our students.'),'people#photo',titles['people'],'合照 校园 毕业照 group photo')
         index_item(t('跨国合作研究~International research collaboration'),t('在不同社区复现研究、对比地区差异、共同设计教学实验。~Replicate a finding, compare ecosystems or test learning across classrooms.'),'join#international',titles['join'],'international global collaborate research partner 国际合作 联合研究')
@@ -163,9 +163,8 @@ def build(dest):
             index.append([node['name'],node['desc'],address,groups[node['g']],node['status']+' '+node['id']+' '+node['repo']])
         for year,title,desc,link,key in history: index_item(title,desc,'decade#y'+year,year)
         for ident,title,question,body,chain,ref,refname in stories: index_item(title,question,'stories#'+ident,titles['stories'],body)
-        for name,project,source in activity: index_item(name,project,source,t('交流档案~Seminar archive'))
-        for kind,names in people:
-            for name in names: index_item(name,t('2024 年官网名录~2024 directory'),'people#directory',titles['people'],kind)
+        for name,project,source in activity: index_item(project,t('组会与分享者~Seminars and speakers'),'people#speakers',titles['people'],name)
+        index_item(t('2024 年师生与校友名录~2024 people and alumni directory'),titles['people'],'people#directory',titles['people'],' '.join(n for _,names in people for n in names))
         for story in records['news']:
             index_item(story['title'],story['date'],story['cite_url'].removeprefix(HOST),titles['news'])
         payload=json.dumps(dict(index=index,nodes=data,groups=groups,faq=len(guided)),ensure_ascii=False,separators=(',',':'))
@@ -196,6 +195,16 @@ def build(dest):
                     put(dest/'en/index.md',md)
                 elif not en and key!='home':
                     alias(dest/'zh'/path.lstrip('/'),url(key))
+        # Old faculty profile permalinks now open the same section inside People.
+        for old in (['en/will'] if en else ['will','zh/will']):
+            target_page=url('people')
+            target_anchor=target_page+'#will'
+            put(dest/old/'index.html','<!doctype html><html lang="'+('en' if en else 'zh-CN')+'"><meta charset="utf-8">'
+                '<title>'+titles['people']+' · X-lab</title><link rel="canonical" href="'+HOST+target_page+'">'
+                '<script>location.replace("'+target_page+'"+location.search+(location.hash||"#will"))</script>'
+                '<noscript><meta http-equiv="refresh" content="0;url='+target_anchor+'"></noscript>'
+                '<a href="'+target_anchor+'">'+titles['people']+'</a></html>')
+            put(dest/old/'index.md','['+titles['people']+']('+HOST+target_anchor+')')
         for old,key in LEGACY.items():
             alias(dest/('' if en else 'zh')/old/'index.html',url(key))
     exports.write_feeds(dest,HOST,editions,put)

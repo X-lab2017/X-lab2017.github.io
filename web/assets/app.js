@@ -182,6 +182,16 @@ document.addEventListener('keydown',e=>{
       start=null;
     });
   }
+  function openProfile() {
+    const profile=document.querySelector('.profile-panel');
+    const target=document.getElementById(location.hash.slice(1));
+    if (profile && target && profile.contains(target) && !profile.open) {
+      profile.open=true;
+      requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+  }
+  openProfile();
+  window.addEventListener('hashchange',openProfile);
   function revealTopic(){
     if(document.body.dataset.page!=='atlas')return;
     const topic=document.getElementById(location.hash.slice(1));
@@ -212,23 +222,22 @@ document.addEventListener('keydown',e=>{
   }
 })();
 
-// Keep copy optional. Selecting the text and downloading the file also work offline.
+// Retrieve the official citation on demand and preserve its original authorship.
 for (const button of document.querySelectorAll('[data-copy]')) {
   const en=document.documentElement.lang==='en';
   button.hidden=false;
   button.addEventListener('click',async()=>{
-    const code=button.closest('.citation').querySelector('code');
+    const file=button.closest('.citation').querySelector('a[download]');
     const status=button.parentNode.querySelector('[role=status]');
     try {
-      await navigator.clipboard.writeText(code.textContent);
+      const response=await fetch(file.href);
+      if(!response.ok)throw new Error('Citation unavailable');
+      const text=await response.text();
+      if(!text.startsWith('@'))throw new Error('Expected BibTeX');
+      await navigator.clipboard.writeText(text);
       status.textContent=en?'Copied':'已复制';
     } catch {
-      const range=document.createRange();
-      range.selectNodeContents(code);
-      const selection=window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent=en?'Text selected. Use Copy or download the file.':'已选中，请手动复制或下载文件。';
+      status.textContent=en?'Use the download link for the full citation.':'请使用下载链接获取完整引用。';
     }
   });
 }

@@ -1,7 +1,7 @@
 {% set navs={
 'learn':[('learn#undergraduate','本科生~Undergraduate'),('learn#graduate','研究生~Graduate'),('learn#openrank','贡献与学习~Contributions and learning'),('learn#platform','水杉在线~ShuiShan'),('learn#community','社区导师~Mentoring'),('learn#reading','教材与译著~Books'),('learn#open','开放课程~Open courses')],
-'will':[('will#position','学术简介~Profile'),('will#experience','教学与科研~Appointments'),('will#service','社会服务~Service'),('people','师生与校友~People')],
-'people':[('people#will','创始人~Founder'),('people#paths','学生成长~Students'),('people#coauthors','合作研究~Co-authors'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')],
+
+'people':[('people#will','创始人~Founder'),('people#service','学术服务~Service'),('people#paths','学生成长~Students'),('people#coauthors','合作研究~Co-authors'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')],
 'about':[('neo-lab','十周年宣言~Declaration'),('decade','十年历程~Our decade'),('stories','实验室故事~Stories'),('news','实验室动态~News'),('numbers','数说 X-lab~In numbers'),('archive','档案~Archives')],
 'projects':[('atlas','主题索引~Topic index'),('numbers','数说 X-lab~In numbers'),('archive','早期项目~Archives')],
 'publications':[('insights','报告与洞察~Reports'),('learn#reading','教材与译著~Textbooks'),('impact#standards','治理标准~Standards'),('archive','研究档案~Archives')],
@@ -10,15 +10,17 @@
 'join':[('join#international','国际合作~International research'),('join#team','机构合作~Institutions'),('join#learn','学习研究~Learning'),('join#build','项目贡献~Contribute'),('join#contact','联系实验室~Contact')],
 'archive':[('decade','十年历程~Timeline'),('stories','实验室故事~Stories'),('people#directory','历史名录~Directory'),('people#photo','校园合影~Graduation')]
 } %}
-{% set tone = 1 if key in ['publications','insights','numbers','news','lineage'] else 2 if key in ['people','will','learn','stories','decade'] else 3 if key in ['join','agents','projects'] else 0 %}
+{% set tone = 1 if key in ['publications','insights','numbers','news','lineage'] else 2 if key in ['people','learn','stories','decade'] else 3 if key in ['join','agents','projects'] else 0 %}
 <section class="pagehero tone-{{tone}}"><div class="wrap"><div>
 <h1>{{(t('关于 X-lab~About X-lab') if key=='about' else T[key])}}</h1><p>{{description}}</p></div>
-{% if key!='atlas' %}<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="{{asset('margin-'+tone|string+'.svg')}}"></div>{% endif %}
+{% if key=='people' %}
+<figure class="pixel-class"><a href="#photo"><img width="1536" height="1024" src="{{asset('neo-campus.webp')}}" alt="{{t('两张毕业合影的像素艺术合成，查看校园原照~Pixel art inspired by two graduation photographs. View the originals.')}}"></a>
+<figcaption>{{t('AI 像素合影 · 取材于两张毕业照~AI pixel art based on two graduation photographs')}} <a href="#photo">{{t('查看原照~Originals')}} {{ic('right',14)}}</a></figcaption></figure>
+{% elif key!='atlas' %}<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="{{asset('margin-'+tone|string+'.svg')}}"></div>{% endif %}
 </div></section>
 {% if key in navs %}<div class="guidebar"><div class="wrap">{% for dest,tag in navs[key] %}<a href="{{url(dest)}}">{{t(tag)}}</a>{% endfor %}</div></div>{% endif %}
 <div class="wrap pagebody">
-{% if key=='will' %}{% include 'profile.html' %}
-{% elif key in ['publications','archive','lineage'] %}{% include "scholar.html" %}{% elif key=='projects' %}
+{% if key in ['publications','archive','lineage'] %}{% include "scholar.html" %}{% elif key=='projects' %}
 {{initiative()}}
 {{filter_themes()}}
 <div class="filters" aria-label="{{t('按类型筛选~Filter by area')}}"><button data-filter="all" aria-pressed="true">{{t('全部~All')}} · {{current|length}}</button>{% for g in groups %}<button data-filter="{{loop.index0}}" aria-pressed="false">{{g}}</button>{% endfor %}</div>
@@ -121,7 +123,7 @@
 {% for s,n in [('2025-Spring','2025 · 春季'),('2024-Autumn','2024 · 秋季'),('2024-Spring','2024 · 春季')] %}{{stack('OpenARS',s if en else n,gh+'/open-research/blob/main/OpenARS-'+s+'.md')}}{% endfor %}
 {{stack('2021 — 2024',t('开源研究分享组会~Research seminar archives'),gh+'/open-research/tree/main/agenda')}}</section>
 {% elif key=='people' %}
-{% include "lab.html" %}<section class="part">
+{% include "lab.html" %}<section class="part" id="speakers">
 {{bar('OPENARS · 2025',t('从一场组会认识一位分享者~Meet the speakers'),gh+'/open-research/blob/main/OpenARS-2025-Spring.md',t('原始日程~Schedule'))}}
 {% for name,topic,src in activity %}{{stack(name,topic,src)}}{% endfor %}
 </section><section class="part" id="directory">{{bar('ARCHIVE · 2024',t('2024 年师生与校友名录~2024 people and alumni directory'),gh+'/X-lab2017.github.io/blob/6ff125ccb46a24c362a98dfb87e54b0c2c65a587/docs/zh/Members/members.md',t('原始记录~Source'))}}
@@ -131,7 +133,7 @@
 {% elif key=='decade' %}
 <div class="pair intro">{{link('neo-lab',T['neo-lab'])}}{{link('stories',T.stories)}}{{link('archive',T.archive)}}{{link('numbers',T.numbers)}}</div>
 <div class="archive-nav">{% for y,a,b,u,i in history %}<a href="#y{{y}}">{{y}}</a>{% endfor %}</div>
-{% for y,a,b,u,i in history %}<article class="milestone" id="y{{y}}"><span>{{y}}</span><div><h2>{{a}}</h2><p>{{b}}</p>{{direction_links(tags.projects[i])}}<div class="pair">{{link(u,t('投稿十周年~Send a memory') if y=='2027' else t('查阅原始记录~Source record'),'more','out')}}{% if y!='2027' %}{{link('atlas#'+i,t('延伸探索~Explore further'),'more','atlas')}}{% endif %}{% if y=='2020' %}{{link('stories#wuhan',t('那次公益行动~Volunteer action'))}}{{link(gh+'/github-analysis-report-2019',t('年报分析~Annual analysis'))}}{% elif y=='2021' %}{{link('learn#governance',t('研究生开源课~Graduate course'))}}{% elif y=='2022' %}{{link('learn#reading',t('第一批开源译著~Early translations'))}}{% elif y=='2023' %}{{link('impact#standards',t('五项开源治理标准~Governance standards'))}}{{link('learn#community',t('开源之夏~OSPP'))}}{% elif y=='2024' %}{{link('learn#platform',t('水杉在线~ShuiShan Online'))}}{{link('https://www.ecnu.edu.cn/info/1094/68313.htm',t('开源评价学与研究中心~Evaluatology at ECNU'),'more','out')}}{% elif y=='2025' %}{{link('will#service',t('开源创新国际交流~International exchange'))}}{{link('https://www.ecnu.edu.cn/info/1094/70562.htm',t('X-lab AI 开源社区~X-lab AI community'),'more','out')}}{% elif y=='2026' %}{{link('publications',t('年度成果选读~Selected work'))}}{% elif y=='2027' %}{{link('neo-lab',t('迈向 Neo Lab · 十周年宣言~Towards a Neo Lab · Declaration'))}}{% endif %}</div></div></article>{% endfor %}
+{% for y,a,b,u,i in history %}<article class="milestone" id="y{{y}}"><span>{{y}}</span><div><h2>{{a}}</h2><p>{{b}}</p>{{direction_links(tags.projects[i])}}<div class="pair">{{link(u,t('投稿十周年~Send a memory') if y=='2027' else t('查阅原始记录~Source record'),'more','out')}}{% if y!='2027' %}{{link('atlas#'+i,t('延伸探索~Explore further'),'more','atlas')}}{% endif %}{% if y=='2020' %}{{link('stories#wuhan',t('那次公益行动~Volunteer action'))}}{{link(gh+'/github-analysis-report-2019',t('年报分析~Annual analysis'))}}{% elif y=='2021' %}{{link('learn#governance',t('研究生开源课~Graduate course'))}}{% elif y=='2022' %}{{link('learn#reading',t('第一批开源译著~Early translations'))}}{% elif y=='2023' %}{{link('impact#standards',t('五项开源治理标准~Governance standards'))}}{{link('learn#community',t('开源之夏~OSPP'))}}{% elif y=='2024' %}{{link('learn#platform',t('水杉在线~ShuiShan Online'))}}{{link('https://www.ecnu.edu.cn/info/1094/68313.htm',t('开源评价学与研究中心~Evaluatology at ECNU'),'more','out')}}{% elif y=='2025' %}{{link('people#service',t('开源创新国际交流~International exchange'))}}{{link('https://www.ecnu.edu.cn/info/1094/70562.htm',t('X-lab AI 开源社区~X-lab AI community'),'more','out')}}{% elif y=='2026' %}{{link('publications',t('年度成果选读~Selected work'))}}{% elif y=='2027' %}{{link('neo-lab',t('迈向 Neo Lab · 十周年宣言~Towards a Neo Lab · Declaration'))}}{% endif %}</div></div></article>{% endfor %}
 <div id="universe" class="by-topic"><a id="globe" href="{{url('atlas')}}">{{T.atlas}}</a><a id="motion" href="{{url('neo-lab')}}">{{T['neo-lab']}}</a></div>
 {% elif key=='stories' %}
 {% for id,title,q,body,ch,ref,refname in stories %}<article class="essay" id="{{id}}"><small>{{'%02d'|format(loop.index)}} / {{stories|length}}</small><div><h2>{{title}}</h2><h3>{{q}}</h3><p>{{body}}</p>{{direction_links(tags.stories[id])}}<div class="chips">{% for i in ch.split() %}<a href="{{url('atlas#'+i)}}">{{items[i].name}}</a>{% endfor %}</div><div class="pair">{{link(ref,refname,'more','out')}}{% if id=='voices' %}{{link(items.future.link+'listen.html',t('带着问题找节目~Find a passage by question'),'more','out')}}{% elif id=='wuhan' %}{{link('people#wang-haoyue',t('参与者~Participants'))}}{{link('decade#y2020',t('回到 2020 年~Back to 2020'))}}{% elif id=='classroom' %}{{link('people#wang-jie',t('作者的经历~About the authors'))}}{{link('publications#leaderboard',t('对读企业研究~Compare the industry study'))}}{% endif %}</div></div></article>{% endfor %}
@@ -140,7 +142,7 @@
 <div class="stats broad">
 {% for value,caption,page in [(courses|length,'本科与研究生课程~Courses','learn#courses'),(paths|length,'学生成长记录~Student profiles','people#paths'),(readings|length,'教材与译著条目~Teaching and translation entries','learn#reading'),(projects|length,'科研与合作课题~Research and industry studies','impact#industry')] %}
 <div><a href="{{url(page)}}"><strong>{{value}}</strong><span>{{t(caption)}} {{ic('out',14)}}</span></a></div>
-{% endfor %}</div><p class="note">{{t('按本站选录条目计数，包括王伟个人承担的教学、合作研究和团队作品。系列教材按一条计算，学生按姓名计数。这里的数字只描述本站选录范围。~Counts refer to the selections on this site, including Wei Wang’s teaching, collaborative research and work by the lab. A book series counts once, as does each student.')}}</p></section>
+{% endfor %}</div><p class="note">{{t('按本站选录条目计数，包括课程、合作研究和团队作品。系列教材按一条计算，学生按姓名计数。这里的数字只描述本站选录范围。~Counts refer to the selections on this site, including courses, collaborative research and work by the lab. A book series counts once, as does each student.')}}</p></section>
 <div class="part">{% include "recent.html" %}</div>
 {{miniStats()}}<p class="note">{{stats.years[0].year}}{{t(' 年至 ~ to ')}}{{stamp}}{{t(' · 统计公开发起记录。~ · Publicly visible openings only.')}}</p>
 <section class="part">{{bar('01',t('公开协作的年度变化~Annual participation'))}}
@@ -169,7 +171,7 @@
 <article><span class="eyelabel">{{num}}</span><h3>{{t(title)}}</h3><p>{{t(detail)}}</p>{{link(ref,t(caption))}}</article>
 {% endfor %}</div>
 <div class="proposal"><p>{{t('请简单介绍研究问题、可以共享的公开材料和你愿意做的第一步。初次联系时请勿发送个人数据或受限资料。~In your first email, describe your question, the public evidence available and one step you would like to take. Please omit personal datasets and restricted material.')}}</p>
-<a class="more" href="mailto:wwang@dase.ecnu.edu.cn?subject=X-lab%20research%20collaboration">wwang@dase.ecnu.edu.cn {{ic('out',14)}}</a></div>
+<a class="more" href="mailto:wwang@dase.ecnu.edu.cn?subject=X-lab%20research%20collaboration">{{t('联系实验室~Contact the lab')}} {{ic('out',14)}}</a></div>
 </section>
 {{initiative()}}
 <section class="partner part" id="team">{{bar('COLLABORATION',t('带一个真实问题来~Bring us a question'),'join#contact',t('联系实验室~Contact us'))}}

@@ -90,14 +90,14 @@
   <div><p class="overline">{{t('共同记录~Contribute')}}</p><h2>{{t('你的工作走到了哪一步？~What did you build?')}}</h2></div>
   <div>
     <p>{{t('如果你在研究、开发或教学中用过我们的成果，或发现这里有需要更正的记录，请写信告诉我们。附上时间、具体做法和公开出处，并注明可以公开的内容与署名。我们会核查后再刊出。~If you used, adapted or stopped using our work, we’d like to hear why. Send a date, a description and a public source. Tell us what we may publish and how to credit you. We review submissions and corrections before publication.')}}</p>
-    <div class="pair"><a href="{{impact_mail}}">wwang@dase.ecnu.edu.cn {{ic('out',15)}}</a><a href="{{impact_feed}}">{{t('订阅案例更新~Subscribe to updates')}} · Atom</a></div>
+    <div class="pair"><a href="{{impact_mail}}">{{t('提交使用记录~Share a record')}} {{ic('out',15)}}</a><a href="{{impact_feed}}">{{t('订阅案例更新~Subscribe to updates')}} · Atom</a></div>
   </div>
 </section>
 <div class="wrap pagebody engagement-body">
   <details id="engagement">
     <summary>{{t('社会服务、产业合作与标准~Public service, industry projects and standards')}}<i></i></summary>
     <div class="engage-links pair">
-      {% for dest,tag in [('impact#public','公共事务~Public interest'),('impact#industry','产业合作~Industry'),('impact#programmes','研究课题~Programmes'),('impact#standards','治理标准~Standards'),('will#service','学术与行业任职~Professional service')] %}<a href="{{url(dest)}}">{{t(tag)}}</a>{% endfor %}
+      {% for dest,tag in [('impact#public','公共事务~Public interest'),('impact#industry','产业合作~Industry'),('impact#programmes','研究课题~Programmes'),('impact#standards','治理标准~Standards'),('people#service','学术与行业任职~Professional service')] %}<a href="{{url(dest)}}">{{t(tag)}}</a>{% endfor %}
     </div>
     {% include 'engagement.html' %}
   </details>

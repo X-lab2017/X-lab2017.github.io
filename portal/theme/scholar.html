@@ -6,14 +6,14 @@
 <article class="record" id="{{p.id}}" data-themes="{{tags.publications[p.id]|join(' ')}}" data-type="{{p.kind}}">
 <div class="recmeta"><strong>{{p.year}}</strong><span>{{labels[p.kind]}}</span>{{direction_links(tags.publications[p.id])}}</div>
 <div class="recbody"><span class="eyelabel">{{p.journal}}</span><h2><a href="{{p.url}}">{{p.title}}</a></h2>
-<div class="byline">{{p.authors}}</div><p>{{p.summary}}</p>
+<div class="byline"><a href="{{url('people#credit-'+p.id)}}">{{t('作者与署名~Authors and credits')}} {{ic('right',13)}}</a></div><p>{{p.summary}}</p>
 <div class="pair">{{link(p.url,t('论文原文~Paper') if p.kind=='paper' else (t('讲读版全文~Lecture edition') if p.id=='cosp' else t('查阅原文~Read the work')),'more','out')}}
 {% if p.second %}{{link(p.second,p.label,'more','out')}}{% endif %}
 {% if p.id=='modelrank' %}{{link('lineage',t('图解模型派生~Explore derivations'))}}{% elif p.id=='course' %}{{link('stories#classroom',t('课堂与产业~Classroom and industry'))}}{% elif p.id=='leaderboard' %}{{link('impact#industry',t('合作研究~Industry collaborations'))}}{% elif p.id=='hypercrx' %}{{link('people#lin-yiren',t('参与的同学~Student contributors'))}}{% elif p.id=='cosp' %}{{link('learn',T.learn)}}{% elif p.id=='ose' %}{{link('stories#monograph',t('写作缘起~Origin story'))}}{% endif %}</div>
 {% if p.kind=='paper' %}
 <details class="citation" data-skip-md="true">
 <summary>{{t('引用论文~Cite')}} · BibTeX</summary>
-<div><pre><code>{{citations[p.id]}}</code></pre>
+<div><p>{{t('引用文件保留完整作者名单与原作顺序。~The citation includes all authors in publication order.')}}</p>
 <div class="pair"><button hidden type="button" data-copy>{{t('复制引用~Copy BibTeX')}}</button><a href="/data/{{lang}}/citations/{{p.id}}.bib" download="xlab-{{p.id}}-{{lang}}.bib">{{t('下载引用~Download')}} .bib</a><span role="status"></span></div></div></details>
 {% endif %}
 </div></article>{% endfor %}</section>

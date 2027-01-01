@@ -80,7 +80,7 @@ def records(ctx):
                   cosp='review_and_working_editions', gosd26='research_materials')
     for key, p in ctx['pubs'].items():
         record = dict(id=key, title=p['title'], kind=p['kind'], year=int(p['year']),
-                      venue_or_edition=p['journal'], credit=p['authors'], description=p['summary'],
+                      venue_or_edition=p['journal'], credit=p['authors'], credit_url=address('people#credit-'+key), description=p['summary'],
                       status=status.get(key, 'published'), source_url=p['url'],
                       cite_url=address('publications#'+key))
         if p['kind']=='paper' or key=='ose':
@@ -128,9 +128,10 @@ def metadata(key, ctx, description, data):
     orgid = host+'/#lab'
     org = {'@type':'ResearchOrganization','@id':orgid, 'name':'X-lab Open Laboratory',
            'alternateName':['X-lab AI','X-lab 开放实验室'], 'foundingDate':'2017',
-           'url':host+'/', 'sameAs':[ctx['gh']], 'logo':host+'/assets/Horizontal_ColorLight.svg',
-           'founder':{'@type':'Person','@id':host+'/will/#person', 'name':'Wei Wang','alternateName':'王伟',
-                      'url':host+'/en/will/'}}
+           'url':host+'/', 'sameAs':[ctx['gh']], 'logo':host+'/assets/Horizontal_ColorLight.svg'}
+    if key=='people':
+        org['founder']={'@type':'Person','@id':host+'/people/#person','name':'Wei Wang',
+                        'alternateName':'王伟','url':host+url('people#will')}
     uri = host+url(key)
     main = {'@type':'WebPage','@id':uri+'#page','url':uri,'name':ctx['T'][key],
             'description':description, 'inLanguage':'zh-CN' if lang=='zh' else 'en',
@@ -148,8 +149,8 @@ def metadata(key, ctx, description, data):
         main.update({'@type':'WebPage','mainEntity':{'@type':'CreativeWork','name':'OpenDigger 2.0',
                      'creativeWorkStatus':'Research proposal','url':uri,'inLanguage':main['inLanguage'],
                      'description':description}})
-    elif key=='will':
-        main.update({'@type':'ProfilePage', 'mainEntity':{'@id':host+'/will/#person'}})
+    elif key=='people':
+        main.update({'@type':'CollectionPage','about':{'@id':orgid}})
     elif key=='neo-lab':
         main['mainEntity']={'@type':'Article', 'headline':ctx['declaration']['title']+' · '+ctx['T'][key],
             'datePublished':'2027-01-01', 'author':{'@id':orgid},'url':uri, 'inLanguage':main['inLanguage'],
@@ -174,7 +175,7 @@ def metadata(key, ctx, description, data):
             if key=='publications':
                 o.update(url=record['source_url'], creativeWorkStatus=record['status'])
                 if record['status']=='published': o['datePublished']=str(record['year'])
-                if record.get('authors'): o['author']=[{'@type':'Person','name':s} for s in record['authors']]
+                o['relatedLink']=host+url('people#credit-'+record['id'])
                 if record.get('doi'): o['identifier']='doi:'+record['doi']
             entries.append({'@type':'ListItem','position':len(entries)+1,'item':o})
         main.update({'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':entries}})
@@ -289,7 +290,7 @@ def write_feeds(dest, host, editions, put):
     put(dest/'llms-full.txt','\n---\n\n'.join(text for lang in ('en','zh') for text in editions[lang]['texts']))
     dump('data/index.json',feed)
     lines=['# X-lab Open Laboratory · X-lab 开放实验室','',
-        '> University-based research on open source, AI and innovation. Founded in 2017 and led by Wei Wang. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
+        '> University-based research on open source, AI and innovation. Founded in Shanghai in 2017. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
         'The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.','',
         '## Data and sources','',
         f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',

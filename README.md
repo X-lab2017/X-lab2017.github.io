@@ -8,19 +8,21 @@ Follow the two diagonals of the X. [AI](https://www.x-lab.info/en/themes/ai/) an
 
 **[Who builds on our work?](https://www.x-lab.info/en/impact/)** Follow the evidence through other teams’ code, research, teaching and community records. [Suggest or correct a case](https://www.x-lab.info/en/impact/#share) · [Review process](portal/IMPACT.md) · [Case data](https://www.x-lab.info/data/en/impact.json) · [Atom](https://www.x-lab.info/data/en/impact.atom)
 
+The [Neo Lab declaration](https://www.x-lab.info/en/neo-lab/) sets out our research agenda for 2027–2037. Its pixel-art night sky draws on two graduation photographs. The composite group portrait, original photographs, profiles and author lists are collected in [People](https://www.x-lab.info/en/people/). Citation files and bibliographic data retain the published bylines.
+
 To replicate a study, start with the paper and materials linked from its publication record. Download the [BibTeX collection](https://www.x-lab.info/data/en/papers.bib) or follow the [machine-readable index](https://www.x-lab.info/data/index.json). To suggest a correction, open a pull request with the original source, the date and a brief explanation. The public site is built from this branch with MkDocs.
 
 [中文首页](https://www.x-lab.info/zh/) · [十周年宣言](https://www.x-lab.info/neo-lab/) · [Agent 访问指南](https://www.x-lab.info/agents/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
 
 这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
-[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [全球影响力](https://www.x-lab.info/impact/) · [社会服务](https://www.x-lab.info/impact/#engagement) · [师生与校友](https://www.x-lab.info/people/) · [王伟](https://www.x-lab.info/will/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
+[前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [全球影响力](https://www.x-lab.info/impact/) · [社会服务](https://www.x-lab.info/impact/#engagement) · [师生与校友](https://www.x-lab.info/people/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
 
 ## 网站内容
 
 - [关于我们](https://www.x-lab.info/about/#neo) 介绍研究目标、跨学科协作和人在 AI 辅助研究中的责任。[十年历程](https://www.x-lab.info/decade/) 按年记事，[实验室故事](https://www.x-lab.info/stories/) 从具体问题出发追溯原始记录。
-- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 从毕业合影写起，提出未来十年的研究问题与育人设想。首页与师生页保留两张毕业合影。首页的 X 连接「人工智能与开源」「数据与公共知识」。[研究图谱](https://www.x-lab.info/atlas/)保留完整的项目网络。模型派生网络在独立的研究页面展示。
-- [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。毕业合影只配场景说明，不据照片判断人物、年份或身份。
+- [迈向 Neo Lab](https://www.x-lab.info/neo-lab/) 提出 2027—2037 年的研究问题与育人设想，以「开源点亮未来」作脚注。首页与宣言共用校园像素夜景，首页以三组外部使用记录呈现研究影响。首页的 X 连接「人工智能与开源」「数据与公共知识」。[研究图谱](https://www.x-lab.info/atlas/)保留完整的项目网络。模型派生网络在独立的研究页面展示。
+- [师生与校友](https://www.x-lab.info/people/#paths) 选录同学在不同培养阶段的项目和研究经历。材料来自《开源点亮未来》、同学成长记录、论文与公开组会。按入学年级列示，独立保留原站历史分组。人物介绍、作者名单和两张毕业合影仅在师生页展示，原个人主页链接跳转到该页。保留书目数据与 BibTeX 的完整署名。两幅 AI 像素画取材于合影，合成画不作考证人物、年份或身份的依据。
 - 课程、教材、项目及个人服务按 2026 年学术简历与公开材料整理。页面区分个人经历、学校平台、实验室项目、合作研究及社区活动。简历与演讲材料原件不入库。编辑者可参考[校方介绍](https://www.ecnu.edu.cn/info/1094/70562.htm)、[水杉在线案例](https://www.ecnu.edu.cn/info/1094/66080.htm)、[中国科协记录](https://www.cast.org.cn/xw/qgxh/ZHXX/art/2025/art_d75616fd4acd4a63b89fe265e1b4f728.html)和[组会与论文档案](https://github.com/X-lab2017/open-research)。
 - 新内容采用中英双语、稳定锚点和站内搜索。更新模板后检查对应英文版、手机菜单、图注切换和筛选链接。英文版的学生姓名保留汉字和罗马字拼写，优先采用本人提供的署名。两张合影用于本网站的实验室历史与团队展示，转载前请联系实验室确认授权。
 

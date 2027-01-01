@@ -29,8 +29,11 @@ body > :not(.share), .cover-links, .abstract, figcaption, .map-label, .date {dis
 .share.essay-cover .overline {color:#b1e8d4}
 .share.essay-cover h1 {font-size:66px}
 .share.essay-cover h1:lang(en) {font-size:66px}
-.share.essay-cover .guiding {font-size:25px}
-.share .engraved-mark {width:100%}
+.share.essay-cover {grid-template-columns:49% 49%;gap:2%;padding-right:50px}
+.share.essay-cover .sky-art {width:100%}
+.share.essay-cover .sky-art img {width:100%;height:auto;border:1px solid #477573}
+.share.essay-cover .guiding {font-size:23px}
+.share .lab-stamp {font-size:14px}
 .share.impact-cover {grid-template-columns:43% 55%;gap:2%;background:linear-gradient(95deg,var(--bg),var(--wash))}
 .share.impact-cover .identity h1:lang(en) {font-size:75px}
 .share.impact-cover .pair {display:none}
@@ -50,6 +53,8 @@ def capture(browser, lang, path, essay, impact=False):
                           color_scheme='dark' if essay else 'light')
     page.route('**/*',local)
     page.goto('https://www.x-lab.info/'+path)
+    if essay:
+        page.evaluate("document.documentElement.dataset.theme='dark';document.querySelector('.logo source').media='all'")
     page.add_style_tag(content=STYLE)
     page.evaluate("""([essay, impact]) => {
         const cover=document.querySelector(impact ? '.impact-cover' : essay ? '.essay-cover' : '.opening');

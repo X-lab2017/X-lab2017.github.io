@@ -1,7 +1,7 @@
 {% set d=focus %}
 {% set peer=themes[d.opposite] %}
 {% set c=case_index[d.case] %}
-{% set person=profiles[d.profile] %}
+
 {% set story=story_index[d.story] %}
 {% set paper=pubs[d.work] %}
 {% set project=items[d.project] %}
@@ -13,7 +13,7 @@
     <div class="subject-print" data-skip-md="true">{{cross()}}</div>
   </section>
   <div class="subject-jumps">
-    <a href="#work">{{t('研究与方法~Research')}}</a><a href="#response">{{t('外部记录~Impact')}}</a><a href="#community">{{t('师生与实践~People')}}</a>
+    <a href="#work">{{t('研究与方法~Research')}}</a><a href="#response">{{t('外部记录~Impact')}}</a><a href="#community">{{t('研究实践~Practice')}}</a>
     <a href="#next">{{t('下一项研究~Open question')}}</a><a href="#reading">{{t('相关资料~Reading list')}}</a>
   </div>
   <section class="subject-row" id="work">
@@ -45,7 +45,7 @@
           {{link(items.future.link+'listen.html',t('带着问题找节目~Find a passage by question'),'more','out')}}
         {% endif %}
       </div>
-      <div class="person-note"><a href="{{url('people#'+d.profile)}}">{{person[3]}} {{ic('right',14)}}</a><p>{{person[4]}}</p></div>
+      <div class="person-note">{{link(url('people')+'?theme='+d.id+'#paths',t('认识这个方向的师生与校友~Meet students and alumni in this field'))}}</div>
     </div>
   </section>
   <section class="subject-row" id="next">
@@ -55,18 +55,17 @@
   <section class="subject-row" id="reading">
     <div><p class="overline">{{t('相关资料~Further reading')}}</p><h2>{{t('继续探索~Explore this theme')}}</h2></div>
     <div class="subject-library">
-      {% for series,page in [('research','research'),('projects','projects'),('publications','publications'),('courses','learn'),('people','people'),('impact','impact'),('stories','stories')] %}
+      {% for series,page in [('research','research'),('projects','projects'),('publications','publications'),('courses','learn'),('impact','impact'),('stories','stories')] %}
       <details{% if loop.first %} open{% endif %} id="browse-{{series}}">
         <summary>{{T[page]}} <small>{{d.members[series]|length}}</small></summary>
         <ul>
         {% for rid in d.members[series] %}
-          {% if series=='people' %}<li><a href="{{url('people#'+rid)}}">{{profiles[rid][3]}}</a></li>
-          {% elif series=='stories' %}<li><a href="{{url('stories#'+rid)}}">{{story_index[rid][1]}}</a></li>
+          {% if series=='stories' %}<li><a href="{{url('stories#'+rid)}}">{{story_index[rid][1]}}</a></li>
           {% else %}{% set r=by_id[series][rid] %}<li><a href="{{r.cite_url|replace(home,'')}}">{{r.get('name') or r.get('title') or r.get('subject')}}</a>{% if r.get('scope')=='archive' %} <small>{{T.archive}}</small>{% endif %}</li>
           {% endif %}
         {% endfor %}
         </ul>
-        {% if series in ['publications','projects','impact','people'] %}<a href="{{url(page)}}?theme={{d.id}}{{'#paths' if series=='people' else ('#cases' if series=='impact' else '')}}">{{t('按主题浏览~Browse filtered records')}} {{ic('right',15)}}</a>{% endif %}
+        {% if series in ['publications','projects','impact'] %}<a href="{{url(page)}}?theme={{d.id}}{{'#cases' if series=='impact' else ''}}">{{t('按主题浏览~Browse filtered records')}} {{ic('right',15)}}</a>{% endif %}
       </details>
       {% endfor %}
     </div>

@@ -5,10 +5,10 @@ publications|选录团队参与的论文、著作与报告。每项列出原文�
 projects|查找开源数据、研究方法、工具、报告和课程。早期项目单列在研究档案中。~Find open data, research methods, tools, reports and courses. Earlier projects are in the archive.
 insights|对读全球与中国开源发展报告，查阅统计口径、原始材料和治理标准。~Compare global and Chinese open source reports, their definitions, evidence and governance standards.
 learn|本科与研究生课程、公共教育平台、社区实践和自学资料。~Undergraduate and graduate courses, public learning platforms, community projects and self-study materials.
-people|从师生的项目、论文和社区实践认识 X-lab。历史名录保留原有分组。~Meet students, teachers and collaborators through their work. The historical directory preserves its original groupings.
-will|华东师范大学数据科学与工程学院教授、博士生导师，X-lab 开放实验室创始人。~Professor and doctoral supervisor, School of Data Science and Engineering, East China Normal University. Founder of X-lab.
+people|从校园到全球社区，认识 X-lab 的师生、校友、合作作者与开源贡献者。~Meet the students, alumni, researchers and open source contributors who connect X-lab to communities around the world.
+
 impact|谁在我们的工作上继续创新？从使用者的代码、论文、课纲和社区记录，追踪 X-lab 的数据、研究和学生走向何处。~Who builds on our work? Follow X-lab’s data, research and students through the code, papers, course syllabi and community records others publish.
-about|用开源的方法研究开源，透过开源观察人类创新。~We study open source in the open to understand how people innovate.
+about|扎根上海，面向全球。X-lab 是一间以开源连接国家战略、产业实践和高等教育的跨学科实验室。~X-lab is an interdisciplinary research laboratory in Shanghai. We use open source to connect public policy, industry and higher education worldwide.
 join|欢迎带着研究问题、复现记录、数据更正或合作需求联系我们。~We invite researchers, educators, industry partners and open source communities worldwide to propose a joint study.
 lineage|以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。~Follow 5,111 declared derivation links across a sample of 5,777 model versions.
 archive|保留历年项目、课程、研究工具和组会记录。这里的版本反映当时的工作。~Historical projects, courses, research tools and seminar records in their original context.
@@ -17,7 +17,7 @@ news|近期发表的研究、报告、课程与社区作品。~Recent research, 
 atlas|按主题查找项目、论文、课程和参与者。每项注明来源和相关工作的联系。~Follow annotated connections between projects, papers, courses and people.
 numbers|教学与社会服务选例、仓库快照和公开协作记录。每项统计单列样本和时间范围。~Teaching, public service, repository snapshots and collaboration records, with sample definitions and time windows.
 stories|从公益协作、课堂和产业实践回看研究问题的来历。~How volunteering, teaching and industry work shaped our research questions.
-neo-lab|人工智能如何扩展个人的创新能力，开源又如何将这种能力转化为整个社会可以持续积累的创新能力？~How does artificial intelligence expand an individual’s capacity to innovate, and how can open source turn that capacity into a lasting, growing ability to innovate across society?
+neo-lab|当每个人都有能力走得更快，人类能否因此走向更多不同的方向？X-lab 在第二个十年研究智能、开放协作与全球创新能力的演化。~If we can all move faster, will we venture in more directions? Our agenda for the next decade brings together AI, open collaboration and the evolution of innovation worldwide.
 agents|无需运行 JavaScript 或登录。可按页读取 Markdown，按主题获取 JSON，并回到原始资料核对。~No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.
 404|这个地址没有对应的页面，请从首页或站内搜索继续查找。~This page could not be found. Try the homepage or site search.
-opendigger-2|全球开源科技态势感知与情报服务体系。了解 OpenDigger 的公共数据、开源北斗和三个拟建专题观测站。~A research plan for tracking global open source technology, connecting public data with OpenDipper and three proposed pilot observatories.
+opendigger-2|全球开源科技态势感知与情报服务体系。以公开证据追踪技术演化，连接全球科研、产业与公共决策。~A proposal for a global observatory and technology intelligence service that traces the evolution of open source across research, industry and public policy.

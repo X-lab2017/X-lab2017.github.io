@@ -64,7 +64,7 @@
 <header class="top"><div class="wrap head">{{logo()}}
 <nav id="nav" aria-label="{{t('主导航~Main navigation')}}">
 <a class="navmobile" href="{{url('home')}}">{{T.home}}</a>
-{% for k in ['research','publications','projects','learn','people','impact','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=='research' and (focus or key=='opendigger-2') %}aria-current="true"{% elif k=={'will':'people','insights':'publications','atlas':'projects','lineage':'research','news':'about','neo-lab':'about','decade':'about','archive':'projects','stories':'about','numbers':'about'}.get(key) %}aria-current="true"{% endif %}>{{T[k]}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>{% endfor %}
+{% for k in ['research','publications','projects','learn','people','impact','about','join'] %}<a href="{{url(k)}}" {% if k==key %}aria-current="page"{% elif k=='research' and (focus or key=='opendigger-2') %}aria-current="true"{% elif k=={'insights':'publications','atlas':'projects','lineage':'research','news':'about','neo-lab':'about','decade':'about','archive':'projects','stories':'about','numbers':'about'}.get(key) %}aria-current="true"{% endif %}>{{T[k]}}{% if k=='join' %} {{ic('out',14)}}{% endif %}</a>{% endfor %}
 {% for k in ['neo-lab','insights','agents'] %}<a class="navmobile" href="{{url(k)}}">{{T[k]}}</a>{% endfor %}
 </nav>
 <div class="tools">
@@ -86,8 +86,8 @@
 <div class="foot-paths"><a href="{{url('research#directions')}}">{{t('四个研究主题~Research themes')}}</a>
 {{direction_links(themes)}}<a href="{{url('opendigger-2')}}">OpenDigger 2.0 {{ic('right',15)}}</a></div>
 <div class="foot-grid"><div><strong>{{t('X-lab 开放实验室~X-lab Open Laboratory')}}</strong>
-<a href="mailto:wwang@dase.ecnu.edu.cn">wwang@dase.ecnu.edu.cn</a><a href="{{gh}}">GitHub {{ic('out',13)}}</a></div>
-{% for h,ls in [('研究与实践~Work','research publications projects insights impact'),('实验室~Laboratory','learn people will about join'),('十年与未来~Past and future','neo-lab decade stories news archive'),('资料与索引~Resources','atlas lineage numbers agents')] %}
+<a href="mailto:wwang@dase.ecnu.edu.cn">{{t('联系实验室~Contact the lab')}}</a><a href="{{gh}}">GitHub {{ic('out',13)}}</a></div>
+{% for h,ls in [('研究与实践~Work','research publications projects insights impact'),('实验室~Laboratory','learn people about join'),('十年与未来~Past and future','neo-lab decade stories news archive'),('资料与索引~Resources','atlas lineage numbers agents')] %}
 <div><b>{{t(h)}}</b>{% for k in ls.split() %}<a href="{{url(k)}}">{{T[k]}}</a>{% endfor %}{% if loop.first %}<a href="{{url('impact#engagement')}}">{{t('社会服务与合作~Public service')}}</a>{% endif %}{% if loop.last and key!='404' %}<a href="{{url(key)}}index.md">{{t('本页 Markdown~Page Markdown')}}</a>{% endif %}</div>
 {% endfor %}</div>
 <div class="end"><span>© 2017–{{copyright_year}} X-lab</span><div>

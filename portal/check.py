@@ -1,6 +1,7 @@
 """Check the generated site and its local routes using the Python standard library."""
 import json
 import hashlib
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
@@ -50,6 +51,23 @@ def check_figure():
                 seen.add(y)
         assert n==len(out[i]) and total==len(seen)-1 and total<component,name
 
+def directory_names():
+    """Personal names on the public site belong to the People directory."""
+    data=Path(__file__).parent/'data'
+    def rows(source):
+        for row in (data/source).read_text(encoding='utf-8').splitlines():
+            if row and not row.startswith('#'):
+                yield row.split('|')
+    names={'王伟','Wei Wang','Wang Wei'}
+    for r in rows('paths.psv'):
+        names.update(r[3].split('~'))
+    for r in rows('activities.psv'):
+        names.update(r[0].split(' · '))
+    for r in rows('publications.psv'):
+        if r[1]=='paper':
+            names.update(re.split(' · |~',r[5]))
+    return {n.strip() for n in names if len(n.strip())>1}
+
 def check_exports(pages, locs):
     """Validate the resources a non-JavaScript client can follow and cite."""
     host='https://www.x-lab.info'
@@ -82,6 +100,7 @@ def check_exports(pages, locs):
     assert both.startswith(read(en['full_text']).rstrip()) and both.rstrip().endswith(read(zh['full_text']).rstrip())
     assert host+'/data/index.json' in guide
     seen=set()
+    names=directory_names()
     keys={}
     for lang,edition in index['editions'].items():
         full=read(edition['full_text'])
@@ -106,6 +125,19 @@ def check_exports(pages, locs):
             assert entry['markdown'] in guide and entry['markdown'] in content
             assert md.startswith('# ') and uri in md and md.strip() in full
             assert hashlib.sha256(md.encode('utf-8')).hexdigest()==entry['sha256'],uri
+            # Check rendered prose separately from scholarly bylines in JSON and BibTeX.
+            portraits=('neo-campus.webp','campus-flowers.webp','campus-sun.webp')
+            if key=='people':
+                assert {'person','service','photo','will','credit-modelrank'}<=pages[resolve(uri)].ids
+                assert all(asset in content for asset in portraits)
+            else:
+                assert not any(asset in content for asset in portraits),uri
+                prose=re.sub(r'<[^>]+>', ' ', content.split('<body',1)[1])
+                misplaced=sorted(n for n in names if n in prose)
+                assert not misplaced,(uri,misplaced)
+            if key in ('neo-lab','home'):
+                assert 'neo-night.webp' in content
+                assert ('开源点亮未来' if lang=='zh' else 'Open Source Lights the Future') in content
             if key=='neo-lab':
                 article=graph[1]['mainEntity']
                 assert article['@type']=='Article' and len(article['hasPart'])==6
@@ -144,6 +176,9 @@ def check_exports(pages, locs):
                     assert rec['doi'].startswith('10.') and '/' in rec['doi']
                     if 'doi.org/' in rec['source_url']:
                         assert rec['source_url']=='https://doi.org/'+rec['doi']
+                if name=='publications':
+                    resolve(rec['credit_url'])
+                    assert urlsplit(rec['credit_url']).fragment in pages[resolve(rec['credit_url'])].ids
                 if rec.get('kind')=='paper':
                     bib=read(rec['bibtex_url'])
                     assert rec['title'] in bib and rec['source_url'] in bib
@@ -230,7 +265,7 @@ def validate():
         assert indexes['zh'][name]['scope']==indexes['en'][name]['scope']
         refs=[u for u,_ in indexes['zh'][name]['related']]
         assert ['/en'+u for u in refs]==[u for u,_ in indexes['en'][name]['related']]
-    for family in ['people','will','learn','impact','about','research','publications','stories','decade']:
+    for family in ['people','learn','impact','about','research','publications','stories','decade']:
         assert pages[SITE/family/'index.html'].ids == pages[SITE/'en'/family/'index.html'].ids, family
     total=0
     for path,page in pages.items():

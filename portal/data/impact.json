@@ -66,11 +66,11 @@
     "category": "people",
     "period": "2020–2022",
     "subject": "CHAOSS",
-    "work": "夏小雅~Xiaoya Xia",
+    "work": "师生与校友 · 社区参与~People and community roles",
     "related": "people#xia-xiaoya",
     "evidence": "社区角色变化~Community leadership",
-    "observation": "从为申请人和评审者撰写说明，到与王晔晖一起带领 CHAOSS 亚太社群，夏小雅在两年间走过了这条路。~Xiaoya Xia began by writing instructions for applicants and reviewers. Two years later, CHAOSS thanked her and Yehui Wang for leading its Asia-Pacific community.",
-    "context": "2020 年 8 月，CHAOSS 欢迎夏小雅加入 Google Season of Docs，参与多元与包容徽章项目。她随后在上海组织社区活动。2022 年，社区回顾记录了亚太团队对度量模型和企业开源办公室的支持。~In August 2020, CHAOSS welcomed Xia to its Diversity and Inclusion Badging programme through Google Season of Docs. She went on to organise a meetup in Shanghai. The 2022 review describes how the regional group helped develop metrics models and worked with open source programme offices.",
+    "observation": "CHAOSS 的公开记录展示了 X-lab 学生如何从开放文档写作走向亚太社群的共同领导。~CHAOSS records document a path from contributing documentation to co-leading its Asia-Pacific community.",
+    "context": "2020 年，X-lab 学生通过 Google Season of Docs 参与 CHAOSS 多元与包容徽章项目，为申请人和评审者撰写指南。2022 年的社区回顾确认了其在亚太社群的组织职责，并记录了区域团队在度量模型与企业开源办公室方面的工作。~In 2020, an X-lab student joined the CHAOSS Diversity and Inclusion Badging programme through Google Season of Docs and wrote guidance for applicants and reviewers. The 2022 community review recognised a regional leadership role and described the group’s work on metrics models and open source programme offices.",
     "limit": "这里记录的是学生在社区中的职责变化。社群工作由多位组织者和贡献者共同完成。~The record traces one student’s changing responsibilities. The wider work belongs to the community.",
     "sources": [
       {
@@ -82,7 +82,7 @@
         "url": "https://www.chaoss.community/chaoss-weekly-aug-17-21/"
       },
       {
-        "label": "夏小雅的自述~Xia’s account (Chinese)",
+        "label": "参与者自述~Contributor account (Chinese)",
         "url": "https://alc-beijing.github.io/alc-site/post/chaoss_meetup_sharing/"
       }
     ],
@@ -187,7 +187,7 @@
     "related": "publications#leaderboard",
     "evidence": "学术引用~Scholarly citation",
     "observation": "研究学生参与开源的两篇论文，先后讨论了 X-lab 与合作者在阿里巴巴七个开源项目中研究的贡献榜。~Two studies of student participation discussed X-lab’s joint research on contribution leaderboards in seven Alibaba open source projects.",
-    "context": "Italo Santos 等先调查了 115 名学生对不同激励方式的偏好，随后在 OSSDoorway 学习环境研究中再次讨论了这项工作。产业社区如何认可贡献，成了教育研究者关心的问题。~Italo Santos and colleagues surveyed 115 students about incentives, then returned to the leaderboard study in their paper on the OSSDoorway learning environment. A question from industry had reached a classroom research team.",
+    "context": "研究团队先调查了 115 名学生对不同激励方式的偏好，随后在 OSSDoorway 学习环境研究中再次讨论了这项工作。产业社区如何认可贡献，成了教育研究者关心的问题。~The authors surveyed 115 students about incentives, then returned to the leaderboard study in their paper on the OSSDoorway learning environment. A question from industry had reached a classroom research team.",
     "limit": "两篇论文有共同作者。可以确认学术引用，尚未证实教学系统部署了 OpenRank。~The papers share authors. They document scholarly discussion. Whether the learning environment ran OpenRank remains unconfirmed.",
     "sources": [
       {
@@ -251,7 +251,7 @@
     "related": "atlas#rank",
     "evidence": "政策研究引用~Policy research",
     "observation": "研究中国企业参与开源创新的学者，在讨论产业政策时引用全球企业 OpenRank 排名，比较了四家企业。~A policy study used global OpenRank rankings to compare four Chinese companies’ participation in open source.",
-    "context": "陈凯华、温馨和朱其罡在 2025 年第 3 期介绍了华为、阿里巴巴、蚂蚁和百度在 2024 年榜单中的位置，并讨论企业参与开源的挑战。~In the March 2025 issue, Chen and colleagues cited the 2024 positions of Huawei, Alibaba, Ant and Baidu in a discussion of barriers to corporate participation.",
+    "context": "研究团队在 2025 年第 3 期介绍了华为、阿里巴巴、蚂蚁和百度在 2024 年榜单中的位置，并讨论企业参与开源的挑战。~In the March 2025 issue, the authors cited the 2024 positions of Huawei, Alibaba, Ant and Baidu in a discussion of barriers to corporate participation.",
     "limit": "这一记录能确认方法进入政策研究，无法据此判断政府是否采用了该指标。~The article documents academic use of the measure. Government adoption remains unverified.",
     "sources": [
       {
@@ -270,7 +270,7 @@
     "work": "Wuhan2020",
     "related": "stories#wuhan",
     "evidence": "志愿协作~Civic collaboration",
-    "observation": "X-lab 学生王皓月负责 Wuhan2020 信息组。志愿者协作收集、核实和更新供需信息。~X-lab student Haoyue Wang led the information team at Wuhan2020, where volunteers gathered, checked and updated requests and offers of help.",
+    "observation": "X-lab 学生参与组织 Wuhan2020 信息组。志愿者协作收集、核实和更新供需信息。~An X-lab student helped organise the Wuhan2020 information team, where volunteers gathered, checked and updated requests and offers of help.",
     "context": "华东师大记录了学生的具体分工。与此同时，Hack for Wuhan 组织者记录了这项活动收到的 902 份报名，报名者来自 33 个国家。《斯坦福社会创新评论》也记录了社区核实信息的做法。~East China Normal University documented the students’ roles. Organisers of the wider Hack for Wuhan event reported 902 registrations from 33 countries. Stanford Social Innovation Review also described how volunteers checked information.",
     "limit": "报名数属于多方共同组织的活动，不能用来计算实验室的直接服务人数。~The registrations belong to a joint event. They cannot establish how many people the lab reached.",
     "sources": [
@@ -394,7 +394,7 @@
     "work": "《云计算原理与实践》~Principles and Practice of Cloud Computing",
     "related": "decade#y2018",
     "evidence": "课程书目~Course reading list",
-    "observation": "中国科学院大学的《云计算》课程将王伟的《云计算原理与实践》列为参考书。~A cloud computing course at the University of Chinese Academy of Sciences lists Wei Wang’s textbook as a reference.",
+    "observation": "中国科学院大学的《云计算》课程将《云计算原理与实践》列为参考书。~A cloud computing course at the University of Chinese Academy of Sciences lists Cloud Computing Principles and Practice as a reference.",
     "context": "2018 年，X-lab 把章节资料与实验材料放在公开仓库里。另一所大学留下的课程大纲，让我们看到这本书怎样走出了原来的课堂。~Alongside the 2018 edition, X-lab shared chapter resources and lab exercises in a public repository. A syllabus at another university records a route the book took beyond its original classroom.",
     "limit": "2018 是教材版本年份。课程网页未标首次列入书目的学年，也没有学生实际选读人数。~The year refers to the book. The syllabus gives neither the first year of use nor the number of readers.",
     "sources": [
