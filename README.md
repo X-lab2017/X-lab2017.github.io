@@ -1,6 +1,6 @@
 # X-lab Open Laboratory · X-lab 开放实验室
 
-**How does innovation build on itself?** At X-lab in Shanghai, we study how AI expands what one person can do and how open source lets others build on that work. Since 2017 we have brought students, researchers, industry partners and open source communities together around this question.
+**How does innovation build on itself?** X-lab is a frontier research lab rooted in China and open to the world. We study how AI expands what one person can do and how open source lets others build on that work. Since 2017 we have brought students, researchers, industry partners and open source communities together around this question.
 
 [Website](https://www.x-lab.info/) · [Research](https://www.x-lab.info/en/research/) · [Publications](https://www.x-lab.info/en/publications/) · [Impact](https://www.x-lab.info/en/impact/) · [Research atlas](https://www.x-lab.info/en/atlas/) · [Anniversary essay](https://www.x-lab.info/en/neo-lab/) · [International collaboration](https://www.x-lab.info/en/join/#international) · [Agent guide](https://www.x-lab.info/en/agents/)
 
@@ -14,7 +14,7 @@ To replicate a study, start with the paper and materials linked from its publica
 
 [中文首页](https://www.x-lab.info/zh/) · [十周年宣言](https://www.x-lab.info/neo-lab/) · [Agent 访问指南](https://www.x-lab.info/agents/) · [十年历程](https://www.x-lab.info/decade/) · [参与共建](https://www.x-lab.info/join/)
 
-这里维护 X-lab 的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
+X-lab 是一家立足中国、走向全球的前沿实验室。这里维护实验室的中英文学术网站。从 2017 年到 2027 年，开源把不同专业的师生、工程师和社区伙伴连接在一起。首页从研究问题出发，直接链接论文、复现材料、数据、报告、课程和合作入口。建设跨学科的前沿实验室（Neo Lab）是下一个十年的目标。内容和模板在 [main 分支](https://github.com/X-lab2017/X-lab2017.github.io/tree/main)。GitHub Pages 从 `gh-pages` 发布静态文件，域名为 `www.x-lab.info`。各独立项目继续使用自己的仓库和 Pages 路径。
 
 [前沿研究](https://www.x-lab.info/research/) · [学术成果](https://www.x-lab.info/publications/) · [人才培养](https://www.x-lab.info/learn/) · [全球影响力](https://www.x-lab.info/impact/) · [社会服务](https://www.x-lab.info/impact/#engagement) · [师生与校友](https://www.x-lab.info/people/) · [研究档案](https://www.x-lab.info/archive/) · [主题索引](https://www.x-lab.info/atlas/)
 

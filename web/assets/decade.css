@@ -99,6 +99,8 @@
 
 /* The two pixel illustrations share a campus and an X of light. */
 .opening .lab-stamp:before{display:none}
+.opening .lab-stamp{text-wrap:balance}
+.opening .lab-stamp:lang(en){letter-spacing:.1em}
 .pixel-x{font-size:2.35px;width:1em;height:1em;flex:none;margin-inline:4em;background:var(--ink);color:var(--ink);box-shadow:
 -4em -4em var(--data),-3em -4em var(--data),-3em -3em var(--data),-2em -2em var(--data),-1em -1em var(--data),
 4em -4em var(--ai),3em -4em var(--ai),3em -3em var(--ai),2em -2em var(--ai),1em -1em var(--ai),
@@ -140,7 +142,8 @@ body[data-page=people] .pagehero .wrap{grid-template-columns:minmax(0,48fr) minm
 }
 .anniversary .overline span+span{border-inline-start:1px solid #6d9993;padding-inline-start:1em;white-space:nowrap}
 @media(max-width:530px){
- .opening .lab-stamp{font-size:10px;letter-spacing:.1em}
+ .opening .lab-stamp{font-size:10px;gap:8px}
+ .opening .lab-stamp:lang(en){letter-spacing:.04em}
  .opening .lab-stamp:lang(zh-CN){font-size:12.5px}
  .opening .cover-links{gap:13px}
  .opening .cover-links a{font-size:13px}

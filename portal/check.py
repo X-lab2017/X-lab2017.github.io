@@ -138,6 +138,10 @@ def check_exports(pages, locs):
             if key in ('neo-lab','home'):
                 assert 'neo-night.webp' in content
                 assert ('开源点亮未来' if lang=='zh' else 'Open Source Lights the Future') in content
+            if key=='home':
+                assert ('立足中国，走向全球' if lang=='zh' else 'Rooted in China. Open to the world.') in content
+            if key in ('home','neo-lab','about'):
+                assert 'Shanghai' not in entry['description'] and '上海' not in entry['description']
             if key=='neo-lab':
                 article=graph[1]['mainEntity']
                 assert article['@type']=='Article' and len(article['hasPart'])==6

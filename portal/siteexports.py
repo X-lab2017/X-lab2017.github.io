@@ -128,6 +128,7 @@ def metadata(key, ctx, description, data):
     orgid = host+'/#lab'
     org = {'@type':'ResearchOrganization','@id':orgid, 'name':'X-lab Open Laboratory',
            'alternateName':['X-lab AI','X-lab 开放实验室'], 'foundingDate':'2017',
+           'address':{'@type':'PostalAddress','addressCountry':'CN'}, 'areaServed':'Worldwide',
            'url':host+'/', 'sameAs':[ctx['gh']], 'logo':host+'/assets/Horizontal_ColorLight.svg'}
     if key=='people':
         org['founder']={'@type':'Person','@id':host+'/people/#person','name':'Wei Wang',
@@ -257,8 +258,8 @@ class Reader(HTMLParser):
 def export_page(html, address, lang, declaration_source=None):
     if declaration_source:
         text = re.sub(r'<!-- ([a-z-]+) -->', lambda m:'<'+address+'#'+m[1]+'>\n', declaration_source)
-        text += ('\nX-lab 开放实验室  \n二〇二七年元旦，上海' if lang=='zh'
-                 else '\nX-lab Open Laboratory  \nShanghai, 1 January 2027')
+        text += ('\nX-lab 开放实验室  \n二〇二七年元旦' if lang=='zh'
+                 else '\nX-lab Open Laboratory  \n1 January 2027')
     else:
         text = Reader(address).render(html)
     offset = text.index('# ')
@@ -290,7 +291,7 @@ def write_feeds(dest, host, editions, put):
     put(dest/'llms-full.txt','\n---\n\n'.join(text for lang in ('en','zh') for text in editions[lang]['texts']))
     dump('data/index.json',feed)
     lines=['# X-lab Open Laboratory · X-lab 开放实验室','',
-        '> University-based research on open source, AI and innovation. Founded in Shanghai in 2017. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
+        '> X-lab is a frontier research lab rooted in China and open to the world. Since 2017 we have studied open source, AI and innovation. 中英文正文与研究记录可直接读取，无需 JavaScript。','',
         'The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.','',
         '## Data and sources','',
         f'- [Index]({host}/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.',

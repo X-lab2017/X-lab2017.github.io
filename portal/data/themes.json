@@ -7,7 +7,7 @@
     "intro": "一项技术被谁维护，又被谁接着开发？我们从公开记录重建这些联系，研究哪些贡献会被常用指标遗漏。~Who keeps a technology working, and who takes it further? We reconstruct those relationships from public records and look for contributions that common measures miss.",
     "story": "archive",
     "heading": "一笔贡献该算在哪里？~Where does a contribution count?",
-    "detail": "一位开发者住在上海，为一家欧洲机构发起的项目审查代码。按开发者所在地统计，和按发起机构归属统计，回答的是两个问题。用 OpenDigger 做地区比较时，先写清统计对象，再查看标签来源与缺失记录。~Imagine a developer in Shanghai reviewing a patch for a project started by a European organisation. Counting by the reviewer’s location and counting by the organisation’s location answer different questions. Before comparing regions with OpenDigger, specify whose location matters and check which labels are missing.",
+    "detail": "一位开发者住在中国，为一家欧洲机构发起的项目审查代码。按开发者所在地统计，和按发起机构归属统计，回答的是两个问题。用 OpenDigger 做地区比较时，先写清统计对象，再查看标签来源与缺失记录。~Imagine a developer in China reviewing a patch for a project started by a European organisation. Counting by the reviewer’s location and counting by the organisation’s location answer different questions. Before comparing regions with OpenDigger, specify whose location matters and check which labels are missing.",
     "readings": [
       [
         "atlas#tags",

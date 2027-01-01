@@ -1,5 +1,5 @@
 # route | short abstract for the page, search results and public catalogues
-home|X-lab 开放实验室于 2017 年创立于上海，研究人工智能如何扩展个人创新能力，以及开源如何让这种能力在全社会持续积累。~Founded in Shanghai in 2017, X-lab studies how artificial intelligence expands individual creativity and how open source lets others build on it.
+home|X-lab 是一家立足中国、走向全球的前沿实验室。我们研究人工智能如何扩展个人创新能力，以及开源如何让这种能力在全社会持续积累。~X-lab is a frontier research lab rooted in China and open to the world. We study how AI expands individual creativity and how open source lets others build on it.
 research|AI 能帮一个人走多远？开源怎样让他人接着走？我们从协作数据出发，让更多人有机会检验和使用研究成果。~We study how AI extends individual creativity and how open source lets others carry it forward. We use data to test our ideas and share what we learn.
 publications|选录团队参与的论文、著作与报告。每项列出原文、署名和版本，并附可用的复现材料。~Papers, books and reports with primary sources, citation exports and replication materials where available.
 projects|查找开源数据、研究方法、工具、报告和课程。早期项目单列在研究档案中。~Find open data, research methods, tools, reports and courses. Earlier projects are in the archive.
@@ -8,7 +8,7 @@ learn|本科与研究生课程、公共教育平台、社区实践和自学资�
 people|从校园到全球社区，认识 X-lab 的师生、校友、合作作者与开源贡献者。~Meet the students, alumni, researchers and open source contributors who connect X-lab to communities around the world.
 
 impact|谁在我们的工作上继续创新？从使用者的代码、论文、课纲和社区记录，追踪 X-lab 的数据、研究和学生走向何处。~Who builds on our work? Follow X-lab’s data, research and students through the code, papers, course syllabi and community records others publish.
-about|扎根上海，面向全球。X-lab 是一间以开源连接国家战略、产业实践和高等教育的跨学科实验室。~X-lab is an interdisciplinary research laboratory in Shanghai. We use open source to connect public policy, industry and higher education worldwide.
+about|立足中国，走向全球。X-lab 是一家以开源连接国家战略、产业需求与高等教育的跨学科前沿实验室。~Rooted in China and open to the world, X-lab brings researchers across disciplines together. Open source connects our work with public policy, industry and higher education.
 join|欢迎带着研究问题、复现记录、数据更正或合作需求联系我们。~We invite researchers, educators, industry partners and open source communities worldwide to propose a joint study.
 lineage|以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。~Follow 5,111 declared derivation links across a sample of 5,777 model versions.
 archive|保留历年项目、课程、研究工具和组会记录。这里的版本反映当时的工作。~Historical projects, courses, research tools and seminar records in their original context.

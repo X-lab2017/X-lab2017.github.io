@@ -8,7 +8,7 @@ AI is changing the scale of creative work. One person can direct a team of agent
 
 **If we can all move faster, will we venture in more directions?**
 
-This is the frontier X-lab chooses for its second decade.
+This is the frontier we choose for our second decade. We start with questions that emerge from China’s open source communities. We test our ideas with peers around the world and share what we learn so others can use and improve it.
 
 <!-- roots -->
 ## How open source changes innovation
