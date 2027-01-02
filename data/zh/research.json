@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "research",
+  "url": "https://www.x-lab.info/data/zh/research.json",
+  "count": 4,
+  "page": "https://www.x-lab.info/research/",
+  "records": [
+    {
+      "id": "agents",
+      "name": "智能体与人的创新能力",
+      "question": "智能体帮人完成一次任务后，人获得了什么？",
+      "status": "research_agenda",
+      "context": "用智能体选一个软件库，看起来只需要几分钟。但当任务换了、预算变了、原来的库停止维护时，使用者能否判断推荐的理由，独立作出下一次选择？",
+      "approach": "计划让开发者与智能体面对同一组选型任务。固定时间与词元预算，记录候选方案、证据和最终选择，再用真实依赖变化及迁移记录检验判断。",
+      "open_question": "研究设想 · 比较人和智能体怎样选择软件库，并检验使用者能否把判断方法带到下一项任务。",
+      "project_ids": [
+        "dipper",
+        "atom",
+        "class"
+      ],
+      "cite_url": "https://www.x-lab.info/research/#agents",
+      "related_url": "https://github.com/X-lab2017/open-dipper/blob/main/docs/HARNESS.md",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "programme": "creation"
+    },
+    {
+      "id": "evaluation",
+      "name": "开源评价学与模型复用",
+      "question": "哪些成果成为后来者的技术起点？",
+      "status": "research_agenda",
+      "context": "经常被下载的模型，可能适合直接部署。另一种影响更难看见。开发者在一个模型上继续训练，下一支团队又沿用训练后的成果。怎样把这种跨代影响计入评价？",
+      "approach": "用 OpenRank 研究社区内的协作贡献，用 ModelRank 追踪模型的派生关系。把传播路径与下载量、直接派生数分别比较，并在之后的时间窗口验证。",
+      "open_question": "待检验 · 当代码贡献逐渐转为模型、数据和智能体工作流的维护，哪些贡献仍会被漏掉？",
+      "project_ids": [
+        "model",
+        "rank",
+        "book",
+        "lineage"
+      ],
+      "cite_url": "https://www.x-lab.info/research/#evaluation",
+      "related_url": "https://www.x-lab.info/publications/#modelrank",
+      "themes": [
+        "data",
+        "ai",
+        "open-source"
+      ],
+      "programme": "accumulation"
+    },
+    {
+      "id": "observatory",
+      "name": "全球开源生态与治理",
+      "question": "一个地方的开源投入，怎样惠及更广泛的社区？",
+      "status": "research_agenda",
+      "context": "开发者在哪里参与，项目由谁维护，成果又在哪里被继续开发？三个问题可能有不同的答案。把它们分开，才能看清城市、企业和基金会各自的贡献。",
+      "approach": "把 OpenDigger 的公开协作记录与模型、软件包和组织标签相互核对。通过全球与中国两份报告比较不同尺度，在开源北斗中回到具体项目和证据。",
+      "open_question": "建设方向 · 让智能体辅助持续观测全球开源科技，研究者复核数据缺口、异常变化和解释。",
+      "project_ids": [
+        "digger",
+        "dipper",
+        "gosd",
+        "cosd"
+      ],
+      "cite_url": "https://www.x-lab.info/research/#observatory",
+      "related_url": "https://www.x-lab.info/insights/",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ],
+      "programme": "diffusion"
+    },
+    {
+      "id": "learning",
+      "name": "AI 普惠与开放教育",
+      "question": "怎样让使用者也有能力发起创新？",
+      "status": "research_agenda",
+      "context": "能用上 AI 是第一步。我们更关心一个学生能否提出自己的问题，识别不可靠的答案，把方法写清楚，再让另一个人接着做。",
+      "approach": "把课程、通识读本和真实开源项目放进同一段学习经历。观察学习者如何理解、判断、创造、协作，以及能否在新情境中独立运用学到的方法。",
+      "open_question": "待检验 · 如果给两个学习小组相同的 AI 额度，怎样的反馈更有利于下一次独立完成任务？",
+      "project_ids": [
+        "all",
+        "aios",
+        "atom",
+        "lecture",
+        "primer"
+      ],
+      "cite_url": "https://www.x-lab.info/research/#learning",
+      "related_url": "https://www.x-lab.info/learn/",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "programme": "accumulation"
+    }
+  ]
+}

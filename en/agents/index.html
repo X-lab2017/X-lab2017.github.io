@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+<title>Agent guide | X-lab AI</title>
+<meta name="description" content="No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.">
+
+<link rel="canonical" href="https://www.x-lab.info/en/agents/">
+<link rel="alternate" hreflang="x-default" href="https://www.x-lab.info/en/agents/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.x-lab.info/agents/"><link rel="alternate" hreflang="en" href="https://www.x-lab.info/en/agents/">
+<link rel="alternate" type="text/markdown" href="https://www.x-lab.info/en/agents/index.md">
+
+
+
+<link rel="describedby" type="text/plain" href="https://www.x-lab.info/llms.txt">
+<link rel="describedby" type="application/json" href="https://www.x-lab.info/data/index.json">
+<link rel="describedby" type="application/json" href="https://www.x-lab.info/data/en/strategy.json">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://www.x-lab.info/#lab", "@type": "ResearchOrganization", "address": {"@type": "PostalAddress", "addressCountry": "CN"}, "alternateName": ["X-lab AI", "X-lab \u5f00\u653e\u5b9e\u9a8c\u5ba4"], "areaServed": "Worldwide", "description": "An interdisciplinary open innovation lab rooted in China and open to the world.", "foundingDate": "2017", "logo": "https://www.x-lab.info/assets/Horizontal_ColorLight.svg", "name": "X-lab Open Laboratory", "sameAs": ["https://github.com/X-lab2017"], "url": "https://www.x-lab.info/"}, {"@id": "https://www.x-lab.info/en/agents/#page", "@type": "WebPage", "description": "No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.", "inLanguage": "en", "name": "Agent guide", "publisher": {"@id": "https://www.x-lab.info/#lab"}, "url": "https://www.x-lab.info/en/agents/"}]}</script>
+<meta property="og:url" content="https://www.x-lab.info/en/agents/"><meta property="og:title" content="Agent guide"><meta property="og:type" content="website"><meta property="og:description" content="No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.">
+
+
+<meta property="og:site_name" content="X-lab Open Laboratory">
+<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://www.x-lab.info/assets/xlab-en.jpg?v=d9e0d14c26"><meta property="og:image:alt" content="X-lab Open Laboratory · How does innovation build on itself?">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/Favicon_ColorLight.svg?v=d9e0d14c26" type="image/svg+xml">
+<script>{let mode='dark';try{mode=localStorage.getItem('xlab-theme')||mode}catch(e){}document.documentElement.dataset.theme=mode}</script>
+<link rel="stylesheet" href="/assets/design.css?v=d9e0d14c26">
+
+
+
+<link rel="stylesheet" href="/assets/research.css?v=d9e0d14c26">
+
+<link rel="stylesheet" href="/assets/directions.css?v=d9e0d14c26">
+<script defer src="/assets/count.js?v=d9e0d14c26" data-service="https://xlab-web-counts.token4all.chatgpt.site"></script>
+
+<link rel="stylesheet" href="/assets/strategy.css?v=d9e0d14c26">
+<noscript><style>
+#ask,#burger,#theme,.print-tabs,.chooser,.filters button {display:none}
+@media(max-width:1040px){.top{position:static}.head{flex-wrap:wrap;padding-top:6px;gap:0}#nav{position:static;display:grid;order:3;width:100%;grid-template-columns:repeat(2,1fr);padding:6px 0;border-bottom:none}#nav a{padding:4px 0}}
+</style></noscript>
+<script defer src="/assets/app.js?v=d9e0d14c26" data-index="/assets/index-en.js?v=d9e0d14c26"></script>
+
+
+</head>
+<body data-page="agents" data-root="/en/">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap head"><a class="logo" href="/" aria-label="X-lab AI home"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Horizontal_ColorDark.svg?v=d9e0d14c26"><img src="/assets/Horizontal_ColorLight.svg?v=d9e0d14c26" width="108" height="47" alt="X-lab AI"></picture></a>
+<nav id="nav" aria-label="Main navigation">
+
+<a href="/en/research/" >Research</a>
+
+<a href="/en/impact/" >Impact</a>
+
+<a href="/en/about/" aria-current="true">Lab</a>
+
+<a href="/en/join/" >Collaborate <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a>
+
+</nav>
+<div class="tools">
+<a class="github icon" href="https://github.com/X-lab2017" aria-label="GitHub" title="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.11-.29-.51-1.46.11-3.04 0 0 .97-.3 3.16 1.18a11.06 11.06 0 0 1 5.76 0c2.19-1.48 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14l-.01 3.15c0 .31.21.66.8.54A11.5 11.5 0 0 0 12 .8Z"/>
+</svg></a>
+<button class="icon" id="ask" title="Search ( / )" aria-label="Search" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+</svg></button>
+<a class="language" href="/agents/" hreflang="zh-CN"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.5" ry="9.7"/><path d="M3 12h18"/>
+</svg> 中文</a>
+<button class="icon theme" id="theme" title="Change appearance" aria-label="Change appearance"><span class="light"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+</svg></span><span class="dark"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+</svg></span></button>
+<button class="icon burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div></div></header>
+<main id="main">
+
+
+<section class="pagehero tone-3"><div class="wrap"><div>
+<h1>Agent guide</h1><p>No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.</p></div>
+<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="/assets/margin-3.svg?v=d9e0d14c26"></div>
+</div></section>
+
+<div class="wrap pagebody">
+<section><div class="sectionT"><h2>Where to start</h2></div>
+<div class="plain-list">
+<div><a href="/data/en/strategy.json">Research and impact map</a><code>/data/en/strategy.json</code><p>Resolve agenda IDs in research.json and cases in impact.json. The mission is a long-term goal.</p></div><div><a href="/llms.txt">Bilingual reading guide</a><code>/llms.txt</code><p>Find the relevant text and evidence.</p></div><div><a href="/data/index.json">Machine-readable catalogue</a><code>/data/index.json</code><p>Languages, abstracts, citation URLs, content digests and dataset links.</p></div><div><a href="/en/neo-lab/index.md">Anniversary declaration</a><code>/en/neo-lab/index.md</code><p>The complete text and sources.</p></div><div><a href="/en/llms-full.txt">Collected text</a><code>/en/llms-full.txt</code><p>All pages in this language. Use individual pages for smaller requests.</p></div><div><a href="/sitemap.xml">Sitemap</a><code>/sitemap.xml</code><p>Canonical addresses of Chinese and English pages.</p></div>
+</div>
+</section>
+<section class="part"><div class="sectionT"><h2>Data by subject</h2></div>
+<p>Record IDs match across languages. The cite_url field identifies the relevant page or section. The source_url field identifies the primary source when available.</p>
+<p>Use record_ids in themes.json to follow a theme across collections. A record may have several themes. Deduplicate by id within a collection. Impact category identifies the type of evidence separately. OpenDigger 2.0 is a research proposal.</p>
+<div class="plain-list">
+<a href="/data/en/news.atom" class="stack"><small>News · Atom</small><span>News and events by publication date</span></a>
+<a href="/data/en/numbers.json" class="stack"><small>Numbers · JSON</small><span>Project, course, open source and activity figures with coverage dates.</span></a>
+
+<div><strong>Research themes and related records</strong><a href="/data/en/themes.json">themes.json · English</a><a href="/data/zh/themes.json">themes.json · 中文</a></div>
+
+<div><strong>Papers, books and reports</strong><a href="/data/en/publications.json">publications.json · English</a><a href="/data/zh/publications.json">publications.json · 中文</a></div>
+
+<div><strong>Questions and proposed studies</strong><a href="/data/en/research.json">research.json · English</a><a href="/data/zh/research.json">research.json · 中文</a></div>
+
+<div><strong>Projects and archives</strong><a href="/data/en/projects.json">projects.json · English</a><a href="/data/zh/projects.json">projects.json · 中文</a></div>
+
+<div><strong>University courses</strong><a href="/data/en/courses.json">courses.json · English</a><a href="/data/zh/courses.json">courses.json · 中文</a></div>
+
+<div><strong>Impact case notes</strong><a href="/data/en/impact.json">impact.json · English</a><a href="/data/zh/impact.json">impact.json · 中文</a></div>
+
+<div><strong>News &amp; Events</strong><a href="/data/en/news.json">news.json · English</a><a href="/data/zh/news.json">news.json · 中文</a></div>
+
+</div></section>
+<section class="part"><div class="sectionT"><h2>Verification and citation</h2></div>
+<p><a href="/en/impact/">Impact</a> Cite each observation with its limit and original sources. The period describes the event or edition. The reviewed field dates the evidence check and updated dates the public revision. Case counts do not measure independent users. <a href="/data/en/impact.atom">Subscribe to case updates · Atom</a></p>
+<p><a href="/data/en/papers.bib" download="xlab-papers-en.bib">Bibliography of papers · BibTeX</a> For individual papers, follow bibtex_url in the publication record.</p>
+<p>For example, look up <code>modelrank</code> in <a href="/data/en/publications.json">the publication records</a>. Follow the <a href="https://doi.org/10.1145/3873126">DOI</a> to the paper. The paper tracks 721,364 models over 20 months. The <a href="/en/lineage/#scope">illustration</a> uses a different sample of 5,777 model versions from 16 October 2026. The two scopes are recorded separately under <code>study</code> and <code>illustration</code>. Cite the primary work for the method and the sample note for the illustration.</p>
+<p>The agenda and declaration describe goals and proposals. Cite draft versions explicitly. Course materials and historical lists are not current schedules or membership rolls. The directory includes partners’ projects. Consult original sources for attribution and licences.</p>
+<p>Every main page links to Markdown in its footer. HTML, Markdown and JSON are built together from the public laboratory site. Project websites are maintained separately.</p>
+</section>
+
+
+</div>
+</main>
+<footer class="colophon">
+  <div class="wrap">
+    <div class="lab-meta"><strong>X-lab</strong><span>© 2017–2027</span></div>
+    <div class="resource-nav" role="navigation" aria-label="Quick links">
+      
+      <a href="/en/publications/">Publications</a>
+      
+      <a href="/en/projects/">Projects</a>
+      
+      <a href="/en/people/">People</a>
+      
+      <a href="/en/news/">News</a>
+      
+      <a href="/en/numbers/">Numbers</a>
+      
+      <a href="/en/agents/">Agents</a>
+      
+    </div>
+    <div class="lab-utility">
+      <a href="mailto:wwang@dase.ecnu.edu.cn">Contact</a>
+      <a href="/en/numbers/#audience">Privacy</a>
+      <a href="/en/agents/index.md" lang="en">Markdown</a>
+      <a href="https://github.com/X-lab2017/X-lab2017.github.io/tree/main">Source <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="searchbox" aria-labelledby="searchtitle"><div class="dlghead"><strong id="searchtitle">Search X-lab</strong><button type="button" class="icon" data-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 5l14 14M5 19 19 5"/>
+</svg></button></div>
+<label class="searchline"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+</svg><input id="query" autocomplete="off" type="search" placeholder="Search research, data, courses or people" aria-label="Find lab content"></label>
+<p id="queryinfo" aria-live="polite"></p><div id="results"></div></dialog>
+</body></html>

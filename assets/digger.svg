@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e0f7ff"/><stop offset="1" stop-color="#acd6ff"/></linearGradient>
+<linearGradient id="top" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#1547e3"/><stop offset=".56" stop-color="#138afa"/><stop offset="1" stop-color="#63f2ff"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#1a63f1"/><stop offset=".5" stop-color="#1535c9"/><stop offset=".51" stop-color="#1974db"/><stop offset="1" stop-color="#4cceff"/></linearGradient>
+<pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 0L80 40M0 40L80 0" fill="none" stroke="#4a8ffe" opacity=".24"/></pattern>
+<pattern id="pin" width="24" height="24" patternUnits="userSpaceOnUse"><circle r="3" fill="#fff" cx="12" cy="12"/></pattern>
+<g id="pane"><path d="M-164 0v13q0 6 14 13l132 66q18 9 36 0l132-66q14-7 14-13V0Z" fill="url(#edge)"/><path d="M-150-14q-28 14 0 28l130 65q20 10 40 0l130-65q28-14 0-28L20-79q-20-10-40 0Z" fill="url(#top)" stroke="white" stroke-width="2.5"/><path d="M124-8L14-63M-125 6L-18 60" stroke="#fff" opacity=".7" fill="none" stroke-width="2"/></g>
+<filter id="glow" x="-50%" y="-60%" width="200%" height="260%"><feGaussianBlur stdDeviation="17"/></filter></defs>
+<path fill="url(#bg)" d="M0 0h720v378H0z"/><path fill="url(#grid)" d="M0 0h720v378H0z"/>
+<path d="M-4 65L310 222 725 15M-4 276L209 170M730 310L449 169M440 425L775 258" stroke="#fff" stroke-width="2" fill="none"/>
+<g fill="#318fff"><circle cx="80" cy="105" r="6"/><circle cx="604" cy="76" r="6"/><circle cx="636" cy="263" r="5"/></g>
+<g transform="translate(360 120)"><ellipse rx="143" ry="51" cy="166" fill="#234de3" opacity=".42" filter="url(#glow)"/>
+<use href="#pane" y="120"/><use href="#pane" y="60" opacity=".84"/><use href="#pane"/>
+<g transform="matrix(1 .5 -1 .5 0 0)"><rect x="-60" y="-60" width="120" height="120" fill="url(#pin)"/><circle cx="-12" cy="12" r="7" fill="#beff6a"/><circle cx="36" cy="-36" r="7" fill="#beff6a"/></g>
+<path d="M-99-8V-93m30 101V-68M107 18V-81M76-8v-58m-96 45v-70" stroke="white" stroke-width="2" stroke-dasharray="5 5" fill="none"/><g fill="#fff"><circle r="5" cx="-99" cy="-74"/><circle r="6" cx="107" cy="-52"/><circle r="5" cx="76" cy="-39"/></g>
+</g></svg>

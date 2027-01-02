@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "language": "en",
+  "collection": "news",
+  "url": "https://www.x-lab.info/data/en/news.json",
+  "count": 21,
+  "page": "https://www.x-lab.info/en/news/",
+  "feed_url": "https://www.x-lab.info/data/en/news.atom",
+  "records": [
+    {
+      "id": "2027-01-01-e77df23b81",
+      "title": "OpenDigger 2.0 proposes studies of databases, AI computing and agents",
+      "date": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "site",
+      "type": "research",
+      "type_label": "Research",
+      "where": "",
+      "themes": [
+        "data",
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2027-01-01-e77df23b81",
+      "source_url": "https://www.x-lab.info/en/opendigger-2/"
+    },
+    {
+      "id": "2027-01-01-699bdb21fc",
+      "title": "Who builds on our work? Explore the first X-lab Impact cases",
+      "date": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "site",
+      "type": "lab",
+      "type_label": "Lab news",
+      "where": "",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2027-01-01-699bdb21fc",
+      "source_url": "https://www.x-lab.info/en/impact/"
+    },
+    {
+      "id": "2027-01-01-fa97c55691",
+      "title": "Towards a Neo Lab · X-lab’s tenth anniversary declaration",
+      "date": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "site",
+      "type": "lab",
+      "type_label": "Lab news",
+      "where": "",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2027-01-01-fa97c55691",
+      "source_url": "https://www.x-lab.info/en/neo-lab/"
+    },
+    {
+      "id": "2026-12-31-5d56759062",
+      "title": "The two editions of China’s Open Source Primer share their latest texts",
+      "date": "2026-12-31",
+      "published": "2026-12-31",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "Publications & media",
+      "where": "",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-12-31-5d56759062",
+      "source_url": "https://github.com/X-lab2017/COSP-Foundation/blob/main/editions/2026-12-31/lecture-240/full.md"
+    },
+    {
+      "id": "2026-12-31-a54091d0cf",
+      "title": "Tech, Human, Future opens its archive, atlas and data portrait",
+      "date": "2026-12-31",
+      "published": "2026-12-31",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "Publications & media",
+      "where": "",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-12-31-a54091d0cf",
+      "source_url": "https://www.x-lab.info/Tech-Human-Future/soundprint.html"
+    },
+    {
+      "id": "visit",
+      "title": "Campus programme at Jinan University",
+      "date": "2026-12-26",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "",
+      "themes": [
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-visit"
+    },
+    {
+      "id": "forum",
+      "title": "Hangzhou Open Source AI Foundation forum",
+      "date": "2026-12-21",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-forum"
+    },
+    {
+      "id": "2026-12-10-432ff00b9c",
+      "title": "China report review draft shares a page-by-page source index",
+      "date": "2026-12-10",
+      "published": "2026-12-10",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "Publications & media",
+      "where": "",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-12-10-432ff00b9c",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/README.md"
+    },
+    {
+      "id": "2026-12-06-8718be013a",
+      "title": "The global report team archives six chapters of research",
+      "date": "2026-12-06",
+      "published": "2026-12-06",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "Publications & media",
+      "where": "",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-12-06-8718be013a",
+      "source_url": "https://github.com/X-lab2017/2026-GOSD-Report/blob/main/editions/insights/README.md"
+    },
+    {
+      "id": "2026-12-04-b89a20f4c6",
+      "title": "ACM TOSEM publishes the ModelRank study on model reuse",
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "origin": "site",
+      "type": "research",
+      "type_label": "Research",
+      "where": "",
+      "themes": [
+        "data",
+        "ai"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-12-04-b89a20f4c6",
+      "source_url": "https://doi.org/10.1145/3873126"
+    },
+    {
+      "id": "2026-12-04-80404671c7",
+      "title": "OpenDigger shares hourly archives of public GitHub events",
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "origin": "site",
+      "type": "release",
+      "type_label": "Releases",
+      "where": "",
+      "themes": [
+        "data"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-12-04-80404671c7",
+      "source_url": "https://open-digger.cn/blog/2026-12-04-github-hourly-archive"
+    },
+    {
+      "id": "opensummit",
+      "title": "OpenAtom Developer Conference",
+      "date": "2026-11-21",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "",
+      "themes": [
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-opensummit"
+    },
+    {
+      "id": "2026-11-02-395d9e2b36",
+      "title": "Open Source Evaluatology opens for public review",
+      "date": "2026-11-02",
+      "published": "2026-11-02",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "Publications & media",
+      "where": "",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-11-02-395d9e2b36",
+      "source_url": "https://www.x-lab.info/open-source-evaluatology/read/index.html"
+    },
+    {
+      "id": "2026-10-30-a26c97899b",
+      "title": "AIOS101 shares hands-on learning materials for AtomGit",
+      "date": "2026-10-30",
+      "published": "2026-10-30",
+      "origin": "site",
+      "type": "education",
+      "type_label": "Education",
+      "where": "",
+      "themes": [
+        "ai",
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-10-30-a26c97899b",
+      "source_url": "https://www.x-lab.info/AIOS101-AtomGit/"
+    },
+    {
+      "id": "2026-10-29-e84707f89b",
+      "title": "AIOS101 opens its first six chapters for review",
+      "date": "2026-10-29",
+      "published": "2026-10-29",
+      "origin": "site",
+      "type": "education",
+      "type_label": "Education",
+      "where": "",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-10-29-e84707f89b",
+      "source_url": "https://www.x-lab.info/AIOS101/"
+    },
+    {
+      "id": "2026-10-28-d1d8df9c5d",
+      "title": "OpenDipper introduces global observation, AI Radar and Open Galaxy",
+      "date": "2026-10-28",
+      "published": "2026-10-28",
+      "origin": "site",
+      "type": "release",
+      "type_label": "Releases",
+      "where": "",
+      "themes": [
+        "data",
+        "ai"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-10-28-d1d8df9c5d",
+      "source_url": "https://www.x-lab.info/open-dipper/"
+    },
+    {
+      "id": "cncc",
+      "title": "China National Computer Congress 2026",
+      "date": "2026-10-22",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "Chengdu",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-cncc"
+    },
+    {
+      "id": "2026-10-10-feafc03297",
+      "title": "X-lab AI releases its AI for All manifesto",
+      "date": "2026-10-10",
+      "published": "2026-10-10",
+      "origin": "site",
+      "type": "lab",
+      "type_label": "Lab news",
+      "where": "",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-2026-10-10-feafc03297",
+      "source_url": "https://www.x-lab.info/ai-for-all/"
+    },
+    {
+      "id": "itu",
+      "title": "AI for Good Global Summit 2026",
+      "date": "2026-07-07",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "Geneva",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-itu",
+      "source_url": "https://aiforgood.itu.int/summit26/practical-information/"
+    },
+    {
+      "id": "teaching",
+      "title": "Software engineering education seminar",
+      "date": "2026-05-10",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "Wuhan",
+      "themes": [
+        "public-knowledge",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-teaching"
+    },
+    {
+      "id": "gosim",
+      "title": "GOSIM Paris 2026",
+      "date": "2026-05-05",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "Events",
+      "where": "Paris",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/en/news/#news-gosim",
+      "source_url": "https://paris2026.gosim.org/"
+    }
+  ]
+}

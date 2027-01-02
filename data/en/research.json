@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "language": "en",
+  "collection": "research",
+  "url": "https://www.x-lab.info/data/en/research.json",
+  "count": 4,
+  "page": "https://www.x-lab.info/en/research/",
+  "records": [
+    {
+      "id": "agents",
+      "name": "Agents and human creativity",
+      "question": "What do people learn when an agent helps them finish a task?",
+      "status": "research_agenda",
+      "context": "An agent can recommend a software library in minutes. If the task changes or a dependency is abandoned, can its user explain the recommendation and make the next choice independently?",
+      "approach": "We plan to compare developers and agents on the same selection tasks with fixed time and token budgets, recording alternatives, evidence and decisions. Adoption and later migrations will provide independent checks.",
+      "open_question": "Proposed study · Compare human and agent choices, then test whether users can transfer the reasoning to a new task.",
+      "project_ids": [
+        "dipper",
+        "atom",
+        "class"
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#agents",
+      "related_url": "https://github.com/X-lab2017/open-dipper/blob/main/docs/HARNESS.md",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "programme": "creation"
+    },
+    {
+      "id": "evaluation",
+      "name": "Open source evaluatology and model reuse",
+      "question": "Which contributions become starting points for others?",
+      "status": "research_agenda",
+      "context": "A frequently downloaded model may be a good choice for deployment. A different kind of influence travels through generations as teams train new models on earlier work. How should we measure it?",
+      "approach": "OpenRank studies contribution in collaboration networks. ModelRank follows model derivations. We compare network measures with downloads and direct derivatives and check what happens in later periods.",
+      "open_question": "Open question · Which contributions go unseen as more work moves to models, data and agent workflows?",
+      "project_ids": [
+        "model",
+        "rank",
+        "book",
+        "lineage"
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#evaluation",
+      "related_url": "https://www.x-lab.info/en/publications/#modelrank",
+      "themes": [
+        "data",
+        "ai",
+        "open-source"
+      ],
+      "programme": "accumulation"
+    },
+    {
+      "id": "observatory",
+      "name": "Global open source and governance",
+      "question": "How does local investment in open source benefit a wider community?",
+      "status": "research_agenda",
+      "context": "Where do people participate, who maintains a project and where is it reused? Separating these questions helps identify the distinct contributions of cities, companies and foundations.",
+      "approach": "We connect OpenDigger events with model records, packages and organisation labels. Two reports compare global and Chinese patterns. OpenDipper lets readers inspect particular projects and their evidence.",
+      "open_question": "Research goal · Agents assist continuous observation of open technologies while researchers check gaps, unusual changes and interpretations.",
+      "project_ids": [
+        "digger",
+        "dipper",
+        "gosd",
+        "cosd"
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#observatory",
+      "related_url": "https://www.x-lab.info/en/insights/",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ],
+      "programme": "diffusion"
+    },
+    {
+      "id": "learning",
+      "name": "AI for All and open education",
+      "question": "How can users become initiators of new work?",
+      "status": "research_agenda",
+      "context": "Access to AI is a first step. Can a student pose a question, recognise a weak answer and document a method that another person can build on?",
+      "approach": "We connect courses, primers and open projects. We study understanding, judgement, creation, collaboration and whether a learner can apply a method independently in a new setting.",
+      "open_question": "Open question · With equal AI budgets, what kind of feedback best supports independent work on the next task?",
+      "project_ids": [
+        "all",
+        "aios",
+        "atom",
+        "lecture",
+        "primer"
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#learning",
+      "related_url": "https://www.x-lab.info/en/learn/",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "programme": "accumulation"
+    }
+  ]
+}

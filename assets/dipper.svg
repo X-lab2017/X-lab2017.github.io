@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378">
+<defs><radialGradient id="bg" cx=".52" cy=".54" r=".65"><stop stop-color="#184d98"/><stop offset="1" stop-color="#02112d"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#fff"/><stop offset=".12" stop-color="#87faff"/><stop offset=".45" stop-color="#258fff" stop-opacity=".42"/><stop offset="1" stop-color="#156bff" stop-opacity="0"/></radialGradient>
+<g id="orb"><circle r="39" fill="url(#halo)"/><circle r="5" fill="#fff"/><circle r="11" stroke="white" opacity=".5" fill="none"/></g>
+<g id="dust" fill="#95d7ff"><circle cx="15" cy="2" r="1.7"/><circle cx="80" cy="10" r=".8"/><circle cx="18" cy="43" r="1.2"/><circle cx="50" cy="19" r="1"/><circle cx="73" cy="39" r="1.4"/><circle cx="103" cy="19" r="1"/><circle cx="45" cy="48" r=".9"/><circle cx="44" cy="10" r=".8"/></g>
+<pattern id="spark" width="124" height="61" patternUnits="userSpaceOnUse"><use href="#dust"/></pattern>
+<g id="plane" stroke="#60b5ff" fill="none"><circle r="220" stroke-dasharray="2 10" stroke-width="12"/><circle r="209"/><circle r="190"/><circle r="165" stroke-dasharray="6 8"/><circle r="145"/><circle r="103" stroke-dasharray="2 4"/><path d="M-335 0H335M0-235V235M-200-200L200 200M-200 200L200-200" stroke-dasharray="4 6"/></g></defs>
+<path fill="url(#bg)" d="M0 0h720v378H0z"/><path fill="url(#spark)" opacity=".74" d="M0 0h720v378H0z"/><path fill="url(#spark)" opacity=".34" d="M0 0h800v700H0z" transform="rotate(-17)"/>
+<g transform="translate(360 189)"><use href="#plane" opacity=".28"/><g fill="none" stroke="#60e8ff"><ellipse rx="376" ry="111" transform="rotate(-17)" opacity=".55"/><ellipse rx="373" ry="108" transform="rotate(-19)" stroke-dasharray="5 6" opacity=".5"/><ellipse rx="387" ry="149" transform="rotate(21)" opacity=".34"/></g></g>
+<path d="M117 105L196 113 253 167 349 179 364 262 501 258 559 145 349 179" fill="none" stroke="#c0ffff" stroke-width="2.7"/>
+<path d="M349 179L559 145 501 258 364 262Z" fill="#58defa" opacity=".1"/>
+<use href="#orb" x="117" y="105"/><use href="#orb" x="196" y="113"/><use href="#orb" x="253" y="167"/><use href="#orb" x="349" y="179"/><use href="#orb" x="364" y="262"/><use href="#orb" x="501" y="258"/><use href="#orb" x="559" y="145"/></svg>

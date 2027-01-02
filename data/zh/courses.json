@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "courses",
+  "url": "https://www.x-lab.info/data/zh/courses.json",
+  "count": 6,
+  "page": "https://www.x-lab.info/learn/",
+  "records": [
+    {
+      "id": "oss101",
+      "title": "开源软件通识",
+      "level": "本科",
+      "question": "第一次参加开源，可以从哪里开始？",
+      "description": "OSS101 从认识开源许可和社区分工开始，通过公开讨论、文档和小型任务学习协作。",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/oss101",
+      "source_label": "课程仓库",
+      "cite_url": "https://www.x-lab.info/learn/#oss101",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "introduction",
+      "title": "数据科学与工程导论",
+      "level": "本科",
+      "question": "一张图能够回答什么问题？",
+      "description": "以 GitHub 事件为例，沿着数据的采集、整理、分析与解释，认识数据科学。学习区分原始记录、指标和结论，理解工程选择怎样影响我们看见的世界。",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/DaSE101",
+      "source_label": "DaSE101 · 课程资料",
+      "cite_url": "https://www.x-lab.info/learn/#introduction",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "thinking",
+      "title": "数据思维与实践",
+      "level": "本科",
+      "question": "怎样把不同专业的问题变成可检验的假设？",
+      "description": "从真实场景出发，借助编程、可视化与 AI 探索数据。换一组样本、一个时间窗口，再看原来的解释是否站得住。",
+      "status": "selected_teaching_materials",
+      "source_url": "https://www.x-lab.info/lineage/",
+      "source_label": "试读一张模型关系图",
+      "cite_url": "https://www.x-lab.info/learn/#thinking",
+      "themes": [
+        "data",
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "software",
+      "title": "开源软件设计与开发",
+      "level": "本科",
+      "question": "一次怎样的修改，能让别人接着做下去？",
+      "description": "读懂一个真实项目的代码和约定，复现问题、提出修改、回应评审。文档、测试和讨论也是开发工作的一部分。",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/oss101",
+      "source_label": "参考往期开源实践",
+      "cite_url": "https://www.x-lab.info/learn/#software",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "computing",
+      "title": "计算教育学",
+      "level": "研究生",
+      "question": "一次正确作答，能说明学生学会了吗？",
+      "description": "从学习过程的数据出发，研究反馈、个性化学习与能力迁移。考察 AI 辅助学习后，学生能否独立解决新的问题。",
+      "status": "selected_teaching_materials",
+      "source_url": "https://www.x-lab.info/learn/#platform",
+      "source_label": "了解水杉在线",
+      "cite_url": "https://www.x-lab.info/learn/#computing",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "开源软件开发与社区治理",
+      "level": "研究生",
+      "question": "谁在维护一个社区，又该如何评价他们的贡献？",
+      "description": "借助 OpenDigger 观察开发者、项目与组织的协作网络。对照社区规则与参与者的经历，解释数据能呈现和容易遗漏的工作。",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/OSSDevGov2021",
+      "source_label": "往期教学大纲",
+      "cite_url": "https://www.x-lab.info/learn/#governance",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ]
+    }
+  ]
+}

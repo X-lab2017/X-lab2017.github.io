@@ -1,0 +1,177 @@
+{
+  "language": "zh",
+  "mission": "成为全球最具影响力的开放创新研究实验室之一，让世界更加理解创新如何发生、如何传播，以及如何持续积累。",
+  "research": [
+    {
+      "id": "creation",
+      "name": "人机协同创新",
+      "question": "创新如何发生？",
+      "scope": "个体与技术",
+      "intro": "同样的时间和算力，人与智能体一起工作，能探索更多技术路线吗？我们在软件工程与学习科学中比较人的独立选择、人机协同和智能体决策，观察一次任务结束后，人还掌握了什么。",
+      "study": "请三组参与者为同一个项目选软件。比较方案质量和选择的多样性，再让参与者在原工具停止维护的条件下独立重选。",
+      "agenda": [
+        "agents"
+      ],
+      "connections": [
+        "education"
+      ],
+      "links": [
+        {
+          "name": "人机选型实验",
+          "url": "https://www.x-lab.info/research/#joint-study"
+        },
+        {
+          "name": "人工智能",
+          "url": "https://www.x-lab.info/themes/ai/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/research/#creation"
+    },
+    {
+      "id": "diffusion",
+      "name": "开放协作与技术扩散",
+      "question": "创新如何传播？",
+      "scope": "组织与制度",
+      "intro": "一段代码从大学走进企业，一个模型在另一个国家衍生出新版本。我们用网络科学追踪复用路径，结合组织研究，考察社区分工、许可条件和治理规则如何影响技术跨越边界。",
+      "study": "沿 OpenDigger 记录的协作关系和 ModelRank 研究中的模型派生路径，区分谁发布、谁使用、谁长期维护，再回到项目记录核查。",
+      "agenda": [
+        "observatory"
+      ],
+      "connections": [
+        "governance",
+        "foresight"
+      ],
+      "links": [
+        {
+          "name": "模型派生网络",
+          "url": "https://www.x-lab.info/lineage/"
+        },
+        {
+          "name": "贡献榜研究",
+          "url": "https://www.x-lab.info/publications/#leaderboard"
+        },
+        {
+          "name": "开源",
+          "url": "https://www.x-lab.info/themes/open-source/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/research/#diffusion"
+    },
+    {
+      "id": "accumulation",
+      "name": "创新测度与演化",
+      "question": "创新能力如何积累？",
+      "scope": "知识与社会",
+      "intro": "代码和模型越积越多，社会独立创新的能力是否也在增长？我们结合开源评价学与教育研究，长期观察贡献者如何成为维护者、课程如何被改编、技术路线怎样延续或分化。",
+      "study": "用 OpenRank 观察协作，在下一轮任务中检验能力。让新团队独立复现、纠错和改进，再比较哪些知识能传给下一届。",
+      "agenda": [
+        "evaluation",
+        "learning"
+      ],
+      "connections": [
+        "foresight",
+        "education"
+      ],
+      "links": [
+        {
+          "name": "ModelRank",
+          "url": "https://www.x-lab.info/publications/#modelrank"
+        },
+        {
+          "name": "数据",
+          "url": "https://www.x-lab.info/themes/data/"
+        },
+        {
+          "name": "公共知识",
+          "url": "https://www.x-lab.info/themes/public-knowledge/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/research/#accumulation"
+    }
+  ],
+  "impact": [
+    {
+      "id": "foresight",
+      "name": "科技研判",
+      "question": "数据怎样帮助机构作出判断？",
+      "scope": "战略与产业",
+      "intro": "项目由哪家机构发起，贡献者分布在哪里，是两种不同的观察。我们通过 OpenDigger、OpenRank 和年度报告公开指标与方法，让研究者、产业和公共机构可以重算、比较，也可以质疑结论。",
+      "caption": "中欧数字公地观察站复核贡献归属",
+      "cases": [
+        "digital-commons",
+        "openatom"
+      ],
+      "links": [
+        {
+          "name": "全球与中国开源发展报告",
+          "url": "https://www.x-lab.info/insights/"
+        },
+        {
+          "name": "OpenDigger 2.0 · 研究规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/impact/#foresight",
+      "research_ids": [
+        "diffusion",
+        "accumulation"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "开源治理",
+      "question": "谁把研究方法写进了规则？",
+      "scope": "标准与实践",
+      "intro": "评价指标一旦写进规则，就会影响哪些贡献受到认可。研究开放模型时，我们追问发布者公开了哪些材料、怎样约定许可条件，以及后来者能否追溯来源和依赖。",
+      "caption": "OpenSODA 采用 OpenRank 评奖",
+      "cases": [
+        "opensoda"
+      ],
+      "links": [
+        {
+          "name": "开源治理标准",
+          "url": "https://www.x-lab.info/impact/#standards"
+        },
+        {
+          "name": "产业合作",
+          "url": "https://www.x-lab.info/impact/#industry"
+        },
+        {
+          "name": "OpenGauge",
+          "url": "https://www.x-lab.info/projects/#item-gauge"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/impact/#governance",
+      "research_ids": [
+        "diffusion"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "人才培养",
+      "question": "谁从参与项目走向带领社区？",
+      "scope": "高校与社区",
+      "intro": "从通识课、本科专业课到研究生课程，学生在真实项目中学习。一次提交之后，我们更关心谁能评审别人的工作、接手维护，或把经验教给下一个人。",
+      "caption": "从撰写文档到共同带领 CHAOSS 亚太社区",
+      "cases": [
+        "chaoss",
+        "tongji"
+      ],
+      "links": [
+        {
+          "name": "课程与实践",
+          "url": "https://www.x-lab.info/learn/"
+        },
+        {
+          "name": "师生与校友",
+          "url": "https://www.x-lab.info/people/#paths"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/impact/#education",
+      "research_ids": [
+        "creation",
+        "accumulation"
+      ]
+    }
+  ]
+}

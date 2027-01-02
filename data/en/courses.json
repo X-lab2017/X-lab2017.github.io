@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "language": "en",
+  "collection": "courses",
+  "url": "https://www.x-lab.info/data/en/courses.json",
+  "count": 6,
+  "page": "https://www.x-lab.info/en/learn/",
+  "records": [
+    {
+      "id": "oss101",
+      "title": "Introduction to Open Source Software",
+      "level": "Undergraduate",
+      "question": "How do you make a first contribution?",
+      "description": "OSS101 introduces licensing and community roles through public discussions, documentation and small collaborative tasks.",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/oss101",
+      "source_label": "Course repository",
+      "cite_url": "https://www.x-lab.info/en/learn/#oss101",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "introduction",
+      "title": "Introduction to Data Science and Engineering",
+      "level": "Undergraduate",
+      "question": "What can one chart tell us?",
+      "description": "Using GitHub events, follow data from collection to interpretation. Distinguish observations from indicators and conclusions, and examine how engineering decisions affect the picture.",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/DaSE101",
+      "source_label": "DaSE101 materials",
+      "cite_url": "https://www.x-lab.info/en/learn/#introduction",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "thinking",
+      "title": "Data Thinking and Practice",
+      "level": "Undergraduate",
+      "question": "How can we test a question from another discipline?",
+      "description": "Use code, visualisation and AI to study a real situation. Change the sample or observation window and see whether the explanation still holds.",
+      "status": "selected_teaching_materials",
+      "source_url": "https://www.x-lab.info/en/lineage/",
+      "source_label": "Interpret a model network",
+      "cite_url": "https://www.x-lab.info/en/learn/#thinking",
+      "themes": [
+        "data",
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "software",
+      "title": "Open Source Software Design and Development",
+      "level": "Undergraduate",
+      "question": "What makes a change easy for others to build on?",
+      "description": "Learn a project’s code and conventions. Reproduce an issue, propose a change and respond to review. Documentation, tests and discussion are part of development.",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/oss101",
+      "source_label": "Explore earlier open source coursework",
+      "cite_url": "https://www.x-lab.info/en/learn/#software",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "computing",
+      "title": "Computational Education",
+      "level": "Graduate",
+      "question": "Does a correct answer demonstrate learning?",
+      "description": "Use learning traces to investigate feedback, personalisation and transfer. What can a student do independently after using AI?",
+      "status": "selected_teaching_materials",
+      "source_url": "https://www.x-lab.info/en/learn/#platform",
+      "source_label": "Explore ShuiShan Online",
+      "cite_url": "https://www.x-lab.info/en/learn/#computing",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "governance",
+      "title": "Open Source Software Development and Community Governance",
+      "level": "Graduate",
+      "question": "Who sustains a community, and how can we recognise their contributions?",
+      "description": "Use OpenDigger to examine collaboration among developers, projects and organisations. Compare the data with community rules and participants’ experiences to identify overlooked work.",
+      "status": "selected_teaching_materials",
+      "source_url": "https://github.com/X-lab2017/OSSDevGov2021",
+      "source_label": "Earlier syllabus",
+      "cite_url": "https://www.x-lab.info/en/learn/#governance",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ]
+    }
+  ]
+}

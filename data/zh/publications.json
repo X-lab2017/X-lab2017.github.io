@@ -1,0 +1,491 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "publications",
+  "url": "https://www.x-lab.info/data/zh/publications.json",
+  "count": 16,
+  "page": "https://www.x-lab.info/publications/",
+  "records": [
+    {
+      "id": "modelrank",
+      "title": "Beyond Download and Derivative Counts: Identifying Technical Starting Points for Artifact Reuse in AI Software Ecosystems",
+      "kind": "paper",
+      "year": 2026,
+      "venue_or_edition": "ACM TOSEM",
+      "credit": "Zhen Zhang · Jiaheng Peng · Fanyu Han · Feiyang Pan · Wei Wang",
+      "credit_url": "https://www.x-lab.info/people/#credit-modelrank",
+      "description": "ModelRank 研究模型作为技术起点的影响。论文追踪 20 个月的公开快照，累计分析图含 721,364 个模型和 705,948 条派生边。直接部署与后续开发对应不同的选型目标。",
+      "status": "published",
+      "source_url": "https://doi.org/10.1145/3873126",
+      "cite_url": "https://www.x-lab.info/publications/#modelrank",
+      "authors": [
+        "Zhen Zhang",
+        "Jiaheng Peng",
+        "Fanyu Han",
+        "Feiyang Pan",
+        "Wei Wang"
+      ],
+      "doi": "10.1145/3873126",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/modelrank.bib",
+      "related": {
+        "label": "复现代码与数据说明",
+        "url": "https://github.com/zhingoll/ModelRank"
+      },
+      "study": {
+        "first_month": "2024-07",
+        "last_month": "2026-02",
+        "months": 20,
+        "models": 721364,
+        "derivation_edges": 705948,
+        "source_url": "https://doi.org/10.1145/3873126"
+      },
+      "illustration": {
+        "snapshot_date": "2026-10-16",
+        "model_versions": 5777,
+        "direct_derivations": 5111,
+        "sampling": "non_random",
+        "source_url": "https://www.x-lab.info/lineage/#scope",
+        "source_edition": "COSD 2026, review draft, Figure 5-8",
+        "part_of_study": false
+      },
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "opendigger",
+      "title": "OpenDigger: A Practical Framework for Assessing Community Health and Sustainability in Open Source Collaboration Platforms",
+      "kind": "paper",
+      "year": 2026,
+      "venue_or_edition": "The Web Conference · WWW 2026",
+      "credit": "Wei Wang · Fanyu Han · Shengyu Zhao · Xuan Zhou · Weining Qian · Aoying Zhou · Xiaoya Xia · Liyun Yang · Rong Wang · Ning Jiang · Moming Duan",
+      "credit_url": "https://www.x-lab.info/people/#credit-opendigger",
+      "description": "怎样持续观察一个项目？论文介绍用 OpenDigger 评价开源社区健康与可持续性的方法。",
+      "status": "published",
+      "source_url": "https://doi.org/10.1145/3774904.3792807",
+      "cite_url": "https://www.x-lab.info/publications/#opendigger",
+      "authors": [
+        "Wei Wang",
+        "Fanyu Han",
+        "Shengyu Zhao",
+        "Xuan Zhou",
+        "Weining Qian",
+        "Aoying Zhou",
+        "Xiaoya Xia",
+        "Liyun Yang",
+        "Rong Wang",
+        "Ning Jiang",
+        "Moming Duan"
+      ],
+      "doi": "10.1145/3774904.3792807",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/opendigger.bib",
+      "related": {
+        "label": "数据平台",
+        "url": "https://open-digger.cn/"
+      },
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "cosp",
+      "title": "开源通识读本",
+      "kind": "book",
+      "year": 2026,
+      "venue_or_edition": "COSP · 讲读版与研读版",
+      "credit": "讲读版 · 专家终审稿　／　研读版 · 工作本",
+      "credit_url": "https://www.x-lab.info/people/#credit-cosp",
+      "description": "二十七讲从国家、企业与基金会的选择展开。研读版从 38 个概念、28 项学理深入到开源创新的基本原理与方法。",
+      "status": "review_and_working_editions",
+      "source_url": "https://github.com/X-lab2017/COSP-Foundation/blob/main/editions/2026-12-31/lecture-240/full.md",
+      "cite_url": "https://www.x-lab.info/publications/#cosp",
+      "related": {
+        "label": "研读版工作本",
+        "url": "https://github.com/X-lab2017/COSP-Book/blob/main/book/current/workbook.md"
+      },
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "cosd26",
+      "title": "中国开源发展报告 2026",
+      "kind": "report",
+      "year": 2026,
+      "venue_or_edition": "COSD · v1.0",
+      "credit": "开放原子国际开源基金会、奇点智能研究院联合编制 · 精要版评审稿",
+      "credit_url": "https://www.x-lab.info/people/#credit-cosd26",
+      "description": "从贡献、维护到跨国复用，考察中国的开源成果怎样进入全球协作。可按页追溯图表、口径与出处。",
+      "status": "review_draft",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/README.md",
+      "cite_url": "https://www.x-lab.info/publications/#cosd26",
+      "related": {
+        "label": "逐页来源",
+        "url": "https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/reading/sources.md"
+      },
+      "themes": [
+        "data",
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "gosd26",
+      "title": "全球开源发展报告 2026",
+      "kind": "report",
+      "year": 2026,
+      "venue_or_edition": "GOSD · 六章研究材料",
+      "credit": "全球开源发展报告课题组 · COSSI 与社区版",
+      "credit_url": "https://www.x-lab.info/people/#credit-gosd26",
+      "description": "从发展目标和生态地图出发，比较地区、企业、基金会、技术与开放模型，讨论全球开源协作的变化。",
+      "status": "research_materials",
+      "source_url": "https://github.com/X-lab2017/2026-GOSD-Report/blob/main/editions/insights/README.md",
+      "cite_url": "https://www.x-lab.info/publications/#gosd26",
+      "related": {
+        "label": "中英文版本说明",
+        "url": "https://github.com/X-lab2017/2026-GOSD-Report/blob/main/editions/insights/distributions/README.md"
+      },
+      "themes": [
+        "data",
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "ose",
+      "title": "Open Source Evaluatology: Theory, Methods, and Empirical Studies",
+      "kind": "book",
+      "year": 2026,
+      "venue_or_edition": "英文专著 · 公开评审稿",
+      "credit": "Wei Wang · Shengyu Zhao · Fanyu Han · Xiaoya Xia",
+      "credit_url": "https://www.x-lab.info/people/#credit-ose",
+      "description": "如何定义开源价值，又如何验证评价方法？四篇十一章，从理论出发，讨论 OpenRank、OpenDigger、社区可持续性与治理。",
+      "status": "review_draft",
+      "source_url": "https://www.x-lab.info/open-source-evaluatology/read/index.html",
+      "cite_url": "https://www.x-lab.info/publications/#ose",
+      "authors": [
+        "Wei Wang",
+        "Shengyu Zhao",
+        "Fanyu Han",
+        "Xiaoya Xia"
+      ],
+      "related": {
+        "label": "证据索引",
+        "url": "https://github.com/X-lab2017/open-source-evaluatology/blob/main/docs/evidence-index.md"
+      },
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "hypercrx",
+      "title": "HyperCRX 2.0: A Comprehensive and Automated Tool for Empowering GitHub Insights",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "ICSE · Demonstrations",
+      "credit": "Yantong Wang · Wei Wang · Xiaoya Xia · Yenan Tang · Fenglin Bi · Fanyu Han · Jiaheng Peng · Shengyu Zhao · Lan You",
+      "credit_url": "https://www.x-lab.info/people/#credit-hypercrx",
+      "description": "把开源协作分析放进浏览器，用大模型辅助解释仓库中的活动。",
+      "status": "published",
+      "source_url": "https://conf.researchr.org/details/icse-2025/icse-2025-demonstrations/6/HyperCRX-2-0-A-Comprehensive-and-Automated-Tool-for-Empowering-GitHub-Insights",
+      "cite_url": "https://www.x-lab.info/publications/#hypercrx",
+      "authors": [
+        "Yantong Wang",
+        "Wei Wang",
+        "Xiaoya Xia",
+        "Yenan Tang",
+        "Fenglin Bi",
+        "Fanyu Han",
+        "Jiaheng Peng",
+        "Shengyu Zhao",
+        "Lan You"
+      ],
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/hypercrx.bib",
+      "related": {
+        "label": "项目仓库",
+        "url": "https://github.com/hypertrons/hypertrons-crx"
+      },
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "comrag",
+      "title": "ComRAG: Retrieval-Augmented Generation with Dynamic Vector Stores for Real-time Community Question Answering in Industry",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "ACL · Industry Track",
+      "credit": "Qinwen Chen · Wenbiao Tao · Zhiwei Zhu · Mingfan Xi · Liangzhong Guo · Yuan Wang · Wei Wang · Yunshi Lan",
+      "credit_url": "https://www.x-lab.info/people/#credit-comrag",
+      "description": "在持续变化的社区中，怎样让新回答用上已有的问答经验？研究把静态知识与动态问答记录结合起来。",
+      "status": "published",
+      "source_url": "https://aclanthology.org/2025.acl-industry.53/",
+      "cite_url": "https://www.x-lab.info/publications/#comrag",
+      "authors": [
+        "Qinwen Chen",
+        "Wenbiao Tao",
+        "Zhiwei Zhu",
+        "Mingfan Xi",
+        "Liangzhong Guo",
+        "Yuan Wang",
+        "Wei Wang",
+        "Yunshi Lan"
+      ],
+      "doi": "10.18653/v1/2025.acl-industry.53",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/comrag.bib",
+      "themes": [
+        "ai"
+      ]
+    },
+    {
+      "id": "rbdq",
+      "title": "RBDQ: A Reliable LLM-based Text-to-SQL System for Business Data Queries",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "The Web Conference · Companion",
+      "credit": "Fenglin Bi · Dongdong Cao · Zhiyu Wang · Yang Chen · Fangliang Zhao · Tao Hu · Zhi Li · Yanbin Zhang · Wei Wang",
+      "credit_url": "https://www.x-lab.info/people/#credit-rbdq",
+      "description": "让业务人员用自然语言查询数据，研究大模型生成数据库查询时的可靠性。",
+      "status": "published",
+      "source_url": "https://doi.org/10.1145/3701716.3715257",
+      "cite_url": "https://www.x-lab.info/publications/#rbdq",
+      "authors": [
+        "Fenglin Bi",
+        "Dongdong Cao",
+        "Zhiyu Wang",
+        "Yang Chen",
+        "Fangliang Zhao",
+        "Tao Hu",
+        "Zhi Li",
+        "Yanbin Zhang",
+        "Wei Wang"
+      ],
+      "doi": "10.1145/3701716.3715257",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/rbdq.bib",
+      "themes": [
+        "ai"
+      ]
+    },
+    {
+      "id": "dynamics",
+      "title": "OpenRank 动力学：面向开源生态的影响力评估与动态传播模型",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "计算机科学",
+      "credit": "赵生宇 · 彭佳恒 · 王伟 · 黄帆",
+      "credit_url": "https://www.x-lab.info/people/#credit-dynamics",
+      "description": "讨论开源协作网络中影响力的动态传播。",
+      "status": "published",
+      "source_url": "https://www.jsjkx.com/CN/10.11896/jsjkx.250300005",
+      "cite_url": "https://www.x-lab.info/publications/#dynamics",
+      "authors": [
+        "赵生宇",
+        "彭佳恒",
+        "王伟",
+        "黄帆"
+      ],
+      "doi": "10.11896/jsjkx.250300005",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/dynamics.bib",
+      "related": {
+        "label": "方法导读",
+        "url": "https://open-digger.cn/blog/2025-08-09-openrank-introduction"
+      },
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "开源评价学：基于评价学理论的开源生态系统评价框架与方法",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "华东师范大学学报（自然科学版） · 5 · 151–161",
+      "credit": "赵生宇 · 王伟 · 韩凡宇 · 彭佳恒 · 游兰",
+      "credit_url": "https://www.x-lab.info/people/#credit-evaluation",
+      "description": "从评价目的和条件出发讨论开源生态评价。",
+      "status": "published",
+      "source_url": "https://doi.org/10.3969/j.issn.1000-5641.2025.05.014",
+      "cite_url": "https://www.x-lab.info/publications/#evaluation",
+      "authors": [
+        "赵生宇",
+        "王伟",
+        "韩凡宇",
+        "彭佳恒",
+        "游兰"
+      ],
+      "doi": "10.3969/j.issn.1000-5641.2025.05.014",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/evaluation.bib",
+      "related": {
+        "label": "英文摘要",
+        "url": "https://xblk.ecnu.edu.cn/EN/abstract/abstract26320.shtml"
+      },
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "annotation",
+      "title": "大语言模型在开源项目主题标注中的应用与评估研究",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "华东师范大学学报（自然科学版） · 5 · 14–24",
+      "credit": "何德鑫 · 韩凡宇 · 王伟",
+      "credit_url": "https://www.x-lab.info/people/#credit-annotation",
+      "description": "考察大语言模型识别开源项目主题的表现和适用条件。",
+      "status": "published",
+      "source_url": "https://doi.org/10.3969/j.issn.1000-5641.2025.05.002",
+      "cite_url": "https://www.x-lab.info/publications/#annotation",
+      "authors": [
+        "何德鑫",
+        "韩凡宇",
+        "王伟"
+      ],
+      "doi": "10.3969/j.issn.1000-5641.2025.05.002",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/annotation.bib",
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "insight",
+      "title": "OSS Insight：开源生态时空数据分析和智能洞察平台",
+      "kind": "paper",
+      "year": 2025,
+      "venue_or_edition": "华东师范大学学报（自然科学版） · 5 · 170–182",
+      "credit": "陈小伟 · 王伟 · 韩凡宇 · 包光磊 · 董菲 · 霍昊 · 刘辰",
+      "credit_url": "https://www.x-lab.info/people/#credit-insight",
+      "description": "结合空间与时间两个维度分析开源生态。",
+      "status": "published",
+      "source_url": "https://doi.org/10.3969/j.issn.1000-5641.2025.05.016",
+      "cite_url": "https://www.x-lab.info/publications/#insight",
+      "authors": [
+        "陈小伟",
+        "王伟",
+        "韩凡宇",
+        "包光磊",
+        "董菲",
+        "霍昊",
+        "刘辰"
+      ],
+      "doi": "10.3969/j.issn.1000-5641.2025.05.016",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/insight.bib",
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "id": "tbench",
+      "title": "Open Source Evaluatology: An evaluation framework and methodology for open source ecosystems based on evaluatology",
+      "kind": "paper",
+      "year": 2024,
+      "venue_or_edition": "BenchCouncil Transactions on Benchmarks, Standards and Evaluations · 4(4), 100190",
+      "credit": "Fanyu Han · Shengyu Zhao · Wei Wang · Aoying Zhou · Weining Qian · Xuan Zhou · Jiaheng Peng · Lan You · Yang Chen · Xiaoya Xia · Yenan Tang · Liyun Yang · Chunqi Tian",
+      "credit_url": "https://www.x-lab.info/people/#credit-tbench",
+      "description": "以评价理论为基础，探讨开源生态的评价框架、方法与实践。按期刊卷期年份收录。",
+      "status": "published",
+      "source_url": "https://doi.org/10.1016/j.tbench.2025.100190",
+      "cite_url": "https://www.x-lab.info/publications/#tbench",
+      "authors": [
+        "Fanyu Han",
+        "Shengyu Zhao",
+        "Wei Wang",
+        "Aoying Zhou",
+        "Weining Qian",
+        "Xuan Zhou",
+        "Jiaheng Peng",
+        "Lan You",
+        "Yang Chen",
+        "Xiaoya Xia",
+        "Yenan Tang",
+        "Liyun Yang",
+        "Chunqi Tian"
+      ],
+      "doi": "10.1016/j.tbench.2025.100190",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/tbench.bib",
+      "related": {
+        "label": "期刊目录",
+        "url": "https://www.tbench.org/vol/vol4-4.html"
+      },
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "title": "OpenRank Leaderboard: Motivating Open Source Collaborations Through Social Network Evaluation in Alibaba",
+      "kind": "paper",
+      "year": 2024,
+      "venue_or_edition": "ICSE · SEIP",
+      "credit": "Shengyu Zhao · Xiaoya Xia · Brian Fitzgerald · Xiaozhou Li · Valentina Lenarduzzi · Davide Taibi · Rong Wang · Wei Wang · Chunqi Tian",
+      "credit_url": "https://www.x-lab.info/people/#credit-leaderboard",
+      "description": "在阿里巴巴发起的七个项目中研究社区贡献榜的使用。",
+      "status": "published",
+      "source_url": "https://doi.org/10.1145/3639477.3639734",
+      "cite_url": "https://www.x-lab.info/publications/#leaderboard",
+      "authors": [
+        "Shengyu Zhao",
+        "Xiaoya Xia",
+        "Brian Fitzgerald",
+        "Xiaozhou Li",
+        "Valentina Lenarduzzi",
+        "Davide Taibi",
+        "Rong Wang",
+        "Wei Wang",
+        "Chunqi Tian"
+      ],
+      "doi": "10.1145/3639477.3639734",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/leaderboard.bib",
+      "related": {
+        "label": "论文配套材料",
+        "url": "https://github.com/X-lab2017/ICSE-OpenRank-material"
+      },
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "course",
+      "title": "OpenRank 贡献度评估方法及其在开源课程中的实证研究",
+      "kind": "paper",
+      "year": 2024,
+      "venue_or_edition": "华东师范大学学报（自然科学版）",
+      "credit": "王婕 · 黄温瑞 · 赵生宇 · 夏小雅 · 韩凡宇 · 王伟 · 张琰彬",
+      "credit_url": "https://www.x-lab.info/people/#credit-course",
+      "description": "用课程中的协作记录研究学生贡献怎样被看见。",
+      "status": "published",
+      "source_url": "https://doi.org/10.3969/j.issn.1000-5641.2024.05.002",
+      "cite_url": "https://www.x-lab.info/publications/#course",
+      "authors": [
+        "王婕",
+        "黄温瑞",
+        "赵生宇",
+        "夏小雅",
+        "韩凡宇",
+        "王伟",
+        "张琰彬"
+      ],
+      "doi": "10.3969/j.issn.1000-5641.2024.05.002",
+      "bibtex_url": "https://www.x-lab.info/data/zh/citations/course.bib",
+      "related": {
+        "label": "英文摘要",
+        "url": "https://xblk.ecnu.edu.cn/EN/abstract/abstract26221.shtml"
+      },
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ]
+    }
+  ]
+}

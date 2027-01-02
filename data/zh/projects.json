@@ -1,0 +1,1664 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "projects",
+  "url": "https://www.x-lab.info/data/zh/projects.json",
+  "count": 37,
+  "page": "https://www.x-lab.info/projects/",
+  "records": [
+    {
+      "id": "model",
+      "name": "ModelRank",
+      "category": "科学研究",
+      "scope": "current",
+      "edition_or_role": "ACM TOSEM · 2026",
+      "description": "沿着模型卡声明的派生关系，研究一个模型怎样成为后续开发的技术起点。",
+      "source_url": "https://doi.org/10.1145/3873126",
+      "repository_url": "https://github.com/zhingoll/ModelRank",
+      "cite_url": "https://www.x-lab.info/projects/#item-model",
+      "connections": [
+        {
+          "id": "lineage",
+          "relation": "派生关系示例"
+        },
+        {
+          "id": "cosd",
+          "relation": "复用影响力"
+        },
+        {
+          "id": "gosd",
+          "relation": "模型生态"
+        },
+        {
+          "id": "rank",
+          "relation": "网络传播方法"
+        },
+        {
+          "id": "gauge",
+          "relation": "影响与开放分级"
+        },
+        {
+          "id": "book",
+          "relation": "评价理论"
+        }
+      ],
+      "readings": [
+        {
+          "label": "ModelRank · ACM TOSEM",
+          "url": "https://www.x-lab.info/publications/#modelrank"
+        },
+        {
+          "label": "开源竞赛与研究实践",
+          "url": "https://www.x-lab.info/people/#peng-jiaheng"
+        },
+        {
+          "label": "十年的研究脉络",
+          "url": "https://www.x-lab.info/neo-lab/#roots"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "digger",
+      "name": "OpenDigger",
+      "category": "开放数据",
+      "scope": "current",
+      "edition_or_role": "公共数据服务",
+      "description": "从公开事件、软件包与模型记录中，追踪开源项目的协作和演变。",
+      "source_url": "https://open-digger.cn/",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/projects/#item-digger",
+      "connections": [
+        {
+          "id": "hours",
+          "relation": "公开事件来源"
+        },
+        {
+          "id": "tags",
+          "relation": "项目分类"
+        },
+        {
+          "id": "rank",
+          "relation": "指标计算"
+        },
+        {
+          "id": "dipper",
+          "relation": "生态观测数据"
+        },
+        {
+          "id": "crx",
+          "relation": "仓库指标"
+        },
+        {
+          "id": "share",
+          "relation": "指标应用"
+        },
+        {
+          "id": "mcp",
+          "relation": "数据调用"
+        },
+        {
+          "id": "gosd",
+          "relation": "报告数据"
+        },
+        {
+          "id": "book",
+          "relation": "第六章的实践案例"
+        },
+        {
+          "id": "annual",
+          "relation": "开源生态分析"
+        },
+        {
+          "id": "wuhan",
+          "relation": "从参与协作到观察协作"
+        },
+        {
+          "id": "dase",
+          "relation": "事件数据实验"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从公益协作到开源数据",
+          "url": "https://www.x-lab.info/people/#zhao-shengyu"
+        },
+        {
+          "label": "ClickHouse 如何选择历史数据来源",
+          "url": "https://www.x-lab.info/impact/#clickhouse"
+        },
+        {
+          "label": "加拿大研究者怎样选择指标",
+          "url": "https://www.x-lab.info/impact/#calgary"
+        },
+        {
+          "label": "跨地区统计的归属问题",
+          "url": "https://www.x-lab.info/impact/#digital-commons"
+        },
+        {
+          "label": "OpenDigger · WWW 2026",
+          "url": "https://www.x-lab.info/publications/#opendigger"
+        },
+        {
+          "label": "本科生的第一次数据分析",
+          "url": "https://www.x-lab.info/learn/#introduction"
+        },
+        {
+          "label": "十年的研究脉络",
+          "url": "https://www.x-lab.info/neo-lab/#roots"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "dipper",
+      "name": "OpenDipper",
+      "category": "工具与平台",
+      "scope": "current",
+      "edition_or_role": "开源北斗 · 交互平台",
+      "description": "在开源北斗上观察全球开发者，探索项目间的联系，整理一份有出处的研究报告。",
+      "source_url": "https://www.x-lab.info/open-dipper/",
+      "repository_url": "https://github.com/X-lab2017/open-dipper",
+      "cite_url": "https://www.x-lab.info/projects/#item-dipper",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "生态观测数据"
+        },
+        {
+          "id": "rank",
+          "relation": "影响力度量"
+        },
+        {
+          "id": "galaxy",
+          "relation": "开源星系模块"
+        },
+        {
+          "id": "mcp",
+          "relation": "面向智能体的数据"
+        },
+        {
+          "id": "atom",
+          "relation": "生态观察实践"
+        }
+      ],
+      "readings": [
+        {
+          "label": "一条连线代表什么",
+          "url": "https://www.x-lab.info/stories/#discovery"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "book",
+      "name": "开源评价学",
+      "category": "科学研究",
+      "scope": "current",
+      "edition_or_role": "英文专著 · 公开评审稿",
+      "description": "四篇十一章，从如何定义开源价值，讲到怎样用证据判断社区的可持续性。",
+      "source_url": "https://www.x-lab.info/open-source-evaluatology/read/index.html",
+      "repository_url": "https://github.com/X-lab2017/open-source-evaluatology",
+      "cite_url": "https://www.x-lab.info/projects/#item-book",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "第六章的实践案例"
+        },
+        {
+          "id": "rank",
+          "relation": "第五章的方法"
+        },
+        {
+          "id": "research",
+          "relation": "开放评审"
+        },
+        {
+          "id": "primer",
+          "relation": "开源研究方法"
+        },
+        {
+          "id": "model",
+          "relation": "评价理论"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从共同作品认识合作者",
+          "url": "https://www.x-lab.info/people/#coauthors"
+        },
+        {
+          "label": "一本书从一条 Issue 开始",
+          "url": "https://www.x-lab.info/stories/#monograph"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "gosd",
+      "name": "全球开源发展报告",
+      "category": "报告与标准",
+      "scope": "current",
+      "edition_or_role": "GOSD 2026 · 六章研究材料",
+      "description": "从全球生态地图到技术全景与模型洞察，查阅六章分册、指标口径和版本记录。",
+      "source_url": "https://github.com/X-lab2017/2026-GOSD-Report/blob/main/editions/insights/README.md",
+      "repository_url": "https://github.com/X-lab2017/2026-GOSD-Report",
+      "cite_url": "https://www.x-lab.info/projects/#item-gosd",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "报告数据"
+        },
+        {
+          "id": "cosd",
+          "relation": "全球与中国视角"
+        },
+        {
+          "id": "annual",
+          "relation": "年度观察"
+        },
+        {
+          "id": "all",
+          "relation": "全球发展议题"
+        },
+        {
+          "id": "model",
+          "relation": "模型生态"
+        },
+        {
+          "id": "library",
+          "relation": "数据与指标"
+        }
+      ],
+      "readings": [
+        {
+          "label": "基金会如何解读报告",
+          "url": "https://www.x-lab.info/impact/#openatom"
+        },
+        {
+          "label": "对读全球与中国开源发展报告",
+          "url": "https://www.x-lab.info/insights/"
+        },
+        {
+          "label": "日内瓦的开源与 AI 对话",
+          "url": "https://www.x-lab.info/impact/#public"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "cosd",
+      "name": "中国开源发展报告",
+      "category": "报告与标准",
+      "scope": "current",
+      "edition_or_role": "COSD 2026 · 评审稿 v1.0",
+      "description": "由开放原子国际开源基金会与奇点智能研究院共同编制。沿着贡献与复用关系，追踪中国开源成果怎样进入全球协作。",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/README.md",
+      "repository_url": "https://github.com/X-lab2017/2026-COSD-Report",
+      "cite_url": "https://www.x-lab.info/projects/#item-cosd",
+      "connections": [
+        {
+          "id": "lecture",
+          "relation": "产业实践"
+        },
+        {
+          "id": "gosd",
+          "relation": "全球与中国视角"
+        },
+        {
+          "id": "annual",
+          "relation": "中国开源实践"
+        },
+        {
+          "id": "model",
+          "relation": "复用影响力"
+        },
+        {
+          "id": "lineage",
+          "relation": "第五章样本"
+        },
+        {
+          "id": "gauge",
+          "relation": "逐版出处"
+        }
+      ],
+      "readings": [
+        {
+          "label": "对读全球与中国开源发展报告",
+          "url": "https://www.x-lab.info/insights/"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "lineage",
+      "name": "开放模型派生网络",
+      "category": "开放数据",
+      "scope": "current",
+      "edition_or_role": "COSD · 图 5-8",
+      "description": "探索 5,777 个模型版本的派生关系，比较直接派生与多代复用。",
+      "source_url": "https://www.x-lab.info/lineage/",
+      "repository_url": "https://github.com/X-lab2017/2026-COSD-Report",
+      "cite_url": "https://www.x-lab.info/projects/#item-lineage",
+      "connections": [
+        {
+          "id": "model",
+          "relation": "派生关系示例"
+        },
+        {
+          "id": "cosd",
+          "relation": "第五章样本"
+        },
+        {
+          "id": "gauge",
+          "relation": "两种观察维度"
+        }
+      ],
+      "readings": [
+        {
+          "label": "ModelRank · ACM TOSEM",
+          "url": "https://www.x-lab.info/publications/#modelrank"
+        },
+        {
+          "label": "开源竞赛与研究实践",
+          "url": "https://www.x-lab.info/people/#peng-jiaheng"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "rank",
+      "name": "OpenRank",
+      "category": "科学研究",
+      "scope": "current",
+      "edition_or_role": "网络评价方法",
+      "description": "以协作关系刻画社区内贡献及项目影响力。了解算法、具体应用和评价边界。",
+      "source_url": "https://open-digger.cn/blog/2025-08-09-openrank-introduction",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/projects/#item-rank",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "指标计算"
+        },
+        {
+          "id": "paper",
+          "relation": "社区贡献度实证"
+        },
+        {
+          "id": "book",
+          "relation": "第五章的方法"
+        },
+        {
+          "id": "standards",
+          "relation": "评价方法进入标准"
+        },
+        {
+          "id": "npm",
+          "relation": "影响力计算"
+        },
+        {
+          "id": "dipper",
+          "relation": "影响力度量"
+        },
+        {
+          "id": "galaxy",
+          "relation": "项目筛选"
+        },
+        {
+          "id": "share",
+          "relation": "贡献识别"
+        },
+        {
+          "id": "model",
+          "relation": "网络传播方法"
+        },
+        {
+          "id": "governance",
+          "relation": "评价课堂协作"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从产业贡献榜到开源教育",
+          "url": "https://www.x-lab.info/impact/#education-research"
+        },
+        {
+          "label": "贡献度量如何进入政策研究",
+          "url": "https://www.x-lab.info/impact/#academy"
+        },
+        {
+          "label": "用 OpenRank 研究课堂协作",
+          "url": "https://www.x-lab.info/publications/#course"
+        },
+        {
+          "label": "七个开源项目中的贡献榜",
+          "url": "https://www.x-lab.info/impact/#industry"
+        },
+        {
+          "label": "十年的研究脉络",
+          "url": "https://www.x-lab.info/neo-lab/#roots"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "gauge",
+      "name": "OpenGauge · 模型开放分级",
+      "category": "报告与标准",
+      "scope": "current",
+      "edition_or_role": "COSD · 889 个版本",
+      "description": "逐版核对模型提供了哪些材料，把开放程度、使用条件与复用影响分开讨论。",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/tree/main/report/v1.0/opengauge",
+      "repository_url": "https://github.com/X-lab2017/2026-COSD-Report",
+      "cite_url": "https://www.x-lab.info/projects/#item-gauge",
+      "connections": [
+        {
+          "id": "model",
+          "relation": "影响与开放分级"
+        },
+        {
+          "id": "lineage",
+          "relation": "两种观察维度"
+        },
+        {
+          "id": "cosd",
+          "relation": "逐版出处"
+        }
+      ],
+      "readings": [
+        {
+          "label": "标准研制与学术服务",
+          "url": "https://www.x-lab.info/people/#service"
+        },
+        {
+          "label": "ModelRank · ACM TOSEM",
+          "url": "https://www.x-lab.info/publications/#modelrank"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "hours",
+      "name": "GitHub 小时归档",
+      "category": "开放数据",
+      "scope": "current",
+      "edition_or_role": "数据集",
+      "description": "逐小时下载 GitHub 公开事件，按清单核对文件和记录数。覆盖自 2026 年 9 月 6 日起。",
+      "source_url": "https://open-digger.cn/blog/2026-12-04-github-hourly-archive",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/projects/#item-hours",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "公开事件来源"
+        },
+        {
+          "id": "research",
+          "relation": "实证研究数据"
+        }
+      ],
+      "readings": [
+        {
+          "label": "ClickHouse 如何选择历史数据来源",
+          "url": "https://www.x-lab.info/impact/#clickhouse"
+        },
+        {
+          "label": "OpenDigger · WWW 2026",
+          "url": "https://www.x-lab.info/publications/#opendigger"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "id": "tags",
+      "name": "OpenDigger 标签库",
+      "category": "开放数据",
+      "scope": "current",
+      "edition_or_role": "共建数据",
+      "description": "核对一个项目属于哪个组织和技术领域，帮助研究者划定可复查的样本。",
+      "source_url": "https://github.com/X-lab2017/open-digger/tree/master/labeled_data",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/projects/#item-tags",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "项目分类"
+        },
+        {
+          "id": "galaxy",
+          "relation": "梳理项目关系"
+        }
+      ],
+      "readings": [
+        {
+          "label": "跨地区统计的归属问题",
+          "url": "https://www.x-lab.info/impact/#digital-commons"
+        },
+        {
+          "label": "OpenDigger · WWW 2026",
+          "url": "https://www.x-lab.info/publications/#opendigger"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "galaxy",
+      "name": "OpenGalaxy",
+      "category": "工具与平台",
+      "scope": "current",
+      "edition_or_role": "交互星图",
+      "description": "从一个仓库出发，沿着共同贡献者的连线，找到可能从未听说过的项目。",
+      "source_url": "https://www.x-lab.info/open-dipper/#ecosystem",
+      "repository_url": "https://github.com/X-lab2017/OpenGalaxy2026",
+      "cite_url": "https://www.x-lab.info/projects/#item-galaxy",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "项目筛选"
+        },
+        {
+          "id": "dipper",
+          "relation": "开源星系模块"
+        },
+        {
+          "id": "tags",
+          "relation": "梳理项目关系"
+        }
+      ],
+      "readings": [
+        {
+          "label": "一条连线代表什么",
+          "url": "https://www.x-lab.info/stories/#discovery"
+        }
+      ],
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "id": "share",
+      "name": "OpenShare",
+      "category": "工具与平台",
+      "scope": "current",
+      "edition_or_role": "生态伙伴",
+      "description": "查看项目和开发者的开源活动，探索贡献识别、人才成长与资源回馈。",
+      "source_url": "https://open-share.com/",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/projects/#item-share",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "指标应用"
+        },
+        {
+          "id": "rank",
+          "relation": "贡献识别"
+        },
+        {
+          "id": "all",
+          "relation": "开发者成长"
+        }
+      ],
+      "readings": [
+        {
+          "label": "让更多人用好 AI",
+          "url": "https://www.x-lab.info/research/#learning"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "all",
+      "name": "AI 普惠行动",
+      "category": "社会与未来",
+      "scope": "current",
+      "edition_or_role": "普惠宣言 · v1.2",
+      "description": "让 AI 用得起，更用得好。以开放技术降低门槛，以真实问题帮助学习者逐步成为创造者。",
+      "source_url": "https://www.x-lab.info/ai-for-all/",
+      "repository_url": "https://github.com/X-lab2017/ai-for-all",
+      "cite_url": "https://www.x-lab.info/projects/#item-all",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "AI 学习与普惠"
+        },
+        {
+          "id": "gosd",
+          "relation": "全球发展议题"
+        },
+        {
+          "id": "share",
+          "relation": "开发者成长"
+        },
+        {
+          "id": "wonder",
+          "relation": "社区共建"
+        },
+        {
+          "id": "future",
+          "relation": "AI 与社会"
+        },
+        {
+          "id": "atom",
+          "relation": "实践学习"
+        },
+        {
+          "id": "shui",
+          "relation": "普惠教育"
+        },
+        {
+          "id": "literacy",
+          "relation": "学习与能力"
+        }
+      ],
+      "readings": [
+        {
+          "label": "计算教育学的研究问题",
+          "url": "https://www.x-lab.info/learn/#computing"
+        },
+        {
+          "label": "日内瓦的开源与 AI 对话",
+          "url": "https://www.x-lab.info/impact/#public"
+        },
+        {
+          "label": "十周年宣言 · 我们选择的前沿",
+          "url": "https://www.x-lab.info/neo-lab/#frontier"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "lecture",
+      "name": "开源通识读本 · 讲读版",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "COSP · 专家终审稿",
+      "description": "三篇九章二十七讲，从国家战略、企业投入与基金会共建出发理解开源的价值。",
+      "source_url": "https://github.com/X-lab2017/COSP-Foundation/blob/main/editions/2026-12-31/lecture-240/full.md",
+      "repository_url": "https://github.com/X-lab2017/COSP-Foundation",
+      "cite_url": "https://www.x-lab.info/projects/#item-lecture",
+      "connections": [
+        {
+          "id": "primer",
+          "relation": "同一读本的两条路径"
+        },
+        {
+          "id": "cosd",
+          "relation": "产业实践"
+        },
+        {
+          "id": "wonder",
+          "relation": "开放协作"
+        },
+        {
+          "id": "library",
+          "relation": "原始资料"
+        }
+      ],
+      "readings": [
+        {
+          "label": "同一个问题，两种读法",
+          "url": "https://www.x-lab.info/stories/#primer"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "primer",
+      "name": "开源通识读本 · 研读版",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "COSP · 研读版工作本",
+      "description": "五篇十六章，以 38 个核心概念和 28 项重点学理解释开源世界如何运行。",
+      "source_url": "https://github.com/X-lab2017/COSP-Book/blob/main/book/current/workbook.md",
+      "repository_url": "https://github.com/X-lab2017/COSP-Book",
+      "cite_url": "https://www.x-lab.info/projects/#item-primer",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "通识学习"
+        },
+        {
+          "id": "lecture",
+          "relation": "同一读本的两条路径"
+        },
+        {
+          "id": "book",
+          "relation": "开源研究方法"
+        },
+        {
+          "id": "oss",
+          "relation": "开源入门"
+        },
+        {
+          "id": "standards",
+          "relation": "开源治理"
+        },
+        {
+          "id": "library",
+          "relation": "知识图谱"
+        }
+      ],
+      "readings": [
+        {
+          "label": "同一个问题，两种读法",
+          "url": "https://www.x-lab.info/stories/#primer"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "library",
+      "name": "开源知识库",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "COSP · 公共知识资源",
+      "description": "用知识图谱连接概念、学理与原始材料，沿一则案例回到它的证据。",
+      "source_url": "https://www.x-lab.info/COSP-Book/",
+      "repository_url": "https://github.com/X-lab2017/COSP-Book",
+      "cite_url": "https://www.x-lab.info/projects/#item-library",
+      "connections": [
+        {
+          "id": "primer",
+          "relation": "知识图谱"
+        },
+        {
+          "id": "lecture",
+          "relation": "原始资料"
+        },
+        {
+          "id": "gosd",
+          "relation": "数据与指标"
+        },
+        {
+          "id": "sound",
+          "relation": "知识可视化"
+        }
+      ],
+      "readings": [
+        {
+          "label": "同一个问题，两种读法",
+          "url": "https://www.x-lab.info/stories/#primer"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "aios",
+      "name": "AIOS101",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "AI 开源通识 · 自学评审版",
+      "description": "从第一次使用 AI 到提出自己的问题。这门课面向各学科学生，已开放前六章与附录 A。",
+      "source_url": "https://www.x-lab.info/AIOS101/",
+      "repository_url": "https://github.com/X-lab2017/AIOS101",
+      "cite_url": "https://www.x-lab.info/projects/#item-aios",
+      "connections": [
+        {
+          "id": "oss",
+          "relation": "通识课系列"
+        },
+        {
+          "id": "all",
+          "relation": "AI 学习与普惠"
+        },
+        {
+          "id": "primer",
+          "relation": "通识学习"
+        },
+        {
+          "id": "future",
+          "relation": "人与技术"
+        },
+        {
+          "id": "atom",
+          "relation": "不同教学路径"
+        },
+        {
+          "id": "class",
+          "relation": "基础原理"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从本科开发实践到研究生课程",
+          "url": "https://www.x-lab.info/learn/#courses"
+        },
+        {
+          "label": "未来十年的人才培养",
+          "url": "https://www.x-lab.info/neo-lab/#education"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "atom",
+      "name": "AIOS101 · AtomGit",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "联合课程 · 实践教学",
+      "description": "在真实项目中练习理解、判断、创造、协作和迁移。可选用 AI 智能体开展研究，使用 AtomGit 留下协作记录。",
+      "source_url": "https://www.x-lab.info/AIOS101-AtomGit/",
+      "repository_url": "https://github.com/X-lab2017/AIOS101-AtomGit",
+      "cite_url": "https://www.x-lab.info/projects/#item-atom",
+      "connections": [
+        {
+          "id": "all",
+          "relation": "实践学习"
+        },
+        {
+          "id": "aios",
+          "relation": "不同教学路径"
+        },
+        {
+          "id": "dipper",
+          "relation": "生态观察实践"
+        },
+        {
+          "id": "class",
+          "relation": "互动教学"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从本科开发实践到研究生课程",
+          "url": "https://www.x-lab.info/learn/#courses"
+        }
+      ],
+      "themes": [
+        "ai",
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "class",
+      "name": "大模型原理 · 交互课堂",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "交互式教学实验",
+      "description": "用十个互动实验，从分词到生成，理解大语言模型的工作原理。",
+      "source_url": "https://will-ww.github.io/llm-interactive-class/",
+      "repository_url": "https://github.com/will-ww/llm-interactive-class",
+      "cite_url": "https://www.x-lab.info/projects/#item-class",
+      "connections": [
+        {
+          "id": "atom",
+          "relation": "互动教学"
+        },
+        {
+          "id": "aios",
+          "relation": "基础原理"
+        },
+        {
+          "id": "shui",
+          "relation": "交互学习"
+        }
+      ],
+      "readings": [
+        {
+          "label": "个性化学习研究课题",
+          "url": "https://www.x-lab.info/impact/#programmes"
+        },
+        {
+          "label": "计算教育学的研究问题",
+          "url": "https://www.x-lab.info/learn/#computing"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "future",
+      "name": "后互联网时代的乱弹",
+      "category": "社会与未来",
+      "scope": "current",
+      "edition_or_role": "播客与知识库",
+      "description": "从一个问题找到相关的节目片段，或从头收听关于科技、人与未来的对话。",
+      "source_url": "https://www.x-lab.info/Tech-Human-Future/",
+      "repository_url": "https://github.com/X-lab2017/Tech-Human-Future",
+      "cite_url": "https://www.x-lab.info/projects/#item-future",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "人与技术"
+        },
+        {
+          "id": "all",
+          "relation": "AI 与社会"
+        },
+        {
+          "id": "sound",
+          "relation": "节目分析"
+        }
+      ],
+      "readings": [
+        {
+          "label": "播客里的知识网络",
+          "url": "https://www.x-lab.info/stories/#voices"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "sound",
+      "name": "乱弹声纹",
+      "category": "社会与未来",
+      "scope": "current",
+      "edition_or_role": "数据人文 · 可视化",
+      "description": "把历年节目放在同一条时间轴上，观察科技、人与未来的话题怎样变化。",
+      "source_url": "https://www.x-lab.info/Tech-Human-Future/soundprint.html",
+      "repository_url": "https://github.com/X-lab2017/Tech-Human-Future",
+      "cite_url": "https://www.x-lab.info/projects/#item-sound",
+      "connections": [
+        {
+          "id": "future",
+          "relation": "节目分析"
+        },
+        {
+          "id": "library",
+          "relation": "知识可视化"
+        }
+      ],
+      "readings": [
+        {
+          "label": "播客里的知识网络",
+          "url": "https://www.x-lab.info/stories/#voices"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "OpenResearch",
+      "category": "科学研究",
+      "scope": "archive",
+      "edition_or_role": "档案 · 开放科研",
+      "description": "从选论文、做分享，到合写一项研究，查看开放讨论记录和协作流程。",
+      "source_url": "https://github.com/X-lab2017/open-research",
+      "repository_url": "https://github.com/X-lab2017/open-research",
+      "cite_url": "https://www.x-lab.info/archive/#item-research",
+      "connections": [
+        {
+          "id": "paper",
+          "relation": "实证研究"
+        },
+        {
+          "id": "book",
+          "relation": "开放评审"
+        },
+        {
+          "id": "perf",
+          "relation": "可复现实验"
+        },
+        {
+          "id": "wonder",
+          "relation": "共建议题"
+        },
+        {
+          "id": "hours",
+          "relation": "实证研究数据"
+        },
+        {
+          "id": "wuhan",
+          "relation": "开放协作实践"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从共同作品认识合作者",
+          "url": "https://www.x-lab.info/people/#coauthors"
+        },
+        {
+          "label": "十周年宣言 · 我们选择的前沿",
+          "url": "https://www.x-lab.info/neo-lab/#frontier"
+        }
+      ],
+      "themes": [
+        "open-source"
+      ]
+    },
+    {
+      "id": "wonder",
+      "name": "OpenWonderland",
+      "category": "社会与未来",
+      "scope": "archive",
+      "edition_or_role": "档案 · 开放社区",
+      "description": "在开源奇妙世界里找项目、读往期讨论，提出下一个值得一起做的实验。",
+      "source_url": "https://github.com/X-lab2017/open-wonderland",
+      "repository_url": "https://github.com/X-lab2017/open-wonderland",
+      "cite_url": "https://www.x-lab.info/archive/#item-wonder",
+      "connections": [
+        {
+          "id": "research",
+          "relation": "共建议题"
+        },
+        {
+          "id": "all",
+          "relation": "社区共建"
+        },
+        {
+          "id": "lecture",
+          "relation": "开放协作"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从共同作品认识合作者",
+          "url": "https://www.x-lab.info/people/#coauthors"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "paper",
+      "name": "OpenRank Leaderboard",
+      "category": "科学研究",
+      "scope": "archive",
+      "edition_or_role": "档案 · ICSE 2024 · 实证研究",
+      "description": "在阿里巴巴的开源协作实践中，研究公开贡献榜与开发者协作之间的关系。",
+      "source_url": "https://doi.org/10.1145/3639477.3639734",
+      "repository_url": "https://github.com/X-lab2017/ICSE-OpenRank-material",
+      "cite_url": "https://www.x-lab.info/archive/#item-paper",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "社区贡献度实证"
+        },
+        {
+          "id": "research",
+          "relation": "实证研究"
+        },
+        {
+          "id": "crx",
+          "relation": "社区协作观察"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从产业贡献榜到开源教育",
+          "url": "https://www.x-lab.info/impact/#education-research"
+        },
+        {
+          "label": "用 OpenRank 研究课堂协作",
+          "url": "https://www.x-lab.info/publications/#course"
+        },
+        {
+          "label": "七个开源项目中的贡献榜",
+          "url": "https://www.x-lab.info/impact/#industry"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "npm",
+      "name": "npm 协作网络",
+      "category": "开放数据",
+      "scope": "archive",
+      "edition_or_role": "档案 · MSR 2024 · 复现材料",
+      "description": "对照同一批软件包的协作、依赖与社交网络，复算项目影响力。",
+      "source_url": "https://zenodo.org/records/10317762",
+      "repository_url": "https://github.com/X-lab2017/MSR-2024-npm-OpenRank-material",
+      "cite_url": "https://www.x-lab.info/archive/#item-npm",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "影响力计算"
+        },
+        {
+          "id": "perf",
+          "relation": "基准与数据集"
+        }
+      ],
+      "readings": [
+        {
+          "label": "一条连线代表什么",
+          "url": "https://www.x-lab.info/stories/#discovery"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "oss",
+      "name": "OSS101",
+      "category": "教育与知识",
+      "scope": "archive",
+      "edition_or_role": "档案 · 开源软件通识",
+      "description": "循着课程、作业和学生作品，了解第一次参与开源需要做哪些准备。",
+      "source_url": "https://github.com/X-lab2017/oss101",
+      "repository_url": "https://github.com/X-lab2017/oss101",
+      "cite_url": "https://www.x-lab.info/archive/#item-oss",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "通识课系列"
+        },
+        {
+          "id": "primer",
+          "relation": "开源入门"
+        },
+        {
+          "id": "governance",
+          "relation": "开源课程"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从本科开发实践到研究生课程",
+          "url": "https://www.x-lab.info/learn/#courses"
+        },
+        {
+          "label": "开源之夏的导师与同学",
+          "url": "https://www.x-lab.info/learn/#community"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "annual",
+      "name": "中国开源年度报告",
+      "category": "报告与标准",
+      "scope": "archive",
+      "edition_or_role": "档案 · 2024 · 分析材料",
+      "description": "阅读数据篇和问卷篇的分析代码，比较平台记录与开发者自述这两种证据。",
+      "source_url": "https://github.com/X-lab2017/open-wonderland/tree/main/annual_repo",
+      "repository_url": "https://github.com/X-lab2017/open-wonderland",
+      "cite_url": "https://www.x-lab.info/archive/#item-annual",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "开源生态分析"
+        },
+        {
+          "id": "gosd",
+          "relation": "年度观察"
+        },
+        {
+          "id": "cosd",
+          "relation": "中国开源实践"
+        }
+      ],
+      "readings": [
+        {
+          "label": "对读全球与中国开源发展报告",
+          "url": "https://www.x-lab.info/insights/"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "crx",
+      "name": "HyperCRX",
+      "category": "工具与平台",
+      "scope": "archive",
+      "edition_or_role": "档案 · 生态项目 · 浏览器扩展",
+      "description": "在浏览 GitHub 仓库时，就地查看项目趋势、社区活动与开发者关系。",
+      "source_url": "https://github.com/hypertrons/hypertrons-crx",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/archive/#item-crx",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "仓库指标"
+        },
+        {
+          "id": "paper",
+          "relation": "社区协作观察"
+        }
+      ],
+      "readings": [
+        {
+          "label": "北京大学的相关研究",
+          "url": "https://www.x-lab.info/impact/#hypercrx"
+        },
+        {
+          "label": "开源之夏的导师与同学",
+          "url": "https://www.x-lab.info/learn/#community"
+        },
+        {
+          "label": "本科生与社区贡献",
+          "url": "https://www.x-lab.info/people/#lin-yiren"
+        },
+        {
+          "label": "HyperCRX 2.0 · ICSE 2025",
+          "url": "https://www.x-lab.info/publications/#hypercrx"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "perf",
+      "name": "OpenPerf",
+      "category": "科学研究",
+      "scope": "archive",
+      "edition_or_role": "档案 · 基准测试",
+      "description": "把机器人识别等社区治理问题转化为可比较的数据任务，检验不同方法。",
+      "source_url": "https://github.com/X-lab2017/open-perf",
+      "repository_url": "https://github.com/X-lab2017/open-perf",
+      "cite_url": "https://www.x-lab.info/archive/#item-perf",
+      "connections": [
+        {
+          "id": "research",
+          "relation": "可复现实验"
+        },
+        {
+          "id": "npm",
+          "relation": "基准与数据集"
+        }
+      ],
+      "readings": [
+        {
+          "label": "怎样检验评价方法",
+          "url": "https://www.x-lab.info/research/#evaluation"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "OpenDigger MCP",
+      "category": "工具与平台",
+      "scope": "archive",
+      "edition_or_role": "档案 · 工具接口",
+      "description": "将开源项目指标接入支持 MCP 的应用，让智能助手能够调用公开数据。",
+      "source_url": "https://github.com/X-lab2017/open-digger-mcp-server",
+      "repository_url": "https://github.com/X-lab2017/open-digger-mcp-server",
+      "cite_url": "https://www.x-lab.info/archive/#item-mcp",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "数据调用"
+        },
+        {
+          "id": "dipper",
+          "relation": "面向智能体的数据"
+        }
+      ],
+      "readings": [
+        {
+          "label": "智能体与人的创新能力",
+          "url": "https://www.x-lab.info/research/#agents"
+        },
+        {
+          "label": "OpenDigger 2.0 · 全球开源科技观测规划",
+          "url": "https://www.x-lab.info/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "standards",
+      "name": "开源治理标准",
+      "category": "报告与标准",
+      "scope": "current",
+      "edition_or_role": "T/CESA 1270 · 2023",
+      "description": "从总体框架到贡献者评估，分清企业、社区、项目和个人四类对象。",
+      "source_url": "https://www.x-lab.info/impact/#standards",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/projects/#item-standards",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "评价方法进入标准"
+        },
+        {
+          "id": "primer",
+          "relation": "开源治理"
+        },
+        {
+          "id": "governance",
+          "relation": "社区治理框架"
+        }
+      ],
+      "readings": [
+        {
+          "label": "七个开源项目中的贡献榜",
+          "url": "https://www.x-lab.info/impact/#industry"
+        },
+        {
+          "label": "标准研制与学术服务",
+          "url": "https://www.x-lab.info/people/#service"
+        },
+        {
+          "label": "从社区治理到贡献评价",
+          "url": "https://www.x-lab.info/impact/#standards"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "shui",
+      "name": "水杉在线",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "华东师范大学 · 教学平台",
+      "description": "从编程练习到个性化反馈，了解华东师大如何将学习数据用于全民数字素养教育。",
+      "source_url": "https://www.x-lab.info/learn/#platform",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/projects/#item-shui",
+      "connections": [
+        {
+          "id": "dase",
+          "relation": "编程与数据实践"
+        },
+        {
+          "id": "literacy",
+          "relation": "公共课程平台"
+        },
+        {
+          "id": "class",
+          "relation": "交互学习"
+        },
+        {
+          "id": "all",
+          "relation": "普惠教育"
+        }
+      ],
+      "readings": [
+        {
+          "label": "课程背后的教材与译著",
+          "url": "https://www.x-lab.info/learn/#reading"
+        },
+        {
+          "label": "个性化学习研究课题",
+          "url": "https://www.x-lab.info/impact/#programmes"
+        },
+        {
+          "label": "计算教育学的研究问题",
+          "url": "https://www.x-lab.info/learn/#computing"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "开源软件开发与社区治理",
+      "category": "教育与知识",
+      "scope": "current",
+      "edition_or_role": "研究生课程",
+      "description": "从一个社区的开发活动出发，研究参与、协作与治理的关系。",
+      "source_url": "https://www.x-lab.info/learn/#governance",
+      "repository_url": "https://github.com/X-lab2017/OSSDevGov2021",
+      "cite_url": "https://www.x-lab.info/projects/#item-governance",
+      "connections": [
+        {
+          "id": "wuhan",
+          "relation": "自组织案例"
+        },
+        {
+          "id": "dase",
+          "relation": "本科到研究生"
+        },
+        {
+          "id": "rank",
+          "relation": "评价课堂协作"
+        },
+        {
+          "id": "standards",
+          "relation": "社区治理框架"
+        },
+        {
+          "id": "oss",
+          "relation": "开源课程"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从写文档到带领区域社群",
+          "url": "https://www.x-lab.info/impact/#chaoss"
+        },
+        {
+          "label": "从社区治理到贡献评价",
+          "url": "https://www.x-lab.info/impact/#standards"
+        },
+        {
+          "label": "从本科开发实践到研究生课程",
+          "url": "https://www.x-lab.info/learn/#courses"
+        },
+        {
+          "label": "开源之夏的导师与同学",
+          "url": "https://www.x-lab.info/learn/#community"
+        },
+        {
+          "label": "未来十年的人才培养",
+          "url": "https://www.x-lab.info/neo-lab/#education"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "literacy",
+      "name": "全民数字素养与技能",
+      "category": "社会与未来",
+      "scope": "current",
+      "edition_or_role": "华东师范大学 · 培训基地",
+      "description": "面向更广泛的学习者，建设公共课程、教学资源与能力评价工具。",
+      "source_url": "https://dl4all.ecnu.edu.cn/41872/list.htm",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/projects/#item-literacy",
+      "connections": [
+        {
+          "id": "shui",
+          "relation": "公共课程平台"
+        },
+        {
+          "id": "all",
+          "relation": "学习与能力"
+        }
+      ],
+      "readings": [
+        {
+          "label": "课程背后的教材与译著",
+          "url": "https://www.x-lab.info/learn/#reading"
+        },
+        {
+          "label": "个性化学习研究课题",
+          "url": "https://www.x-lab.info/impact/#programmes"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "wuhan",
+      "name": "Wuhan2020",
+      "category": "社会与未来",
+      "scope": "archive",
+      "edition_or_role": "档案 · 2020 · 公益协作",
+      "description": "从信息收集、核实到平台开发，观察一项公益任务怎样组织起分布式协作。",
+      "source_url": "https://www.x-lab.info/stories/#wuhan",
+      "repository_url": "https://github.com/wuhan2020/wuhan2020",
+      "cite_url": "https://www.x-lab.info/archive/#item-wuhan",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "从参与协作到观察协作"
+        },
+        {
+          "id": "research",
+          "relation": "开放协作实践"
+        },
+        {
+          "id": "governance",
+          "relation": "自组织案例"
+        }
+      ],
+      "readings": [
+        {
+          "label": "从公益协作到开源数据",
+          "url": "https://www.x-lab.info/people/#zhao-shengyu"
+        },
+        {
+          "label": "公益协作与信息核验",
+          "url": "https://www.x-lab.info/people/#wang-haoyue"
+        },
+        {
+          "label": "从志愿服务到协作网络",
+          "url": "https://www.x-lab.info/stories/#wuhan"
+        },
+        {
+          "label": "跨国志愿协作的记录",
+          "url": "https://www.x-lab.info/impact/#wuhan2020"
+        }
+      ],
+      "themes": [
+        "open-source"
+      ]
+    },
+    {
+      "id": "dase",
+      "name": "DaSE101",
+      "category": "教育与知识",
+      "scope": "archive",
+      "edition_or_role": "档案 · 数据科学与工程导论",
+      "description": "从 GitHub 事件记录切入数据科学，学习采集、分析和解释。",
+      "source_url": "https://www.x-lab.info/learn/#introduction",
+      "repository_url": "https://github.com/X-lab2017/DaSE101",
+      "cite_url": "https://www.x-lab.info/archive/#item-dase",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "事件数据实验"
+        },
+        {
+          "id": "shui",
+          "relation": "编程与数据实践"
+        },
+        {
+          "id": "governance",
+          "relation": "本科到研究生"
+        }
+      ],
+      "readings": [
+        {
+          "label": "本科生的第一次数据分析",
+          "url": "https://www.x-lab.info/learn/#introduction"
+        },
+        {
+          "label": "课程背后的教材与译著",
+          "url": "https://www.x-lab.info/learn/#reading"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    }
+  ]
+}

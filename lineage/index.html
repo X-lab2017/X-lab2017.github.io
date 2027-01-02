@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+<title>开放模型派生网络 | X-lab AI</title>
+<meta name="description" content="以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。">
+
+<link rel="canonical" href="https://www.x-lab.info/lineage/">
+<link rel="alternate" hreflang="x-default" href="https://www.x-lab.info/en/lineage/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.x-lab.info/lineage/"><link rel="alternate" hreflang="en" href="https://www.x-lab.info/en/lineage/">
+<link rel="alternate" type="text/markdown" href="https://www.x-lab.info/lineage/index.md">
+
+
+
+<link rel="describedby" type="text/plain" href="https://www.x-lab.info/llms.txt">
+<link rel="describedby" type="application/json" href="https://www.x-lab.info/data/index.json">
+<link rel="describedby" type="application/json" href="https://www.x-lab.info/data/zh/strategy.json">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://www.x-lab.info/#lab", "@type": "ResearchOrganization", "address": {"@type": "PostalAddress", "addressCountry": "CN"}, "alternateName": ["X-lab AI", "X-lab \u5f00\u653e\u5b9e\u9a8c\u5ba4"], "areaServed": "Worldwide", "description": "\u7acb\u8db3\u4e2d\u56fd\u3001\u8d70\u5411\u5168\u7403\u7684\u8de8\u5b66\u79d1\u5f00\u653e\u521b\u65b0\u7814\u7a76\u5b9e\u9a8c\u5ba4\u3002", "foundingDate": "2017", "logo": "https://www.x-lab.info/assets/Horizontal_ColorLight.svg", "name": "X-lab Open Laboratory", "sameAs": ["https://github.com/X-lab2017"], "url": "https://www.x-lab.info/"}, {"@id": "https://www.x-lab.info/lineage/#page", "@type": "WebPage", "description": "\u4ee5 5,777 \u4e2a\u6a21\u578b\u7248\u672c\u4e3a\u6837\u672c\uff0c\u6cbf\u7740\u6a21\u578b\u5361\u58f0\u660e\u7684 5,111 \u6761\u6d3e\u751f\u5173\u7cfb\u89c2\u5bdf\u6280\u672f\u590d\u7528\u3002", "inLanguage": "zh-CN", "name": "\u5f00\u653e\u6a21\u578b\u6d3e\u751f\u7f51\u7edc", "publisher": {"@id": "https://www.x-lab.info/#lab"}, "url": "https://www.x-lab.info/lineage/"}]}</script>
+<meta property="og:url" content="https://www.x-lab.info/lineage/"><meta property="og:title" content="开放模型派生网络"><meta property="og:type" content="website"><meta property="og:description" content="以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。">
+
+
+<meta property="og:site_name" content="X-lab Open Laboratory">
+<meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://www.x-lab.info/assets/xlab-zh.jpg?v=d9e0d14c26"><meta property="og:image:alt" content="X-lab 开放实验室 · 一个人的创造，如何成为更多人的起点？">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/assets/Favicon_ColorLight.svg?v=d9e0d14c26" type="image/svg+xml">
+<script>{let mode='light';try{mode=localStorage.getItem('xlab-theme')||mode}catch(e){}document.documentElement.dataset.theme=mode}</script>
+<link rel="stylesheet" href="/assets/design.css?v=d9e0d14c26">
+
+
+
+<link rel="stylesheet" href="/assets/research.css?v=d9e0d14c26">
+
+<link rel="stylesheet" href="/assets/directions.css?v=d9e0d14c26">
+<script defer src="/assets/count.js?v=d9e0d14c26" data-service="https://xlab-web-counts.token4all.chatgpt.site"></script>
+
+<link rel="stylesheet" href="/assets/strategy.css?v=d9e0d14c26">
+<noscript><style>
+#ask,#burger,#theme,.print-tabs,.chooser,.filters button {display:none}
+@media(max-width:1040px){.top{position:static}.head{flex-wrap:wrap;padding-top:6px;gap:0}#nav{position:static;display:grid;order:3;width:100%;grid-template-columns:repeat(2,1fr);padding:6px 0;border-bottom:none}#nav a{padding:4px 0}}
+</style></noscript>
+<script defer src="/assets/app.js?v=d9e0d14c26" data-index="/assets/index-zh.js?v=d9e0d14c26"></script>
+
+<script defer src="/assets/lineage-data.js?v=d9e0d14c26"></script><script defer src="/assets/lineage.js?v=d9e0d14c26"></script>
+</head>
+<body data-page="lineage" data-root="/">
+<a class="skip" href="#main">跳转到正文</a>
+<header class="top"><div class="wrap head"><a class="logo" href="/zh/" aria-label="X-lab AI 首页"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/Horizontal_ColorDark.svg?v=d9e0d14c26"><img src="/assets/Horizontal_ColorLight.svg?v=d9e0d14c26" width="108" height="47" alt="X-lab AI"></picture></a>
+<nav id="nav" aria-label="主导航">
+
+<a href="/research/" aria-current="true">研究方向</a>
+
+<a href="/impact/" >社会影响</a>
+
+<a href="/about/" >实验室</a>
+
+<a href="/join/" >参与合作 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a>
+
+</nav>
+<div class="tools">
+<a class="github icon" href="https://github.com/X-lab2017" aria-label="GitHub" title="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55l-.02-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.11-.29-.51-1.46.11-3.04 0 0 .97-.3 3.16 1.18a11.06 11.06 0 0 1 5.76 0c2.19-1.48 3.15-1.18 3.15-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14l-.01 3.15c0 .31.21.66.8.54A11.5 11.5 0 0 0 12 .8Z"/>
+</svg></a>
+<button class="icon" id="ask" title="站内搜索 ( / )" aria-label="站内搜索" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+</svg></button>
+<a class="language" href="/en/lineage/" hreflang="en"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4.5" ry="9.7"/><path d="M3 12h18"/>
+</svg> EN</a>
+<button class="icon theme" id="theme" title="切换深浅色" aria-label="切换深浅色"><span class="light"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+</svg></span><span class="dark"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+</svg></span></button>
+<button class="icon burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="菜单"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18M3 12h18M3 18h18"/>
+</svg></button>
+</div></div></header>
+<main id="main">
+
+
+<section class="pagehero tone-1"><div class="wrap"><div>
+<h1>开放模型派生网络</h1><p>以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。</p></div>
+<div class="marginal" aria-hidden="true"><img width="500" height="200" alt="" src="/assets/margin-1.svg?v=d9e0d14c26"></div>
+</div></section>
+
+<div class="wrap pagebody">
+
+<div class="figroom" id="sample"><span class="spot" id="base1" aria-hidden="true"></span><span class="spot" id="base2" aria-hidden="true"></span><span class="spot" id="base3" aria-hidden="true"></span><span class="spot" id="base4" aria-hidden="true"></span><span class="spot" id="base5" aria-hidden="true"></span><span class="spot" id="base6" aria-hidden="true"></span>
+<div>
+<figure class="scientific full">
+<div class="drawing">
+<canvas id="plate" width="1200" height="720" aria-label="5,777 个模型版本和 5,111 条直接派生关系。点击标注探索。"></canvas>
+<svg viewBox="0 0 900 540" aria-hidden="true">
+<g stroke="currentColor" stroke-width="1" opacity=".69" fill="none">
+<path d="M406 266 330 47H222"/><path d="M634 157 713 75H865"/><path d="M604 386 695 475H846"/><path d="M198 355 133 469H26"/>
+</g>
+</svg>
+
+<a href="#base1" class="annotation" data-hub="0" style="left:31%;top:8.7%" aria-label="Qwen/Qwen3.8-27B · 227 个直接派生版本">Qwen3.8-27B</a>
+
+<a href="#base2" class="annotation" data-hub="1" style="left:87%;top:13.9%" aria-label="Qwen/Qwen3.8-Flash-Next · 123 个直接派生版本">Qwen3.8-Flash-Next</a>
+
+<a href="#base3" class="annotation" data-hub="2" style="left:85%;top:88%" aria-label="MiniMaxAI/MiniMax-H3 · 118 个直接派生版本">MiniMax-H3</a>
+
+<a href="#base5" class="annotation" data-hub="4" style="left:9.5%;top:86.85%" aria-label="Qwen/Qwen3.5-9B · 81 个直接派生版本">Qwen3.5-9B</a>
+
+</div>
+
+</figure>
+
+<div class="chooser" aria-label="选择基座模型"><button data-focus="-1">完整样本</button><button data-focus="0">Qwen3.8-27B</button><button data-focus="1">Qwen3.8-Flash-Next</button><button data-focus="2">MiniMax-H3</button><button data-focus="3">Qwen3.5-4B</button><button data-focus="4">Qwen3.5-9B</button><button data-focus="5">Qwen-Image-2.1</button></div></div>
+<aside id="relations" aria-live="polite">
+<div data-group="-1"><span class="eyelabel">HUGGING FACE · 2026.10.16</span><h2>一个点，一个模型版本</h2>
+<p>连线从基座通向声明使用它的派生版本。选择下方六个基座之一，高亮它的所有下游版本。</p>
+<dl><div><dt>模型版本</dt><dd>5,777</dd></div><div><dt>直接派生关系</dt><dd>5,111</dd></div><div><dt>相互分离的模型群</dt><dd>727</dd></div></dl>
+</div>
+<div data-group="0" hidden><span class="eyelabel">基座模型 · 01</span><h2>Qwen3.8-27B</h2><p>样本中有 227 个版本直接声明沿用这个基座。继续向下追踪，还能找到 219 个未计入直接派生的版本。</p>
+<dl><div><dt>直接派生</dt><dd>227</dd></div><div><dt>更远的下游</dt><dd>219</dd></div><div><dt>下游合计（去重）</dt><dd>446</dd></div></dl>
+<a href="https://huggingface.co/Qwen/Qwen3.8-27B" class="more">查阅模型卡 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div><div data-group="1" hidden><span class="eyelabel">基座模型 · 02</span><h2>Qwen3.8-Flash-Next</h2><p>样本中有 123 个版本直接声明沿用这个基座。继续向下追踪，还能找到 75 个未计入直接派生的版本。</p>
+<dl><div><dt>直接派生</dt><dd>123</dd></div><div><dt>更远的下游</dt><dd>75</dd></div><div><dt>下游合计（去重）</dt><dd>198</dd></div></dl>
+<a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next" class="more">查阅模型卡 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div><div data-group="2" hidden><span class="eyelabel">基座模型 · 03</span><h2>MiniMax-H3</h2><p>样本中有 118 个版本直接声明沿用这个基座。继续向下追踪，还能找到 28 个未计入直接派生的版本。</p>
+<dl><div><dt>直接派生</dt><dd>118</dd></div><div><dt>更远的下游</dt><dd>28</dd></div><div><dt>下游合计（去重）</dt><dd>146</dd></div></dl>
+<a href="https://huggingface.co/MiniMaxAI/MiniMax-H3" class="more">查阅模型卡 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div><div data-group="3" hidden><span class="eyelabel">基座模型 · 04</span><h2>Qwen3.5-4B</h2><p>样本中有 94 个版本直接声明沿用这个基座。继续向下追踪，还能找到 30 个未计入直接派生的版本。</p>
+<dl><div><dt>直接派生</dt><dd>94</dd></div><div><dt>更远的下游</dt><dd>30</dd></div><div><dt>下游合计（去重）</dt><dd>124</dd></div></dl>
+<a href="https://huggingface.co/Qwen/Qwen3.5-4B" class="more">查阅模型卡 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div><div data-group="4" hidden><span class="eyelabel">基座模型 · 05</span><h2>Qwen3.5-9B</h2><p>样本中有 81 个版本直接声明沿用这个基座。继续向下追踪，还能找到 67 个未计入直接派生的版本。</p>
+<dl><div><dt>直接派生</dt><dd>81</dd></div><div><dt>更远的下游</dt><dd>67</dd></div><div><dt>下游合计（去重）</dt><dd>148</dd></div></dl>
+<a href="https://huggingface.co/Qwen/Qwen3.5-9B" class="more">查阅模型卡 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div><div data-group="5" hidden><span class="eyelabel">基座模型 · 06</span><h2>Qwen-Image-2.1</h2><p>样本中有 66 个版本直接声明沿用这个基座。继续向下追踪，还能找到 22 个未计入直接派生的版本。</p>
+<dl><div><dt>直接派生</dt><dd>66</dd></div><div><dt>更远的下游</dt><dd>22</dd></div><div><dt>下游合计（去重）</dt><dd>88</dd></div></dl>
+<a href="https://huggingface.co/Qwen/Qwen-Image-2.1" class="more">查阅模型卡 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div>
+</aside></div>
+<p class="note">图 01　颜色区分相连的模型群，部分颜色重复使用。点越大，样本中直接派生版本越多。图中距离只为排布服务。</p>
+<section class="part"><div class="sectionT"><h2>怎样读这张图</h2></div>
+<article class="manifesto"><h2>先读一次沿用</h2><div>
+<p>先看一条可以独立查证的路径。千问数学版沿用千问通用版，英伟达团队又以数学版为基础继续开发。对于第一代通用模型，第二代是直接派生，第三代是通过数学版传递的复用。</p>
+<div class="lineage-example"><span>Qwen2.5-7B</span> → <a href="https://huggingface.co/Qwen/Qwen2.5-Math-7B/blob/b101308fe89651ea5ce025f25317fea6fc07e96e/README.md">Qwen2.5-Math-7B ↗</a> → <a href="https://huggingface.co/nvidia/OpenMath-Nemotron-7B/blob/ae96272a10a973161ce1e9940d10b920ced87da1/README.md">OpenMath-Nemotron-7B ↗</a></div>
+</div></article>
+<article class="manifesto" id="scope"><h2>再读研究边界</h2><div>
+<p>本图依据《2026 中国开源发展报告》评审稿第五章图 5-8 的数据重绘，取自 2026 年 10 月 16 日的 Hugging Face 快照。上游按数据集次序连续取 12,000 条模型记录，保留两端均在样本内、由模型卡明确声明的基座关系。样本没有随机抽取，不能据此推算全平台的分布。</p>
+<p>我们按直接派生数选出六个基座，沿有向边逐层追踪并按版本去重。下游合计不含起点。这里只计可追踪的派生，不能推断模型能力或实际部署量。</p>
+<div class="pair"><a href="https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/reading/05.md#p-90" class="more">原报告第 90 页 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a><a href="https://github.com/X-lab2017/2026-COSD-Report/tree/3dde766fa1e74dec1fff56aef6a995b7e5f14b5a/data/editions/v1.0/chapters/05" class="more">节点与关系表 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a><a href="https://github.com/X-lab2017/X-lab2017.github.io/blob/main/portal/lineage.py" class="more">复现本图 <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a></div></div></article>
+<article class="manifesto"><h2>从派生数到 ModelRank</h2><div>
+<p>ModelRank 论文另用 2024 年 7 月至 2026 年 2 月的 20 个月面板，研究影响力如何沿派生关系传递。论文中的累计分析图含 721,364 个模型。上图使用单日样本，图中各项计数都不是 ModelRank 得分。</p>
+<a href="/publications/#modelrank" class="more">论文与复现材料</a></div></article></section>
+
+
+</div>
+</main>
+<footer class="colophon">
+  <div class="wrap">
+    <div class="lab-meta"><strong>X-lab</strong><span>© 2017–2027</span></div>
+    <div class="resource-nav" role="navigation" aria-label="常用入口">
+      
+      <a href="/publications/">学术成果</a>
+      
+      <a href="/projects/">数据与项目</a>
+      
+      <a href="/people/">师生与校友</a>
+      
+      <a href="/news/">新闻</a>
+      
+      <a href="/numbers/">数说 X-lab</a>
+      
+      <a href="/agents/">Agent 指南</a>
+      
+    </div>
+    <div class="lab-utility">
+      <a href="mailto:wwang@dase.ecnu.edu.cn">联系实验室</a>
+      <a href="/numbers/#audience">隐私</a>
+      <a href="/lineage/index.md" lang="en">Markdown</a>
+      <a href="https://github.com/X-lab2017/X-lab2017.github.io/tree/main">源码 <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 19 19 5H6m13 0v13"/>
+</svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="searchbox" aria-labelledby="searchtitle"><div class="dlghead"><strong id="searchtitle">搜索 X-lab</strong><button type="button" class="icon" data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 5l14 14M5 19 19 5"/>
+</svg></button></div>
+<label class="searchline"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+</svg><input id="query" autocomplete="off" type="search" placeholder="搜索论文、数据、课程、人物或提问" aria-label="查找实验室内容"></label>
+<p id="queryinfo" aria-live="polite"></p><div id="results"></div></dialog>
+</body></html>

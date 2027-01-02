@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "name": "X-lab Open Laboratory",
+  "url": "https://www.x-lab.info/",
+  "default_language": "en",
+  "editions": {
+    "en": {
+      "strategy": "https://www.x-lab.info/data/en/strategy.json",
+      "pages": {
+        "home": {
+          "title": "X-lab Open Laboratory",
+          "description": "Rooted in China and open to the world, X-lab studies how innovation begins, spreads and builds on earlier work through AI and open source.",
+          "url": "https://www.x-lab.info/",
+          "markdown": "https://www.x-lab.info/index.md",
+          "sha256": "bb1463de8d80ee0dd0024ff1483ffedea5078cc38e7d356cdb4273ee1bd97462"
+        },
+        "research": {
+          "title": "Research",
+          "description": "We trace an idea from one person’s experiment with AI, through the communities that adopt it, to the knowledge passed on to future teams.",
+          "url": "https://www.x-lab.info/en/research/",
+          "markdown": "https://www.x-lab.info/en/research/index.md",
+          "sha256": "45d10549099606ca871922ec67da099773a2fbe82f72e957c6dd94a18648b535"
+        },
+        "publications": {
+          "title": "Publications",
+          "description": "Papers, books and reports with primary sources, citation exports and replication materials where available.",
+          "url": "https://www.x-lab.info/en/publications/",
+          "markdown": "https://www.x-lab.info/en/publications/index.md",
+          "sha256": "b5df980944cc388a8293777cd2af2f35603e4feef3a6c88918def8890c621315"
+        },
+        "projects": {
+          "title": "Projects",
+          "description": "Find open data, research methods, tools, reports and courses. Earlier projects are in the archive.",
+          "url": "https://www.x-lab.info/en/projects/",
+          "markdown": "https://www.x-lab.info/en/projects/index.md",
+          "sha256": "f0297293267cbb7f3fccb7f205ec7639520b91f95d98bdf0371d27410a15e763"
+        },
+        "insights": {
+          "title": "Insights",
+          "description": "Compare global and Chinese open source reports, their definitions, evidence and governance standards.",
+          "url": "https://www.x-lab.info/en/insights/",
+          "markdown": "https://www.x-lab.info/en/insights/index.md",
+          "sha256": "c76d28a6085ac66f96c96f7c269997b49ded5edace197bce0c3d1977e10d6112"
+        },
+        "learn": {
+          "title": "Education",
+          "description": "From open source literacy to graduate research, students learn to contribute to real projects and take responsibility for their future.",
+          "url": "https://www.x-lab.info/en/learn/",
+          "markdown": "https://www.x-lab.info/en/learn/index.md",
+          "sha256": "0d38b5aa39825e704d9eff74fed8869061ca3400459ef482fa988e30ef7e3cbb"
+        },
+        "people": {
+          "title": "People",
+          "description": "Meet the students, alumni, researchers and open source contributors who connect X-lab to communities around the world.",
+          "url": "https://www.x-lab.info/en/people/",
+          "markdown": "https://www.x-lab.info/en/people/index.md",
+          "sha256": "2edfa832e07be206d123445d41e51944d06487ceed531786c5c738e1aa51d6c4"
+        },
+        "impact": {
+          "title": "Who builds on our work?",
+          "description": "Who builds on our work? Follow documented uses of X-lab research in technology foresight, open source governance and education.",
+          "url": "https://www.x-lab.info/en/impact/",
+          "markdown": "https://www.x-lab.info/en/impact/index.md",
+          "sha256": "fbca2d2be43bcacaa4f5c11652da653cba08811f25c3a17bfe980ad8575c101e"
+        },
+        "about": {
+          "title": "Lab",
+          "description": "Founded at East China Normal University in 2017, X-lab studies open innovation with partners around the world. Open source connects our work across public policy, industry and higher education.",
+          "url": "https://www.x-lab.info/en/about/",
+          "markdown": "https://www.x-lab.info/en/about/index.md",
+          "sha256": "eeeeba87dc89e4984b53b872591726be0e5c1e6a3233e1830a7cf64ca06074be"
+        },
+        "join": {
+          "title": "Collaborate",
+          "description": "We invite researchers, educators, industry partners and open source communities worldwide to propose a joint study.",
+          "url": "https://www.x-lab.info/en/join/",
+          "markdown": "https://www.x-lab.info/en/join/index.md",
+          "sha256": "f6f3e5adc0b179cb9be4c0f31762302d973bf93191d446262b16ddc3a9df388d"
+        },
+        "lineage": {
+          "title": "Model derivation network",
+          "description": "Follow 5,111 declared derivation links across a sample of 5,777 model versions.",
+          "url": "https://www.x-lab.info/en/lineage/",
+          "markdown": "https://www.x-lab.info/en/lineage/index.md",
+          "sha256": "5b69c5d3d3ee517c0922f4146e46ca028618f897fd27ef42d61df4ebc446056d"
+        },
+        "archive": {
+          "title": "Research archive",
+          "description": "Historical projects, courses, research tools and seminar records in their original context.",
+          "url": "https://www.x-lab.info/en/archive/",
+          "markdown": "https://www.x-lab.info/en/archive/index.md",
+          "sha256": "becb2ab319c2e101bf3d1eca753264ee70a75c8c62133051edc0ecb70ed34eab"
+        },
+        "decade": {
+          "title": "Our first decade",
+          "description": "2017 to 2027, from cloud computing classes and volunteering to international research and AI for All.",
+          "url": "https://www.x-lab.info/en/decade/",
+          "markdown": "https://www.x-lab.info/en/decade/index.md",
+          "sha256": "7cb3c046e569a379e3bd4b8244e0ff518c07322733e835793635cc92caca75bc"
+        },
+        "news": {
+          "title": "News & Events",
+          "description": "Research releases, community exchanges and life at the lab.",
+          "url": "https://www.x-lab.info/en/news/",
+          "markdown": "https://www.x-lab.info/en/news/index.md",
+          "sha256": "0b4809e370d65cd57d91bce0af88c0e957d557183a9d96a0662cfeaf4c7b3292"
+        },
+        "atlas": {
+          "title": "Research atlas",
+          "description": "Follow annotated connections between projects, papers, courses and people.",
+          "url": "https://www.x-lab.info/en/atlas/",
+          "markdown": "https://www.x-lab.info/en/atlas/index.md",
+          "sha256": "3ddc040c281e33c8d80d7b2fab4fbfa968b6b08dfcb8a432233421df736a9a44"
+        },
+        "numbers": {
+          "title": "X-lab in Numbers",
+          "description": "Follow the work we share and see where others take it.",
+          "url": "https://www.x-lab.info/en/numbers/",
+          "markdown": "https://www.x-lab.info/en/numbers/index.md",
+          "sha256": "9ac93f5bd62dac1b97005c0079f6322a053b672756b11bee8737c95b8b1e1bce"
+        },
+        "stories": {
+          "title": "Lab stories",
+          "description": "How volunteering, teaching and industry work shaped our research questions.",
+          "url": "https://www.x-lab.info/en/stories/",
+          "markdown": "https://www.x-lab.info/en/stories/index.md",
+          "sha256": "949147b345b09f584bc4daa7e0760da19b190d911fc405b95cf24bf43d6e7b92"
+        },
+        "neo-lab": {
+          "title": "Towards a Neo Lab · Anniversary declaration",
+          "description": "If we can all move faster, will we venture in more directions? Our agenda for the next decade brings together AI, open collaboration and the evolution of innovation worldwide.",
+          "url": "https://www.x-lab.info/en/neo-lab/",
+          "markdown": "https://www.x-lab.info/en/neo-lab/index.md",
+          "sha256": "fbee6a75a507e46808707060853b061134d59758d19d72b00b0288a328268d08"
+        },
+        "agents": {
+          "title": "Agent guide",
+          "description": "No JavaScript or sign-in required. Fetch Markdown by page or JSON by subject, then follow links to the underlying evidence.",
+          "url": "https://www.x-lab.info/en/agents/",
+          "markdown": "https://www.x-lab.info/en/agents/index.md",
+          "sha256": "16de198fccd63762cca78b75e3f5b1bfe1c9ef3a05789f7e2c83618c692a57dc"
+        },
+        "themes/data": {
+          "title": "Data · Whose work counts?",
+          "description": "Who keeps a technology working, and who takes it further? We reconstruct those relationships from public records and look for contributions that common measures miss.",
+          "url": "https://www.x-lab.info/en/themes/data/",
+          "markdown": "https://www.x-lab.info/en/themes/data/index.md",
+          "sha256": "cb85e03a31f0012f68eef42badfc1326da3e33a36df7e82bb4a5d311dc926fe5"
+        },
+        "themes/ai": {
+          "title": "AI · What can one person create?",
+          "description": "We study how agents change the choices people make and how open models become starting points for new work. Speed, independent judgement and the diversity of solutions call for different measures.",
+          "url": "https://www.x-lab.info/en/themes/ai/",
+          "markdown": "https://www.x-lab.info/en/themes/ai/index.md",
+          "sha256": "ff916faa9677cdcd62525770ee0c7c2e9b59910f81adc290521b64c77c527262"
+        },
+        "themes/open-source": {
+          "title": "Open Source · Who can take it further?",
+          "description": "We study open source and conduct research in the open. With universities, companies, foundations and public institutions, we ask what enables others to verify, change and maintain a shared resource.",
+          "url": "https://www.x-lab.info/en/themes/open-source/",
+          "markdown": "https://www.x-lab.info/en/themes/open-source/index.md",
+          "sha256": "a237629d8ea048b64a4ca7707a70f3dd3e88b7765a9fddd1abf1fdc98fe08ded"
+        },
+        "themes/public-knowledge": {
+          "title": "Public Knowledge · How do we judge for ourselves?",
+          "description": "We bring research into reports, primers, classrooms and public conversations. Can readers check the evidence, reach their own conclusions and apply the method to a question of their own?",
+          "url": "https://www.x-lab.info/en/themes/public-knowledge/",
+          "markdown": "https://www.x-lab.info/en/themes/public-knowledge/index.md",
+          "sha256": "30315270bcecc8621bbbe95c2471700a44e69c4a5b7f57b00d8ea9dbf2b59f30"
+        },
+        "opendigger-2": {
+          "title": "OpenDigger 2.0",
+          "description": "A proposal for a global observatory and technology intelligence service that traces the evolution of open source across research, industry and public policy.",
+          "url": "https://www.x-lab.info/en/opendigger-2/",
+          "markdown": "https://www.x-lab.info/en/opendigger-2/index.md",
+          "sha256": "1aecaeb52372982825d323edcf69aa5c50d5405acbd6d066bedb3ba643a77a70"
+        }
+      },
+      "collections": {
+        "themes": {
+          "url": "https://www.x-lab.info/data/en/themes.json",
+          "count": 4,
+          "page": "https://www.x-lab.info/"
+        },
+        "publications": {
+          "url": "https://www.x-lab.info/data/en/publications.json",
+          "count": 16,
+          "page": "https://www.x-lab.info/en/publications/"
+        },
+        "research": {
+          "url": "https://www.x-lab.info/data/en/research.json",
+          "count": 4,
+          "page": "https://www.x-lab.info/en/research/"
+        },
+        "projects": {
+          "url": "https://www.x-lab.info/data/en/projects.json",
+          "count": 37,
+          "page": "https://www.x-lab.info/en/projects/"
+        },
+        "courses": {
+          "url": "https://www.x-lab.info/data/en/courses.json",
+          "count": 6,
+          "page": "https://www.x-lab.info/en/learn/"
+        },
+        "impact": {
+          "url": "https://www.x-lab.info/data/en/impact.json",
+          "count": 17,
+          "page": "https://www.x-lab.info/en/impact/",
+          "feed_url": "https://www.x-lab.info/data/en/impact.atom"
+        },
+        "news": {
+          "url": "https://www.x-lab.info/data/en/news.json",
+          "count": 21,
+          "page": "https://www.x-lab.info/en/news/",
+          "feed_url": "https://www.x-lab.info/data/en/news.atom"
+        }
+      },
+      "full_text": "https://www.x-lab.info/en/llms-full.txt",
+      "numbers": "https://www.x-lab.info/data/en/numbers.json"
+    },
+    "zh": {
+      "strategy": "https://www.x-lab.info/data/zh/strategy.json",
+      "pages": {
+        "home": {
+          "title": "X-lab 开放实验室",
+          "description": "X-lab 是立足中国、走向全球的开放创新研究实验室。我们研究 AI 时代创新如何发生、传播与积累，以开源连接国家战略、产业需求与高等教育。",
+          "url": "https://www.x-lab.info/zh/",
+          "markdown": "https://www.x-lab.info/zh/index.md",
+          "sha256": "55722a29031ca1f1663dcda01c4e4c42a57c030004b5ff596df2e1ecf66b9d5c"
+        },
+        "research": {
+          "title": "研究方向",
+          "description": "从一个人的选择到跨组织的技术复用，我们追踪每一次创新如何成为下一次探索的起点。",
+          "url": "https://www.x-lab.info/research/",
+          "markdown": "https://www.x-lab.info/research/index.md",
+          "sha256": "d840d6c3b238e37ba386672300b32a6c0d3c4e2a26630dd7f97d94d3380b5e26"
+        },
+        "publications": {
+          "title": "学术成果",
+          "description": "选录团队参与的论文、著作与报告。每项列出原文、署名和版本，并附可用的复现材料。",
+          "url": "https://www.x-lab.info/publications/",
+          "markdown": "https://www.x-lab.info/publications/index.md",
+          "sha256": "295c86b052351a37a313d2f21540c593ffe4403703a4bced89eb06add1816f4d"
+        },
+        "projects": {
+          "title": "数据与项目",
+          "description": "查找开源数据、研究方法、工具、报告和课程。早期项目单列在研究档案中。",
+          "url": "https://www.x-lab.info/projects/",
+          "markdown": "https://www.x-lab.info/projects/index.md",
+          "sha256": "16cdbe36952ea7a236654247b81d053b8b0533692981379f5581c87df3be98d3"
+        },
+        "insights": {
+          "title": "报告与洞察",
+          "description": "对读全球与中国开源发展报告，查阅统计口径、原始材料和治理标准。",
+          "url": "https://www.x-lab.info/insights/",
+          "markdown": "https://www.x-lab.info/insights/index.md",
+          "sha256": "88b21bfc2b0401d7ce162bfe261a2bd48e0fe956e466afcd916d92110076b39c"
+        },
+        "learn": {
+          "title": "人才培养",
+          "description": "从开源通识、本科专业课到研究生课，在真实的开源社区中学习、贡献和带领项目。",
+          "url": "https://www.x-lab.info/learn/",
+          "markdown": "https://www.x-lab.info/learn/index.md",
+          "sha256": "29b5fac4ee25c374f81455dec46962d169cc6b45c3bbdd056a47f14061f2fac4"
+        },
+        "people": {
+          "title": "师生与校友",
+          "description": "从校园到全球社区，认识 X-lab 的师生、校友、合作作者与开源贡献者。",
+          "url": "https://www.x-lab.info/people/",
+          "markdown": "https://www.x-lab.info/people/index.md",
+          "sha256": "abb19078f8ee595fa1e6d4ea36234d12230218f7a5322d5c5ff55fea9a6b3a02"
+        },
+        "impact": {
+          "title": "谁在我们的工作上继续创新？",
+          "description": "谁在我们的工作上继续创新？走进科技研判、开源治理和人才培养，查阅使用者留下的记录。",
+          "url": "https://www.x-lab.info/impact/",
+          "markdown": "https://www.x-lab.info/impact/index.md",
+          "sha256": "1878abf42be702b0f2d540461244bf3a59e65d4c343e30dbfcb78f898c730f7e"
+        },
+        "about": {
+          "title": "实验室",
+          "description": "X-lab 于 2017 年从华东师范大学起步。我们以开源连接国家战略、产业需求与高等教育，与全球同行共同研究开放创新。",
+          "url": "https://www.x-lab.info/about/",
+          "markdown": "https://www.x-lab.info/about/index.md",
+          "sha256": "9738e9b2511249b74fa448c6b5c1943cfd9b65b772529bff38d0bfc9b606ae71"
+        },
+        "join": {
+          "title": "参与合作",
+          "description": "欢迎带着研究问题、复现记录、数据更正或合作需求联系我们。",
+          "url": "https://www.x-lab.info/join/",
+          "markdown": "https://www.x-lab.info/join/index.md",
+          "sha256": "ace64489d8f4b58cb831264d20f40e37af40d028535118ae61941ff4ae77208e"
+        },
+        "lineage": {
+          "title": "开放模型派生网络",
+          "description": "以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。",
+          "url": "https://www.x-lab.info/lineage/",
+          "markdown": "https://www.x-lab.info/lineage/index.md",
+          "sha256": "a9a39905771120375e14397bd7aede5dfe3a130f1e8d6cf1118a6695c454a44f"
+        },
+        "archive": {
+          "title": "研究档案",
+          "description": "保留历年项目、课程、研究工具和组会记录。这里的版本反映当时的工作。",
+          "url": "https://www.x-lab.info/archive/",
+          "markdown": "https://www.x-lab.info/archive/index.md",
+          "sha256": "97430239a7bc4a912252b87e401ac48f694dc9c6cf1b37e81142094b91096e13"
+        },
+        "decade": {
+          "title": "十年历程",
+          "description": "2017 至 2027 年，从云计算课程、公益协作到全球开源观察与 AI 普惠。",
+          "url": "https://www.x-lab.info/decade/",
+          "markdown": "https://www.x-lab.info/decade/index.md",
+          "sha256": "e88fab3fea3861d438ae8c170c8d0d3a3179ea0f337244031e6b355568f36afc"
+        },
+        "news": {
+          "title": "新闻与活动",
+          "description": "论文与数据发布、开源社区协作、学术交流和校园活动。",
+          "url": "https://www.x-lab.info/news/",
+          "markdown": "https://www.x-lab.info/news/index.md",
+          "sha256": "3572a0059b49a7cbd6b0c1094ac86d165e9561c7d9a182a08d85676929ca6deb"
+        },
+        "atlas": {
+          "title": "研究图谱",
+          "description": "按主题查找项目、论文、课程和参与者。每项注明来源和相关工作的联系。",
+          "url": "https://www.x-lab.info/atlas/",
+          "markdown": "https://www.x-lab.info/atlas/index.md",
+          "sha256": "d7c18632f24eea350a6a4d9fc7b9daac2c989ef39446f4765b7adb7d246e7bd9"
+        },
+        "numbers": {
+          "title": "数说 X-lab",
+          "description": "我们做了什么？谁在这些工作上继续创新？",
+          "url": "https://www.x-lab.info/numbers/",
+          "markdown": "https://www.x-lab.info/numbers/index.md",
+          "sha256": "3a37605a68cae079a6525a1968f50f023f01297a7457e201604b496dd069bcbe"
+        },
+        "stories": {
+          "title": "实验室故事",
+          "description": "从公益协作、课堂和产业实践回看研究问题的来历。",
+          "url": "https://www.x-lab.info/stories/",
+          "markdown": "https://www.x-lab.info/stories/index.md",
+          "sha256": "e01c3840c3435563ff6a6bd3773459268f1fafd41369384367027ada5f2fa511"
+        },
+        "neo-lab": {
+          "title": "迈向 Neo Lab · 十周年宣言",
+          "description": "当每个人都有能力走得更快，人类能否因此走向更多不同的方向？X-lab 在第二个十年研究智能、开放协作与全球创新能力的演化。",
+          "url": "https://www.x-lab.info/neo-lab/",
+          "markdown": "https://www.x-lab.info/neo-lab/index.md",
+          "sha256": "0a5bbe11db6ee24634c235e98c6b973618beb15bb1fef90c51a5c87824fe9b85"
+        },
+        "agents": {
+          "title": "Agent 访问指南",
+          "description": "无需运行 JavaScript 或登录。可按页读取 Markdown，按主题获取 JSON，并回到原始资料核对。",
+          "url": "https://www.x-lab.info/agents/",
+          "markdown": "https://www.x-lab.info/agents/index.md",
+          "sha256": "1c0bebed21346a404af755a1265c88359e9cc794eb22786a7f5d565eeee51d07"
+        },
+        "themes/data": {
+          "title": "数据 · 谁的贡献被看见？",
+          "description": "一项技术被谁维护，又被谁接着开发？我们从公开记录重建这些联系，研究哪些贡献会被常用指标遗漏。",
+          "url": "https://www.x-lab.info/themes/data/",
+          "markdown": "https://www.x-lab.info/themes/data/index.md",
+          "sha256": "fda2a7b756575ceec67c569e1ee02022144920d1674835ed99a71a8c578fd3c3"
+        },
+        "themes/ai": {
+          "title": "人工智能 · 一个人能多做什么？",
+          "description": "我们研究智能体怎样影响人的选择，也追踪开放模型怎样成为下一代技术的起点。个人效率、独立判断和团队探索的多样性，都值得分别衡量。",
+          "url": "https://www.x-lab.info/themes/ai/",
+          "markdown": "https://www.x-lab.info/themes/ai/index.md",
+          "sha256": "f1ce8700222823de95c84410e2c7f23658bc22aaa696f2f34ac96c8b1ebb0c23"
+        },
+        "themes/open-source": {
+          "title": "开源 · 谁能接着做？",
+          "description": "开源既是我们的研究对象，也是我们做研究的方式。我们和高校、企业、基金会及公共机构一起研究，什么条件让后来者有能力验证、修改和维护一项成果。",
+          "url": "https://www.x-lab.info/themes/open-source/",
+          "markdown": "https://www.x-lab.info/themes/open-source/index.md",
+          "sha256": "fd5bc3d743aceb948c314528f3431a88ab96c4a4f352f6a7bfd509c83a0cfd91"
+        },
+        "themes/public-knowledge": {
+          "title": "公共知识 · 怎样形成自己的判断？",
+          "description": "我们把研究写进发展报告和通识读本，带进课堂和公共讨论。读者能否回到证据，形成自己的判断，再把方法带到新的问题上？",
+          "url": "https://www.x-lab.info/themes/public-knowledge/",
+          "markdown": "https://www.x-lab.info/themes/public-knowledge/index.md",
+          "sha256": "d5bba654830b963d327aabb3b7525e474e8aaf867914be0571eb18404990827a"
+        },
+        "opendigger-2": {
+          "title": "OpenDigger 2.0",
+          "description": "全球开源科技态势感知与情报服务体系。以公开证据追踪技术演化，连接全球科研、产业与公共决策。",
+          "url": "https://www.x-lab.info/opendigger-2/",
+          "markdown": "https://www.x-lab.info/opendigger-2/index.md",
+          "sha256": "268f11840a69091187cc0d0add69b94749f86f4a2c54d4b9a6c1e713ab579b1d"
+        }
+      },
+      "collections": {
+        "themes": {
+          "url": "https://www.x-lab.info/data/zh/themes.json",
+          "count": 4,
+          "page": "https://www.x-lab.info/zh/"
+        },
+        "publications": {
+          "url": "https://www.x-lab.info/data/zh/publications.json",
+          "count": 16,
+          "page": "https://www.x-lab.info/publications/"
+        },
+        "research": {
+          "url": "https://www.x-lab.info/data/zh/research.json",
+          "count": 4,
+          "page": "https://www.x-lab.info/research/"
+        },
+        "projects": {
+          "url": "https://www.x-lab.info/data/zh/projects.json",
+          "count": 37,
+          "page": "https://www.x-lab.info/projects/"
+        },
+        "courses": {
+          "url": "https://www.x-lab.info/data/zh/courses.json",
+          "count": 6,
+          "page": "https://www.x-lab.info/learn/"
+        },
+        "impact": {
+          "url": "https://www.x-lab.info/data/zh/impact.json",
+          "count": 17,
+          "page": "https://www.x-lab.info/impact/",
+          "feed_url": "https://www.x-lab.info/data/zh/impact.atom"
+        },
+        "news": {
+          "url": "https://www.x-lab.info/data/zh/news.json",
+          "count": 21,
+          "page": "https://www.x-lab.info/news/",
+          "feed_url": "https://www.x-lab.info/data/zh/news.atom"
+        }
+      },
+      "full_text": "https://www.x-lab.info/zh/llms-full.txt",
+      "numbers": "https://www.x-lab.info/data/zh/numbers.json"
+    }
+  }
+}

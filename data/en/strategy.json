@@ -1,0 +1,177 @@
+{
+  "language": "en",
+  "mission": "We aim to be one of the world’s most influential labs for open innovation research, helping people understand how innovation begins, spreads and builds on what came before.",
+  "research": [
+    {
+      "id": "creation",
+      "name": "Human–AI creativity",
+      "question": "How do new ideas emerge?",
+      "scope": "People & technology",
+      "intro": "Can a person working with an AI agent explore more technical approaches on the same budget? We combine software engineering and learning science to compare people, agents and human–AI teams, then test what people can do independently on a new task.",
+      "study": "Ask three groups to choose software for the same project. Compare the quality and diversity of their choices, then withdraw a tool and ask participants to find an alternative unaided.",
+      "agenda": [
+        "agents"
+      ],
+      "connections": [
+        "education"
+      ],
+      "links": [
+        {
+          "name": "Study design",
+          "url": "https://www.x-lab.info/en/research/#joint-study"
+        },
+        {
+          "name": "AI",
+          "url": "https://www.x-lab.info/en/themes/ai/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#creation"
+    },
+    {
+      "id": "diffusion",
+      "name": "Open collaboration",
+      "question": "How do ideas spread?",
+      "scope": "Organisations & institutions",
+      "intro": "Code travels from a university into a company. A model gains a new version in another country. We use network science and organisational research to trace reuse and study how licences, incentives and community rules shape the spread of technology.",
+      "study": "Follow collaboration in OpenDigger and model lineages in the ModelRank study. Check project records to distinguish the original creators, later users and long-term maintainers.",
+      "agenda": [
+        "observatory"
+      ],
+      "connections": [
+        "governance",
+        "foresight"
+      ],
+      "links": [
+        {
+          "name": "Model lineages",
+          "url": "https://www.x-lab.info/en/lineage/"
+        },
+        {
+          "name": "Leaderboard study",
+          "url": "https://www.x-lab.info/en/publications/#leaderboard"
+        },
+        {
+          "name": "Open source",
+          "url": "https://www.x-lab.info/en/themes/open-source/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#diffusion"
+    },
+    {
+      "id": "accumulation",
+      "name": "Innovation dynamics",
+      "question": "How does our capacity to innovate grow?",
+      "scope": "Knowledge & society",
+      "intro": "As more code and models become available, do more people gain the ability to innovate? We study contribution metrics alongside educational practice, tracking how contributors become maintainers, how courses are adapted and how technologies evolve.",
+      "study": "Use OpenRank to observe collaboration. Then ask new teams to reproduce, correct and extend the work independently to see which skills carry over.",
+      "agenda": [
+        "evaluation",
+        "learning"
+      ],
+      "connections": [
+        "foresight",
+        "education"
+      ],
+      "links": [
+        {
+          "name": "ModelRank",
+          "url": "https://www.x-lab.info/en/publications/#modelrank"
+        },
+        {
+          "name": "Data",
+          "url": "https://www.x-lab.info/en/themes/data/"
+        },
+        {
+          "name": "Public knowledge",
+          "url": "https://www.x-lab.info/en/themes/public-knowledge/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/en/research/#accumulation"
+    }
+  ],
+  "impact": [
+    {
+      "id": "foresight",
+      "name": "Technology foresight",
+      "question": "How do organisations use our evidence?",
+      "scope": "Strategy & industry",
+      "intro": "A project’s origin and the location of its contributors tell different stories. Through OpenDigger, OpenRank and our annual reports, we share data and methods so researchers, companies and public institutions can compare results and challenge conclusions.",
+      "caption": "Researchers check how OpenDigger maps contributions",
+      "cases": [
+        "digital-commons",
+        "openatom"
+      ],
+      "links": [
+        {
+          "name": "Global and China reports",
+          "url": "https://www.x-lab.info/en/insights/"
+        },
+        {
+          "name": "OpenDigger 2.0 proposal",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/en/impact/#foresight",
+      "research_ids": [
+        "diffusion",
+        "accumulation"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Open source governance",
+      "question": "How does a metric become a rule?",
+      "scope": "Standards & practice",
+      "intro": "When a metric becomes an award criterion, a community has to explain what it rewards. For AI models, we study how disclosure, licence terms and records of provenance affect what other teams can reuse.",
+      "caption": "OpenSODA adopts OpenRank in its award rules",
+      "cases": [
+        "opensoda"
+      ],
+      "links": [
+        {
+          "name": "Governance standards",
+          "url": "https://www.x-lab.info/en/impact/#standards"
+        },
+        {
+          "name": "Industry projects",
+          "url": "https://www.x-lab.info/en/impact/#industry"
+        },
+        {
+          "name": "OpenGauge",
+          "url": "https://www.x-lab.info/en/projects/#item-gauge"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/en/impact/#governance",
+      "research_ids": [
+        "diffusion"
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education & mentoring",
+      "question": "Who goes on to lead and teach?",
+      "scope": "Universities & communities",
+      "intro": "Students move from introductory courses into real projects and graduate research. After their first contribution, we follow who goes on to review other people’s work, maintain a project or teach the next contributor.",
+      "caption": "From writing docs to co-leading CHAOSS Asia-Pacific",
+      "cases": [
+        "chaoss",
+        "tongji"
+      ],
+      "links": [
+        {
+          "name": "Courses & practice",
+          "url": "https://www.x-lab.info/en/learn/"
+        },
+        {
+          "name": "Students & alumni",
+          "url": "https://www.x-lab.info/en/people/#paths"
+        }
+      ],
+      "cite_url": "https://www.x-lab.info/en/impact/#education",
+      "research_ids": [
+        "creation",
+        "accumulation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "themes",
+  "url": "https://www.x-lab.info/data/zh/themes.json",
+  "count": 4,
+  "page": "https://www.x-lab.info/zh/",
+  "records": [
+    {
+      "id": "data",
+      "name": "数据",
+      "question": "谁的贡献被看见？",
+      "intro": "一项技术被谁维护，又被谁接着开发？我们从公开记录重建这些联系，研究哪些贡献会被常用指标遗漏。",
+      "opposite": "public-knowledge",
+      "heading": "一笔贡献该算在哪里？",
+      "detail": "一位开发者住在中国，为一家欧洲机构发起的项目审查代码。按开发者所在地统计，和按发起机构归属统计，回答的是两个问题。用 OpenDigger 做地区比较时，先写清统计对象，再查看标签来源与缺失记录。",
+      "cite_url": "https://www.x-lab.info/themes/data/#question",
+      "proposed_study": "用同一批项目分别按开发者、发起机构和维护组织统计。哪些结论会改变，哪些地区因资料缺失而被低估？",
+      "featured_publication": "opendigger",
+      "featured_case": "digital-commons",
+      "related_theme_url": "https://www.x-lab.info/themes/public-knowledge/",
+      "profile_url": "https://www.x-lab.info/people/#han-fanyu",
+      "story_url": "https://www.x-lab.info/stories/#archive",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "核对标签来源",
+          "url": "https://www.x-lab.info/atlas/#tags"
+        },
+        {
+          "label": "OpenRank 与协作贡献",
+          "url": "https://www.x-lab.info/atlas/#rank"
+        },
+        {
+          "label": "ModelRank 与模型复用",
+          "url": "https://www.x-lab.info/lineage/"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "model",
+          "digger",
+          "dipper",
+          "book",
+          "gosd",
+          "cosd",
+          "lineage",
+          "rank",
+          "gauge",
+          "hours",
+          "tags",
+          "galaxy",
+          "share",
+          "sound",
+          "paper",
+          "npm",
+          "annual",
+          "crx",
+          "perf",
+          "mcp",
+          "dase"
+        ],
+        "publications": [
+          "modelrank",
+          "opendigger",
+          "cosd26",
+          "gosd26",
+          "ose",
+          "hypercrx",
+          "dynamics",
+          "evaluation",
+          "annotation",
+          "insight",
+          "tbench",
+          "leaderboard",
+          "course"
+        ],
+        "research": [
+          "evaluation",
+          "observatory"
+        ],
+        "courses": [
+          "introduction",
+          "thinking",
+          "governance"
+        ],
+        "impact": [
+          "clickhouse",
+          "calgary",
+          "opensoda",
+          "digital-commons",
+          "devstats",
+          "ant",
+          "ecosystems",
+          "academy",
+          "alibaba",
+          "oss-discovery",
+          "hypercrx",
+          "openatom"
+        ],
+        "news": [
+          "2027-01-01-e77df23b81",
+          "2027-01-01-699bdb21fc",
+          "2026-12-31-a54091d0cf",
+          "2026-12-10-432ff00b9c",
+          "2026-12-06-8718be013a",
+          "2026-12-04-b89a20f4c6",
+          "2026-12-04-80404671c7",
+          "2026-11-02-395d9e2b36",
+          "2026-10-28-d1d8df9c5d"
+        ]
+      }
+    },
+    {
+      "id": "ai",
+      "name": "人工智能",
+      "question": "一个人能多做什么？",
+      "intro": "我们研究智能体怎样影响人的选择，也追踪开放模型怎样成为下一代技术的起点。个人效率、独立判断和团队探索的多样性，都值得分别衡量。",
+      "opposite": "open-source",
+      "heading": "如果人人都更快，选择会更相似吗？",
+      "detail": "我们计划让开发者独立或与智能体一起选用软件库，另设智能体独立完成的组别。限定相同时间，给使用 AI 的组别相同额度。再设想原有软件停止维护，观察参与者能否独立选择替代方案。",
+      "cite_url": "https://www.x-lab.info/themes/ai/#question",
+      "proposed_study": "同一任务交给不同团队，记录每组考察过的备选方案、排除理由和最终结果。换掉智能体，再看判断能否独立成立。",
+      "featured_publication": "modelrank",
+      "featured_case": "ant",
+      "related_theme_url": "https://www.x-lab.info/themes/open-source/",
+      "profile_url": "https://www.x-lab.info/people/#peng-jiaheng",
+      "story_url": "https://www.x-lab.info/stories/#access",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "选型实验设计",
+          "url": "https://www.x-lab.info/research/#joint-study"
+        },
+        {
+          "label": "探索模型派生网络",
+          "url": "https://www.x-lab.info/lineage/"
+        },
+        {
+          "label": "AI 普惠行动",
+          "url": "https://www.x-lab.info/atlas/#all"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "model",
+          "dipper",
+          "lineage",
+          "gauge",
+          "share",
+          "all",
+          "aios",
+          "atom",
+          "class",
+          "mcp",
+          "shui"
+        ],
+        "publications": [
+          "modelrank",
+          "cosd26",
+          "gosd26",
+          "comrag",
+          "rbdq",
+          "annotation"
+        ],
+        "research": [
+          "agents",
+          "evaluation",
+          "learning"
+        ],
+        "courses": [
+          "thinking",
+          "computing"
+        ],
+        "impact": [
+          "ant"
+        ],
+        "news": [
+          "2027-01-01-e77df23b81",
+          "forum",
+          "2026-12-04-b89a20f4c6",
+          "2026-10-30-a26c97899b",
+          "2026-10-29-e84707f89b",
+          "2026-10-28-d1d8df9c5d",
+          "cncc",
+          "2026-10-10-feafc03297",
+          "itu",
+          "gosim"
+        ]
+      }
+    },
+    {
+      "id": "open-source",
+      "name": "开源",
+      "question": "谁能接着做？",
+      "intro": "开源既是我们的研究对象，也是我们做研究的方式。我们和高校、企业、基金会及公共机构一起研究，什么条件让后来者有能力验证、修改和维护一项成果。",
+      "opposite": "ai",
+      "heading": "接手一项工作，代码够用吗？",
+      "detail": "在 Wuhan2020，志愿者核对求助信息。在软件社区，维护者审查修改、组织发布、带新人。许多决定一个项目能否延续的工作，都很难用代码行数解释。我们把协作记录与参与者的叙述放在一起读。",
+      "cite_url": "https://www.x-lab.info/themes/open-source/#question",
+      "proposed_study": "把一个项目交给新团队。哪些测试、评审意见和失败记录能缩短接手时间？半年后还有谁在维护，谁开始指导新人？",
+      "featured_publication": "leaderboard",
+      "featured_case": "chaoss",
+      "related_theme_url": "https://www.x-lab.info/themes/ai/",
+      "profile_url": "https://www.x-lab.info/people/#xia-xiaoya",
+      "story_url": "https://www.x-lab.info/stories/#wuhan",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "Wuhan2020",
+          "url": "https://www.x-lab.info/stories/#wuhan"
+        },
+        {
+          "label": "开放科研",
+          "url": "https://www.x-lab.info/atlas/#research"
+        },
+        {
+          "label": "社区治理标准",
+          "url": "https://www.x-lab.info/impact/#standards"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "digger",
+          "book",
+          "rank",
+          "tags",
+          "lecture",
+          "primer",
+          "atom",
+          "research",
+          "wonder",
+          "paper",
+          "npm",
+          "oss",
+          "crx",
+          "perf",
+          "standards",
+          "governance",
+          "wuhan"
+        ],
+        "publications": [
+          "opendigger",
+          "cosp",
+          "ose",
+          "hypercrx",
+          "dynamics",
+          "evaluation",
+          "tbench",
+          "leaderboard",
+          "course"
+        ],
+        "research": [
+          "agents",
+          "evaluation",
+          "observatory"
+        ],
+        "courses": [
+          "oss101",
+          "software",
+          "governance"
+        ],
+        "impact": [
+          "clickhouse",
+          "chaoss",
+          "opensoda",
+          "tongji",
+          "devstats",
+          "education-research",
+          "ecosystems",
+          "wuhan2020",
+          "alibaba",
+          "oss-discovery",
+          "hypercrx"
+        ],
+        "news": [
+          "2027-01-01-e77df23b81",
+          "2027-01-01-699bdb21fc",
+          "2027-01-01-fa97c55691",
+          "2026-12-31-5d56759062",
+          "forum",
+          "opensummit",
+          "2026-11-02-395d9e2b36",
+          "2026-10-30-a26c97899b",
+          "cncc",
+          "teaching",
+          "gosim"
+        ]
+      }
+    },
+    {
+      "id": "public-knowledge",
+      "name": "公共知识",
+      "question": "怎样形成自己的判断？",
+      "intro": "我们把研究写进发展报告和通识读本，带进课堂和公共讨论。读者能否回到证据，形成自己的判断，再把方法带到新的问题上？",
+      "opposite": "data",
+      "heading": "一份贡献记录，能证明学生学会了吗？",
+      "detail": "在企业社区，研究者用贡献榜观察协作。到了课堂，教师还需要知道学生能否独立解决下一道题。两种场景共用一个方法，判断的依据却不同。把这些差异讲清楚，是公共知识的一部分。",
+      "cite_url": "https://www.x-lab.info/themes/public-knowledge/#question",
+      "proposed_study": "请另一所学校的教师改写一份教学材料，保留删改理由。哪些结论需要新的例子，哪些解释仍能帮助学生独立判断？",
+      "featured_publication": "course",
+      "featured_case": "education-research",
+      "related_theme_url": "https://www.x-lab.info/themes/data/",
+      "profile_url": "https://www.x-lab.info/people/#wang-jie",
+      "story_url": "https://www.x-lab.info/stories/#voices",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "全球与中国报告 · GOSD / COSD",
+          "url": "https://www.x-lab.info/insights/"
+        },
+        {
+          "label": "开源通识读本 · COSP",
+          "url": "https://www.x-lab.info/publications/#cosp"
+        },
+        {
+          "label": "本科与研究生课程",
+          "url": "https://www.x-lab.info/learn/#courses"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "book",
+          "gosd",
+          "cosd",
+          "all",
+          "lecture",
+          "primer",
+          "library",
+          "aios",
+          "atom",
+          "class",
+          "future",
+          "sound",
+          "wonder",
+          "oss",
+          "annual",
+          "standards",
+          "shui",
+          "governance",
+          "literacy",
+          "dase"
+        ],
+        "publications": [
+          "cosp",
+          "cosd26",
+          "gosd26",
+          "ose",
+          "course"
+        ],
+        "research": [
+          "observatory",
+          "learning"
+        ],
+        "courses": [
+          "oss101",
+          "introduction",
+          "thinking",
+          "software",
+          "computing",
+          "governance"
+        ],
+        "impact": [
+          "chaoss",
+          "tongji",
+          "digital-commons",
+          "education-research",
+          "academy",
+          "wuhan2020",
+          "openatom",
+          "ucas"
+        ],
+        "news": [
+          "2027-01-01-699bdb21fc",
+          "2027-01-01-fa97c55691",
+          "2026-12-31-5d56759062",
+          "2026-12-31-a54091d0cf",
+          "visit",
+          "2026-12-10-432ff00b9c",
+          "2026-12-06-8718be013a",
+          "2026-11-02-395d9e2b36",
+          "2026-10-30-a26c97899b",
+          "2026-10-29-e84707f89b",
+          "2026-10-10-feafc03297",
+          "itu",
+          "teaching"
+        ]
+      }
+    }
+  ]
+}

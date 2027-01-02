@@ -1,0 +1,695 @@
+{
+  "version": 1,
+  "language": "zh",
+  "page": "https://www.x-lab.info/numbers/",
+  "counts": {
+    "themes": 4,
+    "publications": 16,
+    "research": 4,
+    "projects": 26,
+    "courses": 6,
+    "impact": 17,
+    "news": 21
+  },
+  "publication_types": {
+    "paper": 12,
+    "book": 2,
+    "report": 2
+  },
+  "news_by_year_month": {
+    "2027-01": 3,
+    "2026-12": 8,
+    "2026-11": 2,
+    "2026-10": 5,
+    "2026-07": 1,
+    "2026-05": 2
+  },
+  "news_by_iso_week": {
+    "2026-W53": 5,
+    "2026-W52": 2,
+    "2026-W50": 1,
+    "2026-W49": 3,
+    "2026-W47": 1,
+    "2026-W45": 1,
+    "2026-W44": 3,
+    "2026-W43": 1,
+    "2026-W41": 1,
+    "2026-W28": 1,
+    "2026-W19": 2
+  },
+  "annual_records": {
+    "2027": "https://www.x-lab.info/data/zh/year-2027.md",
+    "2026": "https://www.x-lab.info/data/zh/year-2026.md"
+  },
+  "activity_calendar": {
+    "year": 2026,
+    "months": [
+      8,
+      1,
+      9,
+      8,
+      8,
+      6,
+      8,
+      9,
+      12,
+      8,
+      9,
+      8
+    ],
+    "basis": "itemised_annual_activity_archive",
+    "total": 94
+  },
+  "od": {
+    "at": "2026-12-08T12:59:54.269Z",
+    "series": {
+      "openrank": {
+        "url": "https://oss.open-digger.cn/github/X-lab2017/open-digger/openrank.json",
+        "last": "2026-11",
+        "values": {
+          "2024-11": 5.92,
+          "2024-12": 6.1,
+          "2025-01": 5.62,
+          "2025-02": 3.91,
+          "2025-03": 5.8,
+          "2025-04": 5.12,
+          "2025-05": 6.99,
+          "2025-06": 3.81,
+          "2025-07": 4.24,
+          "2025-08": 4.75,
+          "2025-09": 4.86,
+          "2025-10": 4.12,
+          "2025-11": 5.54,
+          "2025-12": 6.39,
+          "2026-01": 5.74,
+          "2026-02": 5.6,
+          "2026-03": 5.87,
+          "2026-04": 4.11,
+          "2026-05": 5.14,
+          "2026-06": 7.21,
+          "2026-07": 5.96,
+          "2026-08": 3.21,
+          "2026-09": 1.33,
+          "2026-11": 2.56
+        },
+        "at": "2027-01-02T08:19:28Z"
+      },
+      "participants": {
+        "url": "https://oss.open-digger.cn/github/X-lab2017/open-digger/participants.json",
+        "last": "2026-11",
+        "values": {
+          "2024-11": 12,
+          "2024-12": 7,
+          "2025-01": 7,
+          "2025-02": 5,
+          "2025-03": 4,
+          "2025-04": 3,
+          "2025-05": 7,
+          "2025-06": 3,
+          "2025-07": 6,
+          "2025-08": 2,
+          "2025-09": 3,
+          "2025-10": 4,
+          "2025-11": 4,
+          "2025-12": 8,
+          "2026-01": 3,
+          "2026-02": 4,
+          "2026-03": 4,
+          "2026-04": 5,
+          "2026-05": 5,
+          "2026-06": 4,
+          "2026-07": 3,
+          "2026-08": 1,
+          "2026-09": 3,
+          "2026-11": 5
+        },
+        "at": "2027-01-02T08:19:28Z"
+      },
+      "activity": {
+        "url": "https://oss.open-digger.cn/github/X-lab2017/open-digger/activity.json",
+        "last": "2026-11",
+        "values": {
+          "2024-11": 32.84,
+          "2024-12": 16.27,
+          "2025-01": 17.4,
+          "2025-02": 10.24,
+          "2025-03": 11.6,
+          "2025-04": 7.57,
+          "2025-05": 14.8,
+          "2025-06": 2.47,
+          "2025-07": 10.88,
+          "2025-08": 6.89,
+          "2025-09": 11.74,
+          "2025-10": 11.96,
+          "2025-11": 18.13,
+          "2025-12": 24.08,
+          "2026-01": 17.27,
+          "2026-02": 15.05,
+          "2026-03": 8.56,
+          "2026-04": 14.52,
+          "2026-05": 10.69,
+          "2026-06": 7.79,
+          "2026-07": 5.48,
+          "2026-08": 2.61,
+          "2026-09": 5,
+          "2026-11": 11.73
+        },
+        "at": "2027-01-02T08:19:28Z"
+      },
+      "contributors": {
+        "url": "https://oss.open-digger.cn/github/X-lab2017/open-digger/contributors.json",
+        "last": "2026-11",
+        "values": {
+          "2024-07": 2,
+          "2024-08": 3,
+          "2024-09": 2,
+          "2024-10": 1,
+          "2024-11": 7,
+          "2024-12": 3,
+          "2025-01": 2,
+          "2025-02": 2,
+          "2025-03": 3,
+          "2025-04": 2,
+          "2025-05": 2,
+          "2025-07": 2,
+          "2025-08": 2,
+          "2025-09": 2,
+          "2025-10": 4,
+          "2025-11": 3,
+          "2025-12": 2,
+          "2026-01": 3,
+          "2026-02": 3,
+          "2026-03": 2,
+          "2026-04": 1,
+          "2026-05": 1,
+          "2026-06": 1,
+          "2026-11": 1
+        },
+        "at": "2027-01-02T08:19:28Z"
+      },
+      "stars": {
+        "url": "https://oss.open-digger.cn/github/X-lab2017/open-digger/stars.json",
+        "last": "2026-11",
+        "values": {
+          "2024-06": 2,
+          "2024-07": 3,
+          "2024-08": 3,
+          "2024-09": 3,
+          "2024-10": 4,
+          "2024-11": 12,
+          "2024-12": 13,
+          "2025-01": 5,
+          "2025-02": 3,
+          "2025-03": 4,
+          "2025-04": 1,
+          "2025-05": 1,
+          "2025-06": 2,
+          "2025-07": 2,
+          "2025-08": 1,
+          "2025-09": 8,
+          "2025-10": 1,
+          "2025-11": 2,
+          "2025-12": 4,
+          "2026-02": 1,
+          "2026-06": 1,
+          "2026-09": 5,
+          "2026-10": 2,
+          "2026-11": 2
+        },
+        "at": "2027-01-02T08:19:28Z"
+      },
+      "change_requests_accepted": {
+        "url": "https://oss.open-digger.cn/github/X-lab2017/open-digger/change_requests_accepted.json",
+        "last": "2026-11",
+        "values": {
+          "2024-07": 5,
+          "2024-08": 10,
+          "2024-09": 10,
+          "2024-10": 1,
+          "2024-11": 10,
+          "2024-12": 3,
+          "2025-01": 3,
+          "2025-02": 2,
+          "2025-03": 5,
+          "2025-04": 3,
+          "2025-05": 2,
+          "2025-07": 2,
+          "2025-08": 3,
+          "2025-09": 5,
+          "2025-10": 7,
+          "2025-11": 14,
+          "2025-12": 9,
+          "2026-01": 10,
+          "2026-02": 4,
+          "2026-03": 3,
+          "2026-04": 1,
+          "2026-05": 3,
+          "2026-06": 1,
+          "2026-11": 9
+        },
+        "at": "2027-01-02T08:19:28Z"
+      }
+    },
+    "code": [
+      10512069414,
+      135822126,
+      92279815,
+      16113708
+    ],
+    "reg": [
+      87,
+      15183043,
+      175002418,
+      2182259460
+    ],
+    "hf": [
+      3395864,
+      3529226,
+      1113813
+    ],
+    "code_at": "2027-01-02T08:11:25Z",
+    "reg_at": "2027-01-01T13:45:00Z",
+    "hf_at": "2027-01-01T13:45:00Z"
+  },
+  "git": {
+    "until": "2026-12-31T14:30:00Z",
+    "issues": 1234,
+    "prs": 1195,
+    "accounts": 247,
+    "multi": 39,
+    "years": [
+      {
+        "year": 2020,
+        "first": 17,
+        "issues": 38,
+        "prs": 58,
+        "accounts": 17
+      },
+      {
+        "year": 2021,
+        "first": 19,
+        "issues": 95,
+        "prs": 77,
+        "accounts": 28
+      },
+      {
+        "year": 2022,
+        "first": 37,
+        "issues": 325,
+        "prs": 246,
+        "accounts": 50
+      },
+      {
+        "year": 2023,
+        "first": 103,
+        "issues": 384,
+        "prs": 395,
+        "accounts": 124
+      },
+      {
+        "year": 2024,
+        "first": 48,
+        "issues": 269,
+        "prs": 222,
+        "accounts": 70
+      },
+      {
+        "year": 2025,
+        "first": 15,
+        "issues": 72,
+        "prs": 79,
+        "accounts": 35
+      },
+      {
+        "year": 2026,
+        "first": 8,
+        "issues": 51,
+        "prs": 118,
+        "accounts": 14
+      }
+    ],
+    "repos": [
+      {
+        "name": "open-digger",
+        "issues": 525,
+        "prs": 674,
+        "accounts": 125
+      },
+      {
+        "name": "open-wonderland",
+        "issues": 227,
+        "prs": 33,
+        "accounts": 22
+      },
+      {
+        "name": "open-research",
+        "issues": 240,
+        "prs": 107,
+        "accounts": 43
+      },
+      {
+        "name": "open-perf",
+        "issues": 45,
+        "prs": 36,
+        "accounts": 19
+      },
+      {
+        "name": "open-galaxy",
+        "issues": 12,
+        "prs": 26,
+        "accounts": 4
+      },
+      {
+        "name": "open-dipper",
+        "issues": 26,
+        "prs": 34,
+        "accounts": 1
+      },
+      {
+        "name": "open-digger-website",
+        "issues": 27,
+        "prs": 104,
+        "accounts": 10
+      },
+      {
+        "name": "oss101",
+        "issues": 126,
+        "prs": 178,
+        "accounts": 95
+      },
+      {
+        "name": "AIOS101",
+        "issues": 1,
+        "prs": 1,
+        "accounts": 1
+      },
+      {
+        "name": "ai-for-all",
+        "issues": 4,
+        "prs": 1,
+        "accounts": 1
+      },
+      {
+        "name": "open-source-evaluatology",
+        "issues": 0,
+        "prs": 0,
+        "accounts": 0
+      },
+      {
+        "name": "openrank-neo4j-gds",
+        "issues": 1,
+        "prs": 1,
+        "accounts": 2
+      }
+    ],
+    "links": [
+      {
+        "a": "open-digger",
+        "b": "open-research",
+        "shared": 26
+      },
+      {
+        "a": "open-research",
+        "b": "open-wonderland",
+        "shared": 16
+      },
+      {
+        "a": "open-digger",
+        "b": "open-wonderland",
+        "shared": 14
+      },
+      {
+        "a": "open-digger",
+        "b": "oss101",
+        "shared": 12
+      },
+      {
+        "a": "open-research",
+        "b": "oss101",
+        "shared": 8
+      },
+      {
+        "a": "open-digger",
+        "b": "open-digger-website",
+        "shared": 6
+      },
+      {
+        "a": "open-digger-website",
+        "b": "open-research",
+        "shared": 6
+      },
+      {
+        "a": "open-perf",
+        "b": "open-research",
+        "shared": 6
+      },
+      {
+        "a": "open-wonderland",
+        "b": "oss101",
+        "shared": 6
+      },
+      {
+        "a": "open-digger",
+        "b": "open-perf",
+        "shared": 5
+      },
+      {
+        "a": "open-digger",
+        "b": "open-galaxy",
+        "shared": 4
+      },
+      {
+        "a": "open-digger-website",
+        "b": "open-wonderland",
+        "shared": 4
+      },
+      {
+        "a": "open-perf",
+        "b": "open-wonderland",
+        "shared": 4
+      },
+      {
+        "a": "open-digger-website",
+        "b": "open-galaxy",
+        "shared": 2
+      },
+      {
+        "a": "open-galaxy",
+        "b": "open-research",
+        "shared": 2
+      },
+      {
+        "a": "open-galaxy",
+        "b": "open-wonderland",
+        "shared": 2
+      },
+      {
+        "a": "open-perf",
+        "b": "oss101",
+        "shared": 2
+      },
+      {
+        "a": "AIOS101",
+        "b": "ai-for-all",
+        "shared": 1
+      },
+      {
+        "a": "AIOS101",
+        "b": "open-digger",
+        "shared": 1
+      },
+      {
+        "a": "AIOS101",
+        "b": "open-dipper",
+        "shared": 1
+      },
+      {
+        "a": "AIOS101",
+        "b": "open-perf",
+        "shared": 1
+      },
+      {
+        "a": "AIOS101",
+        "b": "open-research",
+        "shared": 1
+      },
+      {
+        "a": "AIOS101",
+        "b": "open-wonderland",
+        "shared": 1
+      },
+      {
+        "a": "AIOS101",
+        "b": "oss101",
+        "shared": 1
+      },
+      {
+        "a": "ai-for-all",
+        "b": "open-digger",
+        "shared": 1
+      },
+      {
+        "a": "ai-for-all",
+        "b": "open-dipper",
+        "shared": 1
+      },
+      {
+        "a": "ai-for-all",
+        "b": "open-perf",
+        "shared": 1
+      },
+      {
+        "a": "ai-for-all",
+        "b": "open-research",
+        "shared": 1
+      },
+      {
+        "a": "ai-for-all",
+        "b": "open-wonderland",
+        "shared": 1
+      },
+      {
+        "a": "ai-for-all",
+        "b": "oss101",
+        "shared": 1
+      },
+      {
+        "a": "open-digger",
+        "b": "open-dipper",
+        "shared": 1
+      },
+      {
+        "a": "open-digger",
+        "b": "openrank-neo4j-gds",
+        "shared": 1
+      },
+      {
+        "a": "open-digger-website",
+        "b": "open-perf",
+        "shared": 1
+      },
+      {
+        "a": "open-digger-website",
+        "b": "openrank-neo4j-gds",
+        "shared": 1
+      },
+      {
+        "a": "open-digger-website",
+        "b": "oss101",
+        "shared": 1
+      },
+      {
+        "a": "open-dipper",
+        "b": "open-perf",
+        "shared": 1
+      },
+      {
+        "a": "open-dipper",
+        "b": "open-research",
+        "shared": 1
+      },
+      {
+        "a": "open-dipper",
+        "b": "open-wonderland",
+        "shared": 1
+      },
+      {
+        "a": "open-dipper",
+        "b": "oss101",
+        "shared": 1
+      },
+      {
+        "a": "open-galaxy",
+        "b": "openrank-neo4j-gds",
+        "shared": 1
+      },
+      {
+        "a": "open-research",
+        "b": "openrank-neo4j-gds",
+        "shared": 1
+      },
+      {
+        "a": "open-wonderland",
+        "b": "openrank-neo4j-gds",
+        "shared": 1
+      }
+    ]
+  },
+  "sources": {
+    "infrastructure": "https://open-digger.cn/data-status/",
+    "events": "https://oss.open-digger.cn/status/events.json",
+    "packages": "https://oss.open-digger.cn/status/packages.json",
+    "project": "https://github.com/X-lab2017/open-dipper/blob/main/public/data/snapshot.json",
+    "collaboration": "https://github.com/X-lab2017/X-lab2017.github.io/blob/main/portal/activity.json",
+    "web_views": "https://xlab-web-counts.token4all.chatgpt.site/v1/summary.json"
+  },
+  "traffic": null,
+  "web_views": {
+    "schema": "xlab-web-v1",
+    "site": "https://www.x-lab.info",
+    "as_of": "2027-01-02T08:19:27Z",
+    "threshold": 10,
+    "unit": "pageviews",
+    "timezone": "UTC",
+    "windows": {
+      "7": {
+        "from": "2026-12-27",
+        "to": "2027-01-02",
+        "total": 102,
+        "daily": {
+          "2027-01-01": 95
+        },
+        "heat": {
+          "104": 33,
+          "105": 32
+        },
+        "country": {
+          "JP": 51,
+          "US": 41
+        },
+        "language": {
+          "en": 44,
+          "zh": 58
+        },
+        "section": {
+          "home": 30,
+          "numbers": 11,
+          "other": 10,
+          "research": 23
+        },
+        "automation": {
+          "bot": 44
+        }
+      },
+      "28": {
+        "from": "2026-12-06",
+        "to": "2027-01-02",
+        "total": 102,
+        "daily": {
+          "2027-01-01": 95
+        },
+        "heat": {
+          "104": 33,
+          "105": 32
+        },
+        "country": {
+          "JP": 51,
+          "US": 41
+        },
+        "language": {
+          "en": 44,
+          "zh": 58
+        },
+        "section": {
+          "home": 30,
+          "numbers": 11,
+          "other": 10,
+          "research": 23
+        },
+        "automation": {
+          "bot": 44
+        }
+      }
+    }
+  }
+}

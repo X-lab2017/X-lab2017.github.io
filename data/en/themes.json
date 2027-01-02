@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "language": "en",
+  "collection": "themes",
+  "url": "https://www.x-lab.info/data/en/themes.json",
+  "count": 4,
+  "page": "https://www.x-lab.info/",
+  "records": [
+    {
+      "id": "data",
+      "name": "Data",
+      "question": "Whose work counts?",
+      "intro": "Who keeps a technology working, and who takes it further? We reconstruct those relationships from public records and look for contributions that common measures miss.",
+      "opposite": "public-knowledge",
+      "heading": "Where does a contribution count?",
+      "detail": "Imagine a developer in China reviewing a patch for a project started by a European organisation. Counting by the reviewer’s location and counting by the organisation’s location answer different questions. Before comparing regions with OpenDigger, specify whose location matters and check which labels are missing.",
+      "cite_url": "https://www.x-lab.info/en/themes/data/#question",
+      "proposed_study": "Compare the same projects by contributor, founder and maintainer location. Which conclusions change? Where do gaps in the data distort the comparison?",
+      "featured_publication": "opendigger",
+      "featured_case": "digital-commons",
+      "related_theme_url": "https://www.x-lab.info/en/themes/public-knowledge/",
+      "profile_url": "https://www.x-lab.info/en/people/#han-fanyu",
+      "story_url": "https://www.x-lab.info/en/stories/#archive",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/en/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "Inspect the labels",
+          "url": "https://www.x-lab.info/en/atlas/#tags"
+        },
+        {
+          "label": "OpenRank and collaboration",
+          "url": "https://www.x-lab.info/en/atlas/#rank"
+        },
+        {
+          "label": "ModelRank and model reuse",
+          "url": "https://www.x-lab.info/en/lineage/"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "model",
+          "digger",
+          "dipper",
+          "book",
+          "gosd",
+          "cosd",
+          "lineage",
+          "rank",
+          "gauge",
+          "hours",
+          "tags",
+          "galaxy",
+          "share",
+          "sound",
+          "paper",
+          "npm",
+          "annual",
+          "crx",
+          "perf",
+          "mcp",
+          "dase"
+        ],
+        "publications": [
+          "modelrank",
+          "opendigger",
+          "cosd26",
+          "gosd26",
+          "ose",
+          "hypercrx",
+          "dynamics",
+          "evaluation",
+          "annotation",
+          "insight",
+          "tbench",
+          "leaderboard",
+          "course"
+        ],
+        "research": [
+          "evaluation",
+          "observatory"
+        ],
+        "courses": [
+          "introduction",
+          "thinking",
+          "governance"
+        ],
+        "impact": [
+          "clickhouse",
+          "calgary",
+          "opensoda",
+          "digital-commons",
+          "devstats",
+          "ant",
+          "ecosystems",
+          "academy",
+          "alibaba",
+          "oss-discovery",
+          "hypercrx",
+          "openatom"
+        ],
+        "news": [
+          "2027-01-01-e77df23b81",
+          "2027-01-01-699bdb21fc",
+          "2026-12-31-a54091d0cf",
+          "2026-12-10-432ff00b9c",
+          "2026-12-06-8718be013a",
+          "2026-12-04-b89a20f4c6",
+          "2026-12-04-80404671c7",
+          "2026-11-02-395d9e2b36",
+          "2026-10-28-d1d8df9c5d"
+        ]
+      }
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "question": "What can one person create?",
+      "intro": "We study how agents change the choices people make and how open models become starting points for new work. Speed, independent judgement and the diversity of solutions call for different measures.",
+      "opposite": "open-source",
+      "heading": "If everyone works faster, do their choices converge?",
+      "detail": "In a proposed study, developers would choose a software library alone or with an agent. Agents would also try the task on their own. All groups would have the same time limit, with equal budgets for AI use. If the library lost support, could the developers choose a replacement unaided?",
+      "cite_url": "https://www.x-lab.info/en/themes/ai/#question",
+      "proposed_study": "Give several teams the same task. Record the alternatives each considered, what they ruled out and why. Can they still justify the choice after switching tools?",
+      "featured_publication": "modelrank",
+      "featured_case": "ant",
+      "related_theme_url": "https://www.x-lab.info/en/themes/open-source/",
+      "profile_url": "https://www.x-lab.info/en/people/#peng-jiaheng",
+      "story_url": "https://www.x-lab.info/en/stories/#access",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/en/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "Study design",
+          "url": "https://www.x-lab.info/en/research/#joint-study"
+        },
+        {
+          "label": "Explore model lineages",
+          "url": "https://www.x-lab.info/en/lineage/"
+        },
+        {
+          "label": "AI for All",
+          "url": "https://www.x-lab.info/en/atlas/#all"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "model",
+          "dipper",
+          "lineage",
+          "gauge",
+          "share",
+          "all",
+          "aios",
+          "atom",
+          "class",
+          "mcp",
+          "shui"
+        ],
+        "publications": [
+          "modelrank",
+          "cosd26",
+          "gosd26",
+          "comrag",
+          "rbdq",
+          "annotation"
+        ],
+        "research": [
+          "agents",
+          "evaluation",
+          "learning"
+        ],
+        "courses": [
+          "thinking",
+          "computing"
+        ],
+        "impact": [
+          "ant"
+        ],
+        "news": [
+          "2027-01-01-e77df23b81",
+          "forum",
+          "2026-12-04-b89a20f4c6",
+          "2026-10-30-a26c97899b",
+          "2026-10-29-e84707f89b",
+          "2026-10-28-d1d8df9c5d",
+          "cncc",
+          "2026-10-10-feafc03297",
+          "itu",
+          "gosim"
+        ]
+      }
+    },
+    {
+      "id": "open-source",
+      "name": "Open Source",
+      "question": "Who can take it further?",
+      "intro": "We study open source and conduct research in the open. With universities, companies, foundations and public institutions, we ask what enables others to verify, change and maintain a shared resource.",
+      "opposite": "ai",
+      "heading": "What does it take to carry on someone else’s work?",
+      "detail": "Volunteers verified requests for help in Wuhan2020. Software maintainers review patches, organise releases and mentor newcomers. Lines of code tell us little about this work. We read collaboration records alongside accounts from participants.",
+      "cite_url": "https://www.x-lab.info/en/themes/open-source/#question",
+      "proposed_study": "When a new team takes over, which tests, review notes and failed attempts help them get started? Six months later, who still maintains the work and who mentors new contributors?",
+      "featured_publication": "leaderboard",
+      "featured_case": "chaoss",
+      "related_theme_url": "https://www.x-lab.info/en/themes/ai/",
+      "profile_url": "https://www.x-lab.info/en/people/#xia-xiaoya",
+      "story_url": "https://www.x-lab.info/en/stories/#wuhan",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/en/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "Wuhan2020",
+          "url": "https://www.x-lab.info/en/stories/#wuhan"
+        },
+        {
+          "label": "OpenResearch",
+          "url": "https://www.x-lab.info/en/atlas/#research"
+        },
+        {
+          "label": "Governance standards",
+          "url": "https://www.x-lab.info/en/impact/#standards"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "digger",
+          "book",
+          "rank",
+          "tags",
+          "lecture",
+          "primer",
+          "atom",
+          "research",
+          "wonder",
+          "paper",
+          "npm",
+          "oss",
+          "crx",
+          "perf",
+          "standards",
+          "governance",
+          "wuhan"
+        ],
+        "publications": [
+          "opendigger",
+          "cosp",
+          "ose",
+          "hypercrx",
+          "dynamics",
+          "evaluation",
+          "tbench",
+          "leaderboard",
+          "course"
+        ],
+        "research": [
+          "agents",
+          "evaluation",
+          "observatory"
+        ],
+        "courses": [
+          "oss101",
+          "software",
+          "governance"
+        ],
+        "impact": [
+          "clickhouse",
+          "chaoss",
+          "opensoda",
+          "tongji",
+          "devstats",
+          "education-research",
+          "ecosystems",
+          "wuhan2020",
+          "alibaba",
+          "oss-discovery",
+          "hypercrx"
+        ],
+        "news": [
+          "2027-01-01-e77df23b81",
+          "2027-01-01-699bdb21fc",
+          "2027-01-01-fa97c55691",
+          "2026-12-31-5d56759062",
+          "forum",
+          "opensummit",
+          "2026-11-02-395d9e2b36",
+          "2026-10-30-a26c97899b",
+          "cncc",
+          "teaching",
+          "gosim"
+        ]
+      }
+    },
+    {
+      "id": "public-knowledge",
+      "name": "Public Knowledge",
+      "question": "How do we judge for ourselves?",
+      "intro": "We bring research into reports, primers, classrooms and public conversations. Can readers check the evidence, reach their own conclusions and apply the method to a question of their own?",
+      "opposite": "data",
+      "heading": "Does a record of contribution show that a student has learned?",
+      "detail": "In industry, a leaderboard can show how developers collaborate. In a classroom, teachers also need to know whether students can tackle a fresh task independently. One method can serve both settings if we explain what it can establish in each.",
+      "cite_url": "https://www.x-lab.info/en/themes/public-knowledge/#question",
+      "proposed_study": "Invite a teacher at another institution to adapt a lesson and explain the changes. Which claims need new examples, and which explanations still help students decide for themselves?",
+      "featured_publication": "course",
+      "featured_case": "education-research",
+      "related_theme_url": "https://www.x-lab.info/en/themes/data/",
+      "profile_url": "https://www.x-lab.info/en/people/#wang-jie",
+      "story_url": "https://www.x-lab.info/en/stories/#voices",
+      "roadmap": {
+        "name": "OpenDigger 2.0",
+        "status": "proposal",
+        "url": "https://www.x-lab.info/en/opendigger-2/"
+      },
+      "readings": [
+        {
+          "label": "Global and China reports · GOSD / COSD",
+          "url": "https://www.x-lab.info/en/insights/"
+        },
+        {
+          "label": "China’s Open Source Primer · COSP",
+          "url": "https://www.x-lab.info/en/publications/#cosp"
+        },
+        {
+          "label": "University courses",
+          "url": "https://www.x-lab.info/en/learn/#courses"
+        }
+      ],
+      "record_ids": {
+        "projects": [
+          "book",
+          "gosd",
+          "cosd",
+          "all",
+          "lecture",
+          "primer",
+          "library",
+          "aios",
+          "atom",
+          "class",
+          "future",
+          "sound",
+          "wonder",
+          "oss",
+          "annual",
+          "standards",
+          "shui",
+          "governance",
+          "literacy",
+          "dase"
+        ],
+        "publications": [
+          "cosp",
+          "cosd26",
+          "gosd26",
+          "ose",
+          "course"
+        ],
+        "research": [
+          "observatory",
+          "learning"
+        ],
+        "courses": [
+          "oss101",
+          "introduction",
+          "thinking",
+          "software",
+          "computing",
+          "governance"
+        ],
+        "impact": [
+          "chaoss",
+          "tongji",
+          "digital-commons",
+          "education-research",
+          "academy",
+          "wuhan2020",
+          "openatom",
+          "ucas"
+        ],
+        "news": [
+          "2027-01-01-699bdb21fc",
+          "2027-01-01-fa97c55691",
+          "2026-12-31-5d56759062",
+          "2026-12-31-a54091d0cf",
+          "visit",
+          "2026-12-10-432ff00b9c",
+          "2026-12-06-8718be013a",
+          "2026-11-02-395d9e2b36",
+          "2026-10-30-a26c97899b",
+          "2026-10-29-e84707f89b",
+          "2026-10-10-feafc03297",
+          "itu",
+          "teaching"
+        ]
+      }
+    }
+  ]
+}

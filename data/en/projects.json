@@ -1,0 +1,1664 @@
+{
+  "version": 1,
+  "language": "en",
+  "collection": "projects",
+  "url": "https://www.x-lab.info/data/en/projects.json",
+  "count": 37,
+  "page": "https://www.x-lab.info/en/projects/",
+  "records": [
+    {
+      "id": "model",
+      "name": "ModelRank",
+      "category": "Research",
+      "scope": "current",
+      "edition_or_role": "ACM TOSEM · 2026",
+      "description": "Follow derivation statements in model cards to study how models become starting points for further development.",
+      "source_url": "https://doi.org/10.1145/3873126",
+      "repository_url": "https://github.com/zhingoll/ModelRank",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-model",
+      "connections": [
+        {
+          "id": "lineage",
+          "relation": "Sample derivations"
+        },
+        {
+          "id": "cosd",
+          "relation": "Reuse influence"
+        },
+        {
+          "id": "gosd",
+          "relation": "Model ecosystem"
+        },
+        {
+          "id": "rank",
+          "relation": "Network propagation"
+        },
+        {
+          "id": "gauge",
+          "relation": "Influence and openness"
+        },
+        {
+          "id": "book",
+          "relation": "Evaluation theory"
+        }
+      ],
+      "readings": [
+        {
+          "label": "ModelRank · ACM TOSEM",
+          "url": "https://www.x-lab.info/en/publications/#modelrank"
+        },
+        {
+          "label": "Competitions and research",
+          "url": "https://www.x-lab.info/en/people/#peng-jiaheng"
+        },
+        {
+          "label": "A decade of questions",
+          "url": "https://www.x-lab.info/en/neo-lab/#roots"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "digger",
+      "name": "OpenDigger",
+      "category": "Open data",
+      "scope": "current",
+      "edition_or_role": "Public data",
+      "description": "Trace collaboration through public events, software packages and model records.",
+      "source_url": "https://open-digger.cn/",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-digger",
+      "connections": [
+        {
+          "id": "hours",
+          "relation": "Public event archive"
+        },
+        {
+          "id": "tags",
+          "relation": "Project classification"
+        },
+        {
+          "id": "rank",
+          "relation": "Metric production"
+        },
+        {
+          "id": "dipper",
+          "relation": "Observatory data"
+        },
+        {
+          "id": "crx",
+          "relation": "Repository metrics"
+        },
+        {
+          "id": "share",
+          "relation": "Indicator use"
+        },
+        {
+          "id": "mcp",
+          "relation": "Data access"
+        },
+        {
+          "id": "gosd",
+          "relation": "Report data"
+        },
+        {
+          "id": "book",
+          "relation": "Case in chapter 6"
+        },
+        {
+          "id": "annual",
+          "relation": "Ecosystem analysis"
+        },
+        {
+          "id": "wuhan",
+          "relation": "From participating to observing"
+        },
+        {
+          "id": "dase",
+          "relation": "Event data in class"
+        }
+      ],
+      "readings": [
+        {
+          "label": "From civic collaboration to open data",
+          "url": "https://www.x-lab.info/en/people/#zhao-shengyu"
+        },
+        {
+          "label": "How ClickHouse chooses an archive",
+          "url": "https://www.x-lab.info/en/impact/#clickhouse"
+        },
+        {
+          "label": "How researchers in Calgary selected metrics",
+          "url": "https://www.x-lab.info/en/impact/#calgary"
+        },
+        {
+          "label": "Comparing regions in digital commons research",
+          "url": "https://www.x-lab.info/en/impact/#digital-commons"
+        },
+        {
+          "label": "OpenDigger · WWW 2026",
+          "url": "https://www.x-lab.info/en/publications/#opendigger"
+        },
+        {
+          "label": "Data analysis in a first-year class",
+          "url": "https://www.x-lab.info/en/learn/#introduction"
+        },
+        {
+          "label": "A decade of questions",
+          "url": "https://www.x-lab.info/en/neo-lab/#roots"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "dipper",
+      "name": "OpenDipper",
+      "category": "Tools",
+      "scope": "current",
+      "edition_or_role": "Ecosystem observatory",
+      "description": "Explore developers around the world, follow relationships between projects and assemble a sourced report.",
+      "source_url": "https://www.x-lab.info/open-dipper/",
+      "repository_url": "https://github.com/X-lab2017/open-dipper",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-dipper",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Observatory data"
+        },
+        {
+          "id": "rank",
+          "relation": "Influence indicator"
+        },
+        {
+          "id": "galaxy",
+          "relation": "Galaxy module"
+        },
+        {
+          "id": "mcp",
+          "relation": "Data for agents"
+        },
+        {
+          "id": "atom",
+          "relation": "Field exercise"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Reading connections",
+          "url": "https://www.x-lab.info/en/stories/#discovery"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "book",
+      "name": "Open Source Evaluatology",
+      "category": "Research",
+      "scope": "current",
+      "edition_or_role": "Book · Public review",
+      "description": "Eleven chapters on defining value and evaluating community sustainability with evidence.",
+      "source_url": "https://www.x-lab.info/open-source-evaluatology/read/index.html",
+      "repository_url": "https://github.com/X-lab2017/open-source-evaluatology",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-book",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Case in chapter 6"
+        },
+        {
+          "id": "rank",
+          "relation": "Method in chapter 5"
+        },
+        {
+          "id": "research",
+          "relation": "Open review"
+        },
+        {
+          "id": "primer",
+          "relation": "Research methods"
+        },
+        {
+          "id": "model",
+          "relation": "Evaluation theory"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Meet the co-authors",
+          "url": "https://www.x-lab.info/en/people/#coauthors"
+        },
+        {
+          "label": "A book that started with an issue",
+          "url": "https://www.x-lab.info/en/stories/#monograph"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "gosd",
+      "name": "Global Open Source Development Report",
+      "category": "Reports & standards",
+      "scope": "current",
+      "edition_or_role": "GOSD 2026 · Research materials",
+      "description": "Read six chapters on global participation, technology and open models, with definitions and edition history.",
+      "source_url": "https://github.com/X-lab2017/2026-GOSD-Report/blob/main/editions/insights/README.md",
+      "repository_url": "https://github.com/X-lab2017/2026-GOSD-Report",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-gosd",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Report data"
+        },
+        {
+          "id": "cosd",
+          "relation": "Global and China perspectives"
+        },
+        {
+          "id": "annual",
+          "relation": "Annual perspectives"
+        },
+        {
+          "id": "all",
+          "relation": "Global development"
+        },
+        {
+          "id": "model",
+          "relation": "Model ecosystem"
+        },
+        {
+          "id": "library",
+          "relation": "Data and indicators"
+        }
+      ],
+      "readings": [
+        {
+          "label": "How a foundation read the report",
+          "url": "https://www.x-lab.info/en/impact/#openatom"
+        },
+        {
+          "label": "Two perspectives on open source",
+          "url": "https://www.x-lab.info/en/insights/"
+        },
+        {
+          "label": "The Geneva discussion on AI and open source",
+          "url": "https://www.x-lab.info/en/impact/#public"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "cosd",
+      "name": "China Open Source Development Report",
+      "category": "Reports & standards",
+      "scope": "current",
+      "edition_or_role": "COSD 2026 · Review draft v1.0",
+      "description": "A joint report examining how projects originating in China contribute to global collaboration through reuse.",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/README.md",
+      "repository_url": "https://github.com/X-lab2017/2026-COSD-Report",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-cosd",
+      "connections": [
+        {
+          "id": "lecture",
+          "relation": "Industry practice"
+        },
+        {
+          "id": "gosd",
+          "relation": "Global and China perspectives"
+        },
+        {
+          "id": "annual",
+          "relation": "Open source in China"
+        },
+        {
+          "id": "model",
+          "relation": "Reuse influence"
+        },
+        {
+          "id": "lineage",
+          "relation": "Chapter 5 sample"
+        },
+        {
+          "id": "gauge",
+          "relation": "Version index"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Two perspectives on open source",
+          "url": "https://www.x-lab.info/en/insights/"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "lineage",
+      "name": "Model derivation network",
+      "category": "Open data",
+      "scope": "current",
+      "edition_or_role": "COSD · Fig. 5-8",
+      "description": "Explore 5,777 model versions and compare direct derivatives with later generations.",
+      "source_url": "https://www.x-lab.info/en/lineage/",
+      "repository_url": "https://github.com/X-lab2017/2026-COSD-Report",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-lineage",
+      "connections": [
+        {
+          "id": "model",
+          "relation": "Sample derivations"
+        },
+        {
+          "id": "cosd",
+          "relation": "Chapter 5 sample"
+        },
+        {
+          "id": "gauge",
+          "relation": "Two perspectives"
+        }
+      ],
+      "readings": [
+        {
+          "label": "ModelRank · ACM TOSEM",
+          "url": "https://www.x-lab.info/en/publications/#modelrank"
+        },
+        {
+          "label": "Competitions and research",
+          "url": "https://www.x-lab.info/en/people/#peng-jiaheng"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "rank",
+      "name": "OpenRank",
+      "category": "Research",
+      "scope": "current",
+      "edition_or_role": "Network evaluation",
+      "description": "Explore methods, applications and limits of measuring project influence and contribution in collaboration networks.",
+      "source_url": "https://open-digger.cn/blog/2025-08-09-openrank-introduction",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-rank",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Metric production"
+        },
+        {
+          "id": "paper",
+          "relation": "Contribution study"
+        },
+        {
+          "id": "book",
+          "relation": "Method in chapter 5"
+        },
+        {
+          "id": "standards",
+          "relation": "Methods in standards"
+        },
+        {
+          "id": "npm",
+          "relation": "Influence scores"
+        },
+        {
+          "id": "dipper",
+          "relation": "Influence indicator"
+        },
+        {
+          "id": "galaxy",
+          "relation": "Project selection"
+        },
+        {
+          "id": "share",
+          "relation": "Contribution recognition"
+        },
+        {
+          "id": "model",
+          "relation": "Network propagation"
+        },
+        {
+          "id": "governance",
+          "relation": "Studying student contributions"
+        }
+      ],
+      "readings": [
+        {
+          "label": "From leaderboards to education research",
+          "url": "https://www.x-lab.info/en/impact/#education-research"
+        },
+        {
+          "label": "Contribution metrics in policy research",
+          "url": "https://www.x-lab.info/en/impact/#academy"
+        },
+        {
+          "label": "Studying collaboration in the classroom",
+          "url": "https://www.x-lab.info/en/publications/#course"
+        },
+        {
+          "label": "Leaderboards across seven projects",
+          "url": "https://www.x-lab.info/en/impact/#industry"
+        },
+        {
+          "label": "A decade of questions",
+          "url": "https://www.x-lab.info/en/neo-lab/#roots"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "gauge",
+      "name": "OpenGauge · Model openness",
+      "category": "Reports & standards",
+      "scope": "current",
+      "edition_or_role": "COSD · 889 versions",
+      "description": "Check which materials are available for each model version and distinguish openness, terms of use and reuse influence.",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/tree/main/report/v1.0/opengauge",
+      "repository_url": "https://github.com/X-lab2017/2026-COSD-Report",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-gauge",
+      "connections": [
+        {
+          "id": "model",
+          "relation": "Influence and openness"
+        },
+        {
+          "id": "lineage",
+          "relation": "Two perspectives"
+        },
+        {
+          "id": "cosd",
+          "relation": "Version index"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Standards and professional service",
+          "url": "https://www.x-lab.info/en/people/#service"
+        },
+        {
+          "label": "ModelRank · ACM TOSEM",
+          "url": "https://www.x-lab.info/en/publications/#modelrank"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "hours",
+      "name": "GitHub hourly archive",
+      "category": "Open data",
+      "scope": "current",
+      "edition_or_role": "Dataset",
+      "description": "Download hourly public events and check the files against their manifests. Coverage starts on 6 September 2026.",
+      "source_url": "https://open-digger.cn/blog/2026-12-04-github-hourly-archive",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-hours",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Public event archive"
+        },
+        {
+          "id": "research",
+          "relation": "Research data"
+        }
+      ],
+      "readings": [
+        {
+          "label": "How ClickHouse chooses an archive",
+          "url": "https://www.x-lab.info/en/impact/#clickhouse"
+        },
+        {
+          "label": "OpenDigger · WWW 2026",
+          "url": "https://www.x-lab.info/en/publications/#opendigger"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "id": "tags",
+      "name": "OpenDigger labels",
+      "category": "Open data",
+      "scope": "current",
+      "edition_or_role": "Community data",
+      "description": "Check which organizations and technologies a project belongs to and help define reproducible samples.",
+      "source_url": "https://github.com/X-lab2017/open-digger/tree/master/labeled_data",
+      "repository_url": "https://github.com/X-lab2017/open-digger",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-tags",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Project classification"
+        },
+        {
+          "id": "galaxy",
+          "relation": "Exploring projects"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Comparing regions in digital commons research",
+          "url": "https://www.x-lab.info/en/impact/#digital-commons"
+        },
+        {
+          "label": "OpenDigger · WWW 2026",
+          "url": "https://www.x-lab.info/en/publications/#opendigger"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "galaxy",
+      "name": "OpenGalaxy",
+      "category": "Tools",
+      "scope": "current",
+      "edition_or_role": "Interactive atlas",
+      "description": "Follow shared contributors from one repository to projects you may never have heard of.",
+      "source_url": "https://www.x-lab.info/open-dipper/#ecosystem",
+      "repository_url": "https://github.com/X-lab2017/OpenGalaxy2026",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-galaxy",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "Project selection"
+        },
+        {
+          "id": "dipper",
+          "relation": "Galaxy module"
+        },
+        {
+          "id": "tags",
+          "relation": "Exploring projects"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Reading connections",
+          "url": "https://www.x-lab.info/en/stories/#discovery"
+        }
+      ],
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "id": "share",
+      "name": "OpenShare",
+      "category": "Tools",
+      "scope": "current",
+      "edition_or_role": "Ecosystem partner",
+      "description": "Explore developer activity, project rankings and ways to recognize contributions.",
+      "source_url": "https://open-share.com/",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/en/projects/#item-share",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Indicator use"
+        },
+        {
+          "id": "rank",
+          "relation": "Contribution recognition"
+        },
+        {
+          "id": "all",
+          "relation": "Developer growth"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Expanding access to AI",
+          "url": "https://www.x-lab.info/en/research/#learning"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "all",
+      "name": "AI for All",
+      "category": "Society",
+      "scope": "current",
+      "edition_or_role": "Manifesto · v1.2",
+      "description": "Make AI affordable and help people use it well. Lower barriers through open technology and learn by creating.",
+      "source_url": "https://www.x-lab.info/ai-for-all/",
+      "repository_url": "https://github.com/X-lab2017/ai-for-all",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-all",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "Access to AI education"
+        },
+        {
+          "id": "gosd",
+          "relation": "Global development"
+        },
+        {
+          "id": "share",
+          "relation": "Developer growth"
+        },
+        {
+          "id": "wonder",
+          "relation": "Open participation"
+        },
+        {
+          "id": "future",
+          "relation": "AI and society"
+        },
+        {
+          "id": "atom",
+          "relation": "Applied learning"
+        },
+        {
+          "id": "shui",
+          "relation": "Access to education"
+        },
+        {
+          "id": "literacy",
+          "relation": "Learning and capability"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Questions in computational education",
+          "url": "https://www.x-lab.info/en/learn/#computing"
+        },
+        {
+          "label": "The Geneva discussion on AI and open source",
+          "url": "https://www.x-lab.info/en/impact/#public"
+        },
+        {
+          "label": "Our chosen frontier",
+          "url": "https://www.x-lab.info/en/neo-lab/#frontier"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "lecture",
+      "name": "China’s Open Source Primer · Lectures",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "COSP · Expert review",
+      "description": "Twenty-seven lectures on the role of open source in public policy, corporate investment and foundation governance.",
+      "source_url": "https://github.com/X-lab2017/COSP-Foundation/blob/main/editions/2026-12-31/lecture-240/full.md",
+      "repository_url": "https://github.com/X-lab2017/COSP-Foundation",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-lecture",
+      "connections": [
+        {
+          "id": "primer",
+          "relation": "Two editions"
+        },
+        {
+          "id": "cosd",
+          "relation": "Industry practice"
+        },
+        {
+          "id": "wonder",
+          "relation": "Open collaboration"
+        },
+        {
+          "id": "library",
+          "relation": "Source library"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Two ways into one question",
+          "url": "https://www.x-lab.info/en/stories/#primer"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "primer",
+      "name": "China’s Open Source Primer · Study edition",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "COSP · Working text",
+      "description": "Sixteen chapters explain how open source works through 38 core concepts and 28 theoretical topics.",
+      "source_url": "https://github.com/X-lab2017/COSP-Book/blob/main/book/current/workbook.md",
+      "repository_url": "https://github.com/X-lab2017/COSP-Book",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-primer",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "General education"
+        },
+        {
+          "id": "lecture",
+          "relation": "Two editions"
+        },
+        {
+          "id": "book",
+          "relation": "Research methods"
+        },
+        {
+          "id": "oss",
+          "relation": "Foundations"
+        },
+        {
+          "id": "standards",
+          "relation": "Governance"
+        },
+        {
+          "id": "library",
+          "relation": "Knowledge graph"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Two ways into one question",
+          "url": "https://www.x-lab.info/en/stories/#primer"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "library",
+      "name": "Open source knowledge base",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "COSP · Open knowledge",
+      "description": "Explore concepts, theories and primary sources through a knowledge graph.",
+      "source_url": "https://www.x-lab.info/COSP-Book/",
+      "repository_url": "https://github.com/X-lab2017/COSP-Book",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-library",
+      "connections": [
+        {
+          "id": "primer",
+          "relation": "Knowledge graph"
+        },
+        {
+          "id": "lecture",
+          "relation": "Source library"
+        },
+        {
+          "id": "gosd",
+          "relation": "Data and indicators"
+        },
+        {
+          "id": "sound",
+          "relation": "Knowledge visualisation"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Two ways into one question",
+          "url": "https://www.x-lab.info/en/stories/#primer"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "aios",
+      "name": "AIOS101",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "AI literacy · Review edition",
+      "description": "From first use to independent inquiry. The first six chapters and Appendix A are open for review.",
+      "source_url": "https://www.x-lab.info/AIOS101/",
+      "repository_url": "https://github.com/X-lab2017/AIOS101",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-aios",
+      "connections": [
+        {
+          "id": "oss",
+          "relation": "Literacy courses"
+        },
+        {
+          "id": "all",
+          "relation": "Access to AI education"
+        },
+        {
+          "id": "primer",
+          "relation": "General education"
+        },
+        {
+          "id": "future",
+          "relation": "People and technology"
+        },
+        {
+          "id": "atom",
+          "relation": "Learning pathways"
+        },
+        {
+          "id": "class",
+          "relation": "Foundations"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Open source at two degree levels",
+          "url": "https://www.x-lab.info/en/learn/#courses"
+        },
+        {
+          "label": "Education in our next decade",
+          "url": "https://www.x-lab.info/en/neo-lab/#education"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "atom",
+      "name": "AIOS101 · AtomGit",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "Joint course · Applied learning",
+      "description": "Practise judgement, creation and collaboration. Investigate an open project with an AI agent and document the work on AtomGit.",
+      "source_url": "https://www.x-lab.info/AIOS101-AtomGit/",
+      "repository_url": "https://github.com/X-lab2017/AIOS101-AtomGit",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-atom",
+      "connections": [
+        {
+          "id": "all",
+          "relation": "Applied learning"
+        },
+        {
+          "id": "aios",
+          "relation": "Learning pathways"
+        },
+        {
+          "id": "dipper",
+          "relation": "Field exercise"
+        },
+        {
+          "id": "class",
+          "relation": "Interactive instruction"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Open source at two degree levels",
+          "url": "https://www.x-lab.info/en/learn/#courses"
+        }
+      ],
+      "themes": [
+        "ai",
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "class",
+      "name": "How language models work",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "Interactive teaching experiment",
+      "description": "Explore language models through ten interactive lessons, from tokens to text generation.",
+      "source_url": "https://will-ww.github.io/llm-interactive-class/",
+      "repository_url": "https://github.com/will-ww/llm-interactive-class",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-class",
+      "connections": [
+        {
+          "id": "atom",
+          "relation": "Interactive instruction"
+        },
+        {
+          "id": "aios",
+          "relation": "Foundations"
+        },
+        {
+          "id": "shui",
+          "relation": "Interactive learning"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Personalised learning studies",
+          "url": "https://www.x-lab.info/en/impact/#programmes"
+        },
+        {
+          "label": "Questions in computational education",
+          "url": "https://www.x-lab.info/en/learn/#computing"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "future",
+      "name": "Tech, Human, Future",
+      "category": "Society",
+      "scope": "current",
+      "edition_or_role": "Podcast archive",
+      "description": "Follow a question across years of conversations about technology, people and the future.",
+      "source_url": "https://www.x-lab.info/Tech-Human-Future/",
+      "repository_url": "https://github.com/X-lab2017/Tech-Human-Future",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-future",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "People and technology"
+        },
+        {
+          "id": "all",
+          "relation": "AI and society"
+        },
+        {
+          "id": "sound",
+          "relation": "Episode analysis"
+        }
+      ],
+      "readings": [
+        {
+          "label": "A network of ideas in a podcast",
+          "url": "https://www.x-lab.info/en/stories/#voices"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "sound",
+      "name": "Podcast data portrait",
+      "category": "Society",
+      "scope": "current",
+      "edition_or_role": "Digital humanities",
+      "description": "See how conversations on technology and society have evolved across episodes.",
+      "source_url": "https://www.x-lab.info/Tech-Human-Future/soundprint.html",
+      "repository_url": "https://github.com/X-lab2017/Tech-Human-Future",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-sound",
+      "connections": [
+        {
+          "id": "future",
+          "relation": "Episode analysis"
+        },
+        {
+          "id": "library",
+          "relation": "Knowledge visualisation"
+        }
+      ],
+      "readings": [
+        {
+          "label": "A network of ideas in a podcast",
+          "url": "https://www.x-lab.info/en/stories/#voices"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "OpenResearch",
+      "category": "Research",
+      "scope": "archive",
+      "edition_or_role": "Archive · Open research",
+      "description": "Choose a paper, lead a seminar or start a study using public discussions and writing guides.",
+      "source_url": "https://github.com/X-lab2017/open-research",
+      "repository_url": "https://github.com/X-lab2017/open-research",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-research",
+      "connections": [
+        {
+          "id": "paper",
+          "relation": "Empirical study"
+        },
+        {
+          "id": "book",
+          "relation": "Open review"
+        },
+        {
+          "id": "perf",
+          "relation": "Reproducible studies"
+        },
+        {
+          "id": "wonder",
+          "relation": "Community discussions"
+        },
+        {
+          "id": "hours",
+          "relation": "Research data"
+        },
+        {
+          "id": "wuhan",
+          "relation": "Working in the open"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Meet the co-authors",
+          "url": "https://www.x-lab.info/en/people/#coauthors"
+        },
+        {
+          "label": "Our chosen frontier",
+          "url": "https://www.x-lab.info/en/neo-lab/#frontier"
+        }
+      ],
+      "themes": [
+        "open-source"
+      ]
+    },
+    {
+      "id": "wonder",
+      "name": "OpenWonderland",
+      "category": "Society",
+      "scope": "archive",
+      "edition_or_role": "Archive · Open community",
+      "description": "Explore the lab’s projects, revisit public discussions and suggest the next experiment.",
+      "source_url": "https://github.com/X-lab2017/open-wonderland",
+      "repository_url": "https://github.com/X-lab2017/open-wonderland",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-wonder",
+      "connections": [
+        {
+          "id": "research",
+          "relation": "Community discussions"
+        },
+        {
+          "id": "all",
+          "relation": "Open participation"
+        },
+        {
+          "id": "lecture",
+          "relation": "Open collaboration"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Meet the co-authors",
+          "url": "https://www.x-lab.info/en/people/#coauthors"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "paper",
+      "name": "OpenRank Leaderboard",
+      "category": "Research",
+      "scope": "archive",
+      "edition_or_role": "Archive · ICSE 2024 · Study",
+      "description": "Study how a public contribution leaderboard relates to collaboration in Alibaba’s open source projects.",
+      "source_url": "https://doi.org/10.1145/3639477.3639734",
+      "repository_url": "https://github.com/X-lab2017/ICSE-OpenRank-material",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-paper",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "Contribution study"
+        },
+        {
+          "id": "research",
+          "relation": "Empirical study"
+        },
+        {
+          "id": "crx",
+          "relation": "Community activity"
+        }
+      ],
+      "readings": [
+        {
+          "label": "From leaderboards to education research",
+          "url": "https://www.x-lab.info/en/impact/#education-research"
+        },
+        {
+          "label": "Studying collaboration in the classroom",
+          "url": "https://www.x-lab.info/en/publications/#course"
+        },
+        {
+          "label": "Leaderboards across seven projects",
+          "url": "https://www.x-lab.info/en/impact/#industry"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "npm",
+      "name": "npm networks",
+      "category": "Open data",
+      "scope": "archive",
+      "edition_or_role": "Archive · MSR 2024 · Dataset",
+      "description": "Compare collaboration, dependency and social networks for npm and recompute influence scores.",
+      "source_url": "https://zenodo.org/records/10317762",
+      "repository_url": "https://github.com/X-lab2017/MSR-2024-npm-OpenRank-material",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-npm",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "Influence scores"
+        },
+        {
+          "id": "perf",
+          "relation": "Benchmarks and data"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Reading connections",
+          "url": "https://www.x-lab.info/en/stories/#discovery"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "oss",
+      "name": "OSS101",
+      "category": "Education",
+      "scope": "archive",
+      "edition_or_role": "Archive · Open source literacy",
+      "description": "Browse the syllabus, assignments and student work to prepare for a first contribution.",
+      "source_url": "https://github.com/X-lab2017/oss101",
+      "repository_url": "https://github.com/X-lab2017/oss101",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-oss",
+      "connections": [
+        {
+          "id": "aios",
+          "relation": "Literacy courses"
+        },
+        {
+          "id": "primer",
+          "relation": "Foundations"
+        },
+        {
+          "id": "governance",
+          "relation": "Open source courses"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Open source at two degree levels",
+          "url": "https://www.x-lab.info/en/learn/#courses"
+        },
+        {
+          "label": "Mentors and students at OSPP",
+          "url": "https://www.x-lab.info/en/learn/#community"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "annual",
+      "name": "China Open Source Annual Report",
+      "category": "Reports & standards",
+      "scope": "archive",
+      "edition_or_role": "Archive · 2024 · Analysis",
+      "description": "Compare platform records with survey responses using code from the data and survey chapters.",
+      "source_url": "https://github.com/X-lab2017/open-wonderland/tree/main/annual_repo",
+      "repository_url": "https://github.com/X-lab2017/open-wonderland",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-annual",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Ecosystem analysis"
+        },
+        {
+          "id": "gosd",
+          "relation": "Annual perspectives"
+        },
+        {
+          "id": "cosd",
+          "relation": "Open source in China"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Two perspectives on open source",
+          "url": "https://www.x-lab.info/en/insights/"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "crx",
+      "name": "HyperCRX",
+      "category": "Tools",
+      "scope": "archive",
+      "edition_or_role": "Archive · Ecosystem · Extension",
+      "description": "Inspect trends, activity and developer relationships while browsing a repository on GitHub.",
+      "source_url": "https://github.com/hypertrons/hypertrons-crx",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/en/archive/#item-crx",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Repository metrics"
+        },
+        {
+          "id": "paper",
+          "relation": "Community activity"
+        }
+      ],
+      "readings": [
+        {
+          "label": "A comparison at Peking University",
+          "url": "https://www.x-lab.info/en/impact/#hypercrx"
+        },
+        {
+          "label": "Mentors and students at OSPP",
+          "url": "https://www.x-lab.info/en/learn/#community"
+        },
+        {
+          "label": "Undergraduate participation",
+          "url": "https://www.x-lab.info/en/people/#lin-yiren"
+        },
+        {
+          "label": "HyperCRX 2.0 · ICSE 2025",
+          "url": "https://www.x-lab.info/en/publications/#hypercrx"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "perf",
+      "name": "OpenPerf",
+      "category": "Research",
+      "scope": "archive",
+      "edition_or_role": "Archive · Benchmark",
+      "description": "Compare methods on data tasks grounded in community governance, including bot detection.",
+      "source_url": "https://github.com/X-lab2017/open-perf",
+      "repository_url": "https://github.com/X-lab2017/open-perf",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-perf",
+      "connections": [
+        {
+          "id": "research",
+          "relation": "Reproducible studies"
+        },
+        {
+          "id": "npm",
+          "relation": "Benchmarks and data"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Testing evaluation methods",
+          "url": "https://www.x-lab.info/en/research/#evaluation"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "id": "mcp",
+      "name": "OpenDigger MCP",
+      "category": "Tools",
+      "scope": "archive",
+      "edition_or_role": "Archive · Tool integration",
+      "description": "Bring open source indicators into assistants and tools that support the Model Context Protocol.",
+      "source_url": "https://github.com/X-lab2017/open-digger-mcp-server",
+      "repository_url": "https://github.com/X-lab2017/open-digger-mcp-server",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-mcp",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Data access"
+        },
+        {
+          "id": "dipper",
+          "relation": "Data for agents"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Agents and human creativity",
+          "url": "https://www.x-lab.info/en/research/#agents"
+        },
+        {
+          "label": "OpenDigger 2.0 · Global observation plan",
+          "url": "https://www.x-lab.info/en/opendigger-2/"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "id": "standards",
+      "name": "Open source governance standards",
+      "category": "Reports & standards",
+      "scope": "current",
+      "edition_or_role": "T/CESA 1270 · 2023",
+      "description": "Distinguish companies, communities, projects and contributors in five related standards.",
+      "source_url": "https://www.x-lab.info/en/impact/#standards",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/en/projects/#item-standards",
+      "connections": [
+        {
+          "id": "rank",
+          "relation": "Methods in standards"
+        },
+        {
+          "id": "primer",
+          "relation": "Governance"
+        },
+        {
+          "id": "governance",
+          "relation": "Governance framework"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Leaderboards across seven projects",
+          "url": "https://www.x-lab.info/en/impact/#industry"
+        },
+        {
+          "label": "Standards and professional service",
+          "url": "https://www.x-lab.info/en/people/#service"
+        },
+        {
+          "label": "From governance to contributor assessment",
+          "url": "https://www.x-lab.info/en/impact/#standards"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "shui",
+      "name": "ShuiShan Online",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "ECNU · Education",
+      "description": "An ECNU platform for programming practice, personalised feedback and digital literacy.",
+      "source_url": "https://www.x-lab.info/en/learn/#platform",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/en/projects/#item-shui",
+      "connections": [
+        {
+          "id": "dase",
+          "relation": "Programming with data"
+        },
+        {
+          "id": "literacy",
+          "relation": "Courses for the public"
+        },
+        {
+          "id": "class",
+          "relation": "Interactive learning"
+        },
+        {
+          "id": "all",
+          "relation": "Access to education"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Books behind the courses",
+          "url": "https://www.x-lab.info/en/learn/#reading"
+        },
+        {
+          "label": "Personalised learning studies",
+          "url": "https://www.x-lab.info/en/impact/#programmes"
+        },
+        {
+          "label": "Questions in computational education",
+          "url": "https://www.x-lab.info/en/learn/#computing"
+        }
+      ],
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "governance",
+      "name": "Open Source Development and Governance",
+      "category": "Education",
+      "scope": "current",
+      "edition_or_role": "Graduate course",
+      "description": "Study how participation and governance shape development in a community.",
+      "source_url": "https://www.x-lab.info/en/learn/#governance",
+      "repository_url": "https://github.com/X-lab2017/OSSDevGov2021",
+      "cite_url": "https://www.x-lab.info/en/projects/#item-governance",
+      "connections": [
+        {
+          "id": "wuhan",
+          "relation": "A case of self-organisation"
+        },
+        {
+          "id": "dase",
+          "relation": "From undergraduate to graduate study"
+        },
+        {
+          "id": "rank",
+          "relation": "Studying student contributions"
+        },
+        {
+          "id": "standards",
+          "relation": "Governance framework"
+        },
+        {
+          "id": "oss",
+          "relation": "Open source courses"
+        }
+      ],
+      "readings": [
+        {
+          "label": "From documentation to community leadership",
+          "url": "https://www.x-lab.info/en/impact/#chaoss"
+        },
+        {
+          "label": "From governance to contributor assessment",
+          "url": "https://www.x-lab.info/en/impact/#standards"
+        },
+        {
+          "label": "Open source at two degree levels",
+          "url": "https://www.x-lab.info/en/learn/#courses"
+        },
+        {
+          "label": "Mentors and students at OSPP",
+          "url": "https://www.x-lab.info/en/learn/#community"
+        },
+        {
+          "label": "Education in our next decade",
+          "url": "https://www.x-lab.info/en/neo-lab/#education"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "literacy",
+      "name": "Digital literacy and skills",
+      "category": "Society",
+      "scope": "current",
+      "edition_or_role": "ECNU · Training centre",
+      "description": "Public courses, resources and assessment tools for learners beyond the university.",
+      "source_url": "https://dl4all.ecnu.edu.cn/41872/list.htm",
+      "repository_url": null,
+      "cite_url": "https://www.x-lab.info/en/projects/#item-literacy",
+      "connections": [
+        {
+          "id": "shui",
+          "relation": "Courses for the public"
+        },
+        {
+          "id": "all",
+          "relation": "Learning and capability"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Books behind the courses",
+          "url": "https://www.x-lab.info/en/learn/#reading"
+        },
+        {
+          "label": "Personalised learning studies",
+          "url": "https://www.x-lab.info/en/impact/#programmes"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    },
+    {
+      "id": "wuhan",
+      "name": "Wuhan2020",
+      "category": "Society",
+      "scope": "archive",
+      "edition_or_role": "Archive · 2020 · Civic collaboration",
+      "description": "Volunteers worked across platforms to gather, verify and publish information.",
+      "source_url": "https://www.x-lab.info/en/stories/#wuhan",
+      "repository_url": "https://github.com/wuhan2020/wuhan2020",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-wuhan",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "From participating to observing"
+        },
+        {
+          "id": "research",
+          "relation": "Working in the open"
+        },
+        {
+          "id": "governance",
+          "relation": "A case of self-organisation"
+        }
+      ],
+      "readings": [
+        {
+          "label": "From civic collaboration to open data",
+          "url": "https://www.x-lab.info/en/people/#zhao-shengyu"
+        },
+        {
+          "label": "Civic action and information verification",
+          "url": "https://www.x-lab.info/en/people/#wang-haoyue"
+        },
+        {
+          "label": "From volunteering to collaboration networks",
+          "url": "https://www.x-lab.info/en/stories/#wuhan"
+        },
+        {
+          "label": "Records of international volunteering",
+          "url": "https://www.x-lab.info/en/impact/#wuhan2020"
+        }
+      ],
+      "themes": [
+        "open-source"
+      ]
+    },
+    {
+      "id": "dase",
+      "name": "DaSE101",
+      "category": "Education",
+      "scope": "archive",
+      "edition_or_role": "Archive · Introduction to Data Science and Engineering",
+      "description": "A first encounter with data science through public GitHub events.",
+      "source_url": "https://www.x-lab.info/en/learn/#introduction",
+      "repository_url": "https://github.com/X-lab2017/DaSE101",
+      "cite_url": "https://www.x-lab.info/en/archive/#item-dase",
+      "connections": [
+        {
+          "id": "digger",
+          "relation": "Event data in class"
+        },
+        {
+          "id": "shui",
+          "relation": "Programming with data"
+        },
+        {
+          "id": "governance",
+          "relation": "From undergraduate to graduate study"
+        }
+      ],
+      "readings": [
+        {
+          "label": "Data analysis in a first-year class",
+          "url": "https://www.x-lab.info/en/learn/#introduction"
+        },
+        {
+          "label": "Books behind the courses",
+          "url": "https://www.x-lab.info/en/learn/#reading"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    }
+  ]
+}

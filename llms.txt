@@ -1,0 +1,77 @@
+# X-lab Open Laboratory · X-lab 开放实验室
+
+> X-lab studies open innovation. Research follows how ideas emerge, spread and accumulate. Impact documents how others apply the work. 研究方向与社会影响均提供中英文原始记录。
+
+The 2027 declaration sets out ambitions and hypotheses, not a ranking or completed studies. Check status, edition and attribution before citing. Links to projects include work by collaborators. Historical directories are dated snapshots.
+
+## Data and sources
+
+- [Index](https://www.x-lab.info/data/index.json): Page URLs, alternate Markdown, SHA-256 digests and JSON collections by language.
+- [Research](https://www.x-lab.info/en/research/index.md) / [研究方向](https://www.x-lab.info/research/index.md). [Impact](https://www.x-lab.info/en/impact/index.md) / [社会影响](https://www.x-lab.info/impact/index.md).
+- [Research & impact map](https://www.x-lab.info/data/en/strategy.json) / [研究与影响索引](https://www.x-lab.info/data/zh/strategy.json). The mission is aspirational. Resolve research agenda IDs in research.json and selected case IDs in impact.json. Connections are editorial, not claims of causation.
+- [Themes](https://www.x-lab.info/data/en/themes.json) / [研究主题](https://www.x-lab.info/data/zh/themes.json). Follow record_ids by collection. Each record may appear under several themes. Count distinct IDs within each collection. OpenDigger 2.0 describes proposed research.
+- [Publications in English](https://www.x-lab.info/data/en/publications.json) / [中文](https://www.x-lab.info/data/zh/publications.json): Titles, contributors, status, DOI and source materials. ModelRank paper and illustration use distinct samples.
+- [Impact in English](https://www.x-lab.info/data/en/impact.json) / [中文](https://www.x-lab.info/data/zh/impact.json). Cite each dated observation with its limit and original sources. Records are cases, not a count of adopters.
+- [News](https://www.x-lab.info/data/en/news.json) / [新闻与活动](https://www.x-lab.info/data/zh/news.json) · [Atom EN](https://www.x-lab.info/data/en/news.atom) / [Atom 中文](https://www.x-lab.info/data/zh/news.atom). Keep event date and publication date distinct.
+- [Numbers](https://www.x-lab.info/data/en/numbers.json) / [数说 X-lab](https://www.x-lab.info/data/zh/numbers.json). Each series has its own cutoff and scope. web_views holds website counts from visible main-site pages. Use sources.web_views for the latest summary. Read as_of and windows (7/28 UTC calendar days). Missing groups and null totals are unavailable or suppressed below 10. Never infer individuals or all agent requests. The separate traffic field is reserved for reviewed legacy imports.
+- [Bibliography](https://www.x-lab.info/data/en/papers.bib): BibTeX for papers only. Review drafts and research agendas are listed separately.
+- [引用说明](https://www.x-lab.info/agents/index.md): 论文、报告和数据样本的引用边界。
+- [Citation guide](https://www.x-lab.info/en/agents/index.md): Distinguish published research, drafts, proposed studies and archive samples.
+
+## English
+
+- [X-lab Open Laboratory](https://www.x-lab.info/index.md): Rooted in China and open to the world, X-lab studies how innovation begins, spreads and builds on earlier work through AI and open source.
+- [Research](https://www.x-lab.info/en/research/index.md): We trace an idea from one person’s experiment with AI, through the communities that adopt it, to the knowledge passed on to future teams.
+- [Publications](https://www.x-lab.info/en/publications/index.md): Papers, books and reports with primary sources, citation exports and replication materials where available.
+- [Projects](https://www.x-lab.info/en/projects/index.md): Find open data, research methods, tools, reports and courses. Earlier projects are in the archive.
+- [Insights](https://www.x-lab.info/en/insights/index.md): Compare global and Chinese open source reports, their definitions, evidence and governance standards.
+- [Education](https://www.x-lab.info/en/learn/index.md): From open source literacy to graduate research, students learn to contribute to real projects and take responsibility for their future.
+- [People](https://www.x-lab.info/en/people/index.md): Meet the students, alumni, researchers and open source contributors who connect X-lab to communities around the world.
+- [Who builds on our work?](https://www.x-lab.info/en/impact/index.md): Who builds on our work? Follow documented uses of X-lab research in technology foresight, open source governance and education.
+- [Lab](https://www.x-lab.info/en/about/index.md): Founded at East China Normal University in 2017, X-lab studies open innovation with partners around the world. Open source connects our work across public policy, industry and higher education.
+- [Collaborate](https://www.x-lab.info/en/join/index.md): We invite researchers, educators, industry partners and open source communities worldwide to propose a joint study.
+- [Model derivation network](https://www.x-lab.info/en/lineage/index.md): Follow 5,111 declared derivation links across a sample of 5,777 model versions.
+- [Research archive](https://www.x-lab.info/en/archive/index.md): Historical projects, courses, research tools and seminar records in their original context.
+- [Our first decade](https://www.x-lab.info/en/decade/index.md): 2017 to 2027, from cloud computing classes and volunteering to international research and AI for All.
+- [News & Events](https://www.x-lab.info/en/news/index.md): Research releases, community exchanges and life at the lab.
+- [Research atlas](https://www.x-lab.info/en/atlas/index.md): Follow annotated connections between projects, papers, courses and people.
+- [X-lab in Numbers](https://www.x-lab.info/en/numbers/index.md): Follow the work we share and see where others take it.
+- [Lab stories](https://www.x-lab.info/en/stories/index.md): How volunteering, teaching and industry work shaped our research questions.
+- [Towards a Neo Lab · Anniversary declaration](https://www.x-lab.info/en/neo-lab/index.md): If we can all move faster, will we venture in more directions? Our agenda for the next decade brings together AI, open collaboration and the evolution of innovation worldwide.
+- [Data · Whose work counts?](https://www.x-lab.info/en/themes/data/index.md): Who keeps a technology working, and who takes it further? We reconstruct those relationships from public records and look for contributions that common measures miss.
+- [AI · What can one person create?](https://www.x-lab.info/en/themes/ai/index.md): We study how agents change the choices people make and how open models become starting points for new work. Speed, independent judgement and the diversity of solutions call for different measures.
+- [Open Source · Who can take it further?](https://www.x-lab.info/en/themes/open-source/index.md): We study open source and conduct research in the open. With universities, companies, foundations and public institutions, we ask what enables others to verify, change and maintain a shared resource.
+- [Public Knowledge · How do we judge for ourselves?](https://www.x-lab.info/en/themes/public-knowledge/index.md): We bring research into reports, primers, classrooms and public conversations. Can readers check the evidence, reach their own conclusions and apply the method to a question of their own?
+- [OpenDigger 2.0](https://www.x-lab.info/en/opendigger-2/index.md): A proposal for a global observatory and technology intelligence service that traces the evolution of open source across research, industry and public policy.
+
+## 中文
+
+- [X-lab 开放实验室](https://www.x-lab.info/zh/index.md): X-lab 是立足中国、走向全球的开放创新研究实验室。我们研究 AI 时代创新如何发生、传播与积累，以开源连接国家战略、产业需求与高等教育。
+- [研究方向](https://www.x-lab.info/research/index.md): 从一个人的选择到跨组织的技术复用，我们追踪每一次创新如何成为下一次探索的起点。
+- [学术成果](https://www.x-lab.info/publications/index.md): 选录团队参与的论文、著作与报告。每项列出原文、署名和版本，并附可用的复现材料。
+- [数据与项目](https://www.x-lab.info/projects/index.md): 查找开源数据、研究方法、工具、报告和课程。早期项目单列在研究档案中。
+- [报告与洞察](https://www.x-lab.info/insights/index.md): 对读全球与中国开源发展报告，查阅统计口径、原始材料和治理标准。
+- [人才培养](https://www.x-lab.info/learn/index.md): 从开源通识、本科专业课到研究生课，在真实的开源社区中学习、贡献和带领项目。
+- [师生与校友](https://www.x-lab.info/people/index.md): 从校园到全球社区，认识 X-lab 的师生、校友、合作作者与开源贡献者。
+- [谁在我们的工作上继续创新？](https://www.x-lab.info/impact/index.md): 谁在我们的工作上继续创新？走进科技研判、开源治理和人才培养，查阅使用者留下的记录。
+- [实验室](https://www.x-lab.info/about/index.md): X-lab 于 2017 年从华东师范大学起步。我们以开源连接国家战略、产业需求与高等教育，与全球同行共同研究开放创新。
+- [参与合作](https://www.x-lab.info/join/index.md): 欢迎带着研究问题、复现记录、数据更正或合作需求联系我们。
+- [开放模型派生网络](https://www.x-lab.info/lineage/index.md): 以 5,777 个模型版本为样本，沿着模型卡声明的 5,111 条派生关系观察技术复用。
+- [研究档案](https://www.x-lab.info/archive/index.md): 保留历年项目、课程、研究工具和组会记录。这里的版本反映当时的工作。
+- [十年历程](https://www.x-lab.info/decade/index.md): 2017 至 2027 年，从云计算课程、公益协作到全球开源观察与 AI 普惠。
+- [新闻与活动](https://www.x-lab.info/news/index.md): 论文与数据发布、开源社区协作、学术交流和校园活动。
+- [研究图谱](https://www.x-lab.info/atlas/index.md): 按主题查找项目、论文、课程和参与者。每项注明来源和相关工作的联系。
+- [数说 X-lab](https://www.x-lab.info/numbers/index.md): 我们做了什么？谁在这些工作上继续创新？
+- [实验室故事](https://www.x-lab.info/stories/index.md): 从公益协作、课堂和产业实践回看研究问题的来历。
+- [迈向 Neo Lab · 十周年宣言](https://www.x-lab.info/neo-lab/index.md): 当每个人都有能力走得更快，人类能否因此走向更多不同的方向？X-lab 在第二个十年研究智能、开放协作与全球创新能力的演化。
+- [数据 · 谁的贡献被看见？](https://www.x-lab.info/themes/data/index.md): 一项技术被谁维护，又被谁接着开发？我们从公开记录重建这些联系，研究哪些贡献会被常用指标遗漏。
+- [人工智能 · 一个人能多做什么？](https://www.x-lab.info/themes/ai/index.md): 我们研究智能体怎样影响人的选择，也追踪开放模型怎样成为下一代技术的起点。个人效率、独立判断和团队探索的多样性，都值得分别衡量。
+- [开源 · 谁能接着做？](https://www.x-lab.info/themes/open-source/index.md): 开源既是我们的研究对象，也是我们做研究的方式。我们和高校、企业、基金会及公共机构一起研究，什么条件让后来者有能力验证、修改和维护一项成果。
+- [公共知识 · 怎样形成自己的判断？](https://www.x-lab.info/themes/public-knowledge/index.md): 我们把研究写进发展报告和通识读本，带进课堂和公共讨论。读者能否回到证据，形成自己的判断，再把方法带到新的问题上？
+- [OpenDigger 2.0](https://www.x-lab.info/opendigger-2/index.md): 全球开源科技态势感知与情报服务体系。以公开证据追踪技术演化，连接全球科研、产业与公共决策。
+
+## Optional
+
+- [English pages](https://www.x-lab.info/en/llms-full.txt)
+- [中文正文合集](https://www.x-lab.info/zh/llms-full.txt)
+- [Both languages](https://www.x-lab.info/llms-full.txt)

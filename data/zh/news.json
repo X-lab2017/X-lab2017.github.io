@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "news",
+  "url": "https://www.x-lab.info/data/zh/news.json",
+  "count": 21,
+  "page": "https://www.x-lab.info/news/",
+  "feed_url": "https://www.x-lab.info/data/zh/news.atom",
+  "records": [
+    {
+      "id": "2027-01-01-e77df23b81",
+      "title": "OpenDigger 2.0 研究规划，拟从数据库、AI 计算与智能体三个专题起步",
+      "date": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "site",
+      "type": "research",
+      "type_label": "学术研究",
+      "where": "",
+      "themes": [
+        "data",
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2027-01-01-e77df23b81",
+      "source_url": "https://www.x-lab.info/opendigger-2/"
+    },
+    {
+      "id": "2027-01-01-699bdb21fc",
+      "title": "谁在我们的工作上继续创新？首批全球影响力案例上线",
+      "date": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "site",
+      "type": "lab",
+      "type_label": "实验室",
+      "where": "",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2027-01-01-699bdb21fc",
+      "source_url": "https://www.x-lab.info/impact/"
+    },
+    {
+      "id": "2027-01-01-fa97c55691",
+      "title": "迈向 Neo Lab · X-lab 开放实验室十周年宣言",
+      "date": "2027-01-01",
+      "published": "2027-01-01",
+      "origin": "site",
+      "type": "lab",
+      "type_label": "实验室",
+      "where": "",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2027-01-01-fa97c55691",
+      "source_url": "https://www.x-lab.info/neo-lab/"
+    },
+    {
+      "id": "2026-12-31-5d56759062",
+      "title": "《开源通识读本》讲读版归档，研读版同步更新",
+      "date": "2026-12-31",
+      "published": "2026-12-31",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "出版与传播",
+      "where": "",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-12-31-5d56759062",
+      "source_url": "https://github.com/X-lab2017/COSP-Foundation/blob/main/editions/2026-12-31/lecture-240/full.md"
+    },
+    {
+      "id": "2026-12-31-a54091d0cf",
+      "title": "《后互联网时代的乱弹》开放知识库、互动星图与数据肖像",
+      "date": "2026-12-31",
+      "published": "2026-12-31",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "出版与传播",
+      "where": "",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-12-31-a54091d0cf",
+      "source_url": "https://www.x-lab.info/Tech-Human-Future/soundprint.html"
+    },
+    {
+      "id": "visit",
+      "title": "走进暨南大学校园",
+      "date": "2026-12-26",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "",
+      "themes": [
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-visit"
+    },
+    {
+      "id": "forum",
+      "title": "杭州开源人工智能基金会发展论坛",
+      "date": "2026-12-21",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-forum"
+    },
+    {
+      "id": "2026-12-10-432ff00b9c",
+      "title": "《2026 中国开源发展报告》评审稿开放逐页来源与复算材料",
+      "date": "2026-12-10",
+      "published": "2026-12-10",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "出版与传播",
+      "where": "",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-12-10-432ff00b9c",
+      "source_url": "https://github.com/X-lab2017/2026-COSD-Report/blob/main/report/v1.0/README.md"
+    },
+    {
+      "id": "2026-12-06-8718be013a",
+      "title": "《2026 全球开源发展报告》六章研究材料归档",
+      "date": "2026-12-06",
+      "published": "2026-12-06",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "出版与传播",
+      "where": "",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-12-06-8718be013a",
+      "source_url": "https://github.com/X-lab2017/2026-GOSD-Report/blob/main/editions/insights/README.md"
+    },
+    {
+      "id": "2026-12-04-b89a20f4c6",
+      "title": "ModelRank 研究发表于 ACM TOSEM，探讨模型复用影响力",
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "origin": "site",
+      "type": "research",
+      "type_label": "学术研究",
+      "where": "",
+      "themes": [
+        "data",
+        "ai"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-12-04-b89a20f4c6",
+      "source_url": "https://doi.org/10.1145/3873126"
+    },
+    {
+      "id": "2026-12-04-80404671c7",
+      "title": "OpenDigger 开放 GitHub 公开事件小时归档",
+      "date": "2026-12-04",
+      "published": "2026-12-04",
+      "origin": "site",
+      "type": "release",
+      "type_label": "项目发布",
+      "where": "",
+      "themes": [
+        "data"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-12-04-80404671c7",
+      "source_url": "https://open-digger.cn/blog/2026-12-04-github-hourly-archive"
+    },
+    {
+      "id": "opensummit",
+      "title": "开放原子开发者大会",
+      "date": "2026-11-21",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "",
+      "themes": [
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-opensummit"
+    },
+    {
+      "id": "2026-11-02-395d9e2b36",
+      "title": "《开源评价学》英文专著公开全文并邀请评审",
+      "date": "2026-11-02",
+      "published": "2026-11-02",
+      "origin": "site",
+      "type": "outreach",
+      "type_label": "出版与传播",
+      "where": "",
+      "themes": [
+        "data",
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-11-02-395d9e2b36",
+      "source_url": "https://www.x-lab.info/open-source-evaluatology/read/index.html"
+    },
+    {
+      "id": "2026-10-30-a26c97899b",
+      "title": "AI 开源通识课程 AtomGit 版开放实践教学材料",
+      "date": "2026-10-30",
+      "published": "2026-10-30",
+      "origin": "site",
+      "type": "education",
+      "type_label": "人才培养",
+      "where": "",
+      "themes": [
+        "ai",
+        "open-source",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-10-30-a26c97899b",
+      "source_url": "https://www.x-lab.info/AIOS101-AtomGit/"
+    },
+    {
+      "id": "2026-10-29-e84707f89b",
+      "title": "AI 开源通识课 AIOS101 开放前六章自学评审",
+      "date": "2026-10-29",
+      "published": "2026-10-29",
+      "origin": "site",
+      "type": "education",
+      "type_label": "人才培养",
+      "where": "",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-10-29-e84707f89b",
+      "source_url": "https://www.x-lab.info/AIOS101/"
+    },
+    {
+      "id": "2026-10-28-d1d8df9c5d",
+      "title": "开源北斗首版上线，开放全球观测、AI 雷达与开源星系",
+      "date": "2026-10-28",
+      "published": "2026-10-28",
+      "origin": "site",
+      "type": "release",
+      "type_label": "项目发布",
+      "where": "",
+      "themes": [
+        "data",
+        "ai"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-10-28-d1d8df9c5d",
+      "source_url": "https://www.x-lab.info/open-dipper/"
+    },
+    {
+      "id": "cncc",
+      "title": "CNCC 中国计算机大会",
+      "date": "2026-10-22",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "成都",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-cncc"
+    },
+    {
+      "id": "2026-10-10-feafc03297",
+      "title": "X-lab AI 发布《AI 普惠宣言》",
+      "date": "2026-10-10",
+      "published": "2026-10-10",
+      "origin": "site",
+      "type": "lab",
+      "type_label": "实验室",
+      "where": "",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-2026-10-10-feafc03297",
+      "source_url": "https://www.x-lab.info/ai-for-all/"
+    },
+    {
+      "id": "itu",
+      "title": "AI for Good 全球峰会",
+      "date": "2026-07-07",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "日内瓦",
+      "themes": [
+        "ai",
+        "public-knowledge"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-itu",
+      "source_url": "https://aiforgood.itu.int/summit26/practical-information/"
+    },
+    {
+      "id": "teaching",
+      "title": "软件工程教学研讨会",
+      "date": "2026-05-10",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "武汉",
+      "themes": [
+        "public-knowledge",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-teaching"
+    },
+    {
+      "id": "gosim",
+      "title": "GOSIM 巴黎大会",
+      "date": "2026-05-05",
+      "published": "2027-01-01",
+      "origin": "annual",
+      "type": "event",
+      "type_label": "会议与交流",
+      "where": "巴黎",
+      "themes": [
+        "ai",
+        "open-source"
+      ],
+      "cite_url": "https://www.x-lab.info/news/#news-gosim",
+      "source_url": "https://paris2026.gosim.org/"
+    }
+  ]
+}

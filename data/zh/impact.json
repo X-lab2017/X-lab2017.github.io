@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "language": "zh",
+  "collection": "impact",
+  "url": "https://www.x-lab.info/data/zh/impact.json",
+  "count": 17,
+  "page": "https://www.x-lab.info/impact/",
+  "feed_url": "https://www.x-lab.info/data/zh/impact.atom",
+  "records": [
+    {
+      "subject": "ClickHouse",
+      "evidence": "代码与维护记录",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "ClickHouse 的 GitHub 事件数据集在回填历史数据时，优先读取覆盖时段内可用的 OpenDigger 文件。",
+      "context": "10 月 22 日，维护者尝试合并两个来源。第二天，下载太慢，他们撤下了这条路径。OpenDigger 改善分发后，维护者在 11 月复测。12 月 23 日的脚本写明了选择归档的规则。",
+      "limit": "这条规则仅适用于该数据集的历史回填。实时采集另有路径。",
+      "id": "clickhouse",
+      "category": "infrastructure",
+      "category_label": "基础设施",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#clickhouse",
+      "related_url": "https://www.x-lab.info/atlas/#hours",
+      "source_url": "https://github.com/ClickHouse/datasets/blob/8ca56ef60b4e6c2ee78498271e804ceb1156c836/github_events/lib.sh#L347-L358",
+      "sources": [
+        {
+          "label": "12 月的选择逻辑",
+          "url": "https://github.com/ClickHouse/datasets/blob/8ca56ef60b4e6c2ee78498271e804ceb1156c836/github_events/lib.sh#L347-L358"
+        },
+        {
+          "label": "首次接入",
+          "url": "https://github.com/ClickHouse/datasets/commit/23be4ae6c2b5f4707e68a65b051b8a1881b3446a"
+        },
+        {
+          "label": "撤下原因",
+          "url": "https://github.com/ClickHouse/datasets/commit/3e96af2ff581da03850391776c1e09cfd0176f80"
+        },
+        {
+          "label": "分发改进",
+          "url": "https://github.com/igrigorik/gharchive.org/issues/323#issuecomment-6385273255"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "卡尔加里大学",
+      "evidence": "独立研究",
+      "period": "2024–2025",
+      "work": "OpenDigger",
+      "observation": "卡尔加里大学的研究者用 OpenDigger 的 17 项指标，分析 Maven 软件生态中的 175 个仓库。",
+      "context": "Corey Yang-Smith 和 Ahmad Abdellatif 想知道项目特征与依赖关系有何联系。论文列出了筛选过程。他们从 204 个仓库中剔除 29 个资料不全的仓库，再从 27 项候选指标中选出可用于这项研究的 17 项。",
+      "limit": "这一筛选只反映论文样本。论文、会议记录和复现仓库共同记录一次研究。",
+      "id": "calgary",
+      "category": "research",
+      "category_label": "学术研究",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#calgary",
+      "related_url": "https://www.x-lab.info/publications/#opendigger",
+      "source_url": "https://aabdllatif.github.io/assets/pdf/corey_MSR2025.pdf#page=2",
+      "sources": [
+        {
+          "label": "论文方法，第 2 页",
+          "url": "https://aabdllatif.github.io/assets/pdf/corey_MSR2025.pdf#page=2"
+        },
+        {
+          "label": "研究材料",
+          "url": "https://github.com/coreyyangsmith/msr2025/commit/e63ffd63008c4185c9d18102024986c118d22748"
+        },
+        {
+          "label": "MSR 2025 会议记录",
+          "url": "https://2025.msrconf.org/details/msr-2025-mining-challenge/7/Tracing-Vulnerabilities-in-Maven-A-Study-of-CVE-lifecycles-and-Dependency-Networks"
+        }
+      ],
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "subject": "CHAOSS",
+      "evidence": "社区角色变化",
+      "period": "2020–2022",
+      "work": "师生与校友 · 社区参与",
+      "observation": "CHAOSS 的公开记录展示了 X-lab 学生如何从开放文档写作走向亚太社群的共同领导。",
+      "context": "2020 年，X-lab 学生通过 Google Season of Docs 参与 CHAOSS 多元与包容徽章项目，为申请人和评审者撰写指南。2022 年的社区回顾确认了其在亚太社群的组织职责，并记录了区域团队在度量模型与企业开源办公室方面的工作。",
+      "limit": "这里记录的是学生在社区中的职责变化。社群工作由多位组织者和贡献者共同完成。",
+      "id": "chaoss",
+      "category": "people",
+      "category_label": "教育与社区",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#chaoss",
+      "related_url": "https://www.x-lab.info/people/#xia-xiaoya",
+      "source_url": "https://www.chaoss.community/chaoss-community-in-review-2022/",
+      "sources": [
+        {
+          "label": "CHAOSS 2022 年回顾",
+          "url": "https://www.chaoss.community/chaoss-community-in-review-2022/"
+        },
+        {
+          "label": "2020 年社区周报",
+          "url": "https://www.chaoss.community/chaoss-weekly-aug-17-21/"
+        },
+        {
+          "label": "参与者自述",
+          "url": "https://alc-beijing.github.io/alc-site/post/chaoss_meetup_sharing/"
+        }
+      ],
+      "feature": "人才培养",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "education"
+      ]
+    },
+    {
+      "subject": "OpenSODA",
+      "evidence": "公开评奖规则",
+      "period": "2024",
+      "work": "OpenRank",
+      "observation": "第二届开放原子大赛的 OpenSODA 赛项将 OpenRank 写入开源贡献奖评审规则。",
+      "context": "开放原子开源基金会发布的规则规定，按参赛期间的协作记录计算贡献度，排名前 30 的参赛者获得该奖。华东师范大学是联合承办高校之一。",
+      "limit": "这条记录说明一项合作赛事如何设计奖项。其他奖项另有规则，排名本身也不能证明选手的长期能力。",
+      "id": "opensoda",
+      "category": "practice",
+      "category_label": "产业与政策",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#opensoda",
+      "related_url": "https://www.x-lab.info/atlas/#rank",
+      "source_url": "https://www.openatom.org/journalism/detail/qNEFvZuQbln7",
+      "sources": [
+        {
+          "label": "开放原子大赛公告与评审规则",
+          "url": "https://www.openatom.org/journalism/detail/qNEFvZuQbln7"
+        }
+      ],
+      "feature": "开源治理",
+      "themes": [
+        "data",
+        "open-source"
+      ],
+      "impact_areas": [
+        "governance"
+      ]
+    },
+    {
+      "subject": "同济大学计算机开放实验室",
+      "evidence": "课程仓库中的推荐",
+      "period": "2023–2024",
+      "work": "OSS101",
+      "observation": "同济大学计算机开放实验室的两个课程仓库先后列出了 X-lab 的 OSS101 开源软件通识课程。",
+      "context": "2023 年 7 月，一篇面向计算机系学生介绍开源的帖子附上了 OSS101 的课程链接。2024 年 7 月，《汇编语言程序设计》课程仓库中再次出现这条推荐。",
+      "limit": "两份记录证明课程资源被推荐，无法据此判断课程采用范围、选修人数或学习效果。",
+      "id": "tongji",
+      "category": "people",
+      "category_label": "教育与社区",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#tongji",
+      "related_url": "https://www.x-lab.info/learn/#oss101",
+      "source_url": "https://gitee.com/tjopenlab/computer_tech/issues/I7N5KR",
+      "sources": [
+        {
+          "label": "2023 年课程讨论",
+          "url": "https://gitee.com/tjopenlab/computer_tech/issues/I7N5KR"
+        },
+        {
+          "label": "2024 年课程讨论",
+          "url": "https://gitee.com/tjopenlab/computer_tech_2023-2024/issues/IADA59?skip_mobile=true"
+        },
+        {
+          "label": "OSS101 课程资料",
+          "url": "https://github.com/X-lab2017/oss101"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "education"
+      ]
+    },
+    {
+      "subject": "中欧数字公地观察站",
+      "evidence": "独立复算与方法审查",
+      "period": "2026",
+      "work": "OpenDigger · OpenShare",
+      "observation": "一个独立研究项目取得 3,409 份文件，又回到 OpenDigger 源码，追问开发者和项目分别属于哪个地区。",
+      "context": "开发者可能在个人主页填写城市，项目的归属则可能取决于发起组织的标签。两者在不同地方时，一笔贡献该算在哪里？这个团队公开了获取清单、比较结果和对归属方法的质疑。",
+      "limit": "清单有 3,445 行，其中 36 个当月路径在取数时尚不可用。3,409 指取得的文件路径数。观察站独立于欧盟机构。",
+      "id": "digital-commons",
+      "category": "research",
+      "category_label": "学术研究",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#digital-commons",
+      "related_url": "https://www.x-lab.info/atlas/#tags",
+      "source_url": "https://github.com/fpietrosanti/eu-china-commons/blob/f1df665d609cd7f570eb01386b28cb8fca4eba10/docs/CONTRIBUTION-FLOWS.md#L58-L74",
+      "sources": [
+        {
+          "label": "方法核查，第 5.1 节",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/f1df665d609cd7f570eb01386b28cb8fca4eba10/docs/CONTRIBUTION-FLOWS.md#L58-L74"
+        },
+        {
+          "label": "获取清单",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/63ccf3e01d15e0bdc59a9d5ea8331de26d327723/data/external/kaiyuanshe/openshare-manifest.tsv"
+        },
+        {
+          "label": "比较结果",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/63ccf3e01d15e0bdc59a9d5ea8331de26d327723/data/external/kaiyuanshe/derived/SUMMARY.md"
+        },
+        {
+          "label": "项目说明",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/fac7bd9d6dfbdd02e20e82edb27e16e001071ae4/README.md"
+        }
+      ],
+      "feature": "科技研判",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "foresight"
+      ]
+    },
+    {
+      "subject": "CNCF DevStats",
+      "evidence": "默认配置",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "在两个归档都覆盖的时段，DevStats 默认合并 GH Archive 和 OpenDigger 中的事件。",
+      "context": "在社区讨论中，维护者描述了数据缺口如何影响项目统计。12 月的导入程序增加了第二个来源。晚到的事件还可能触发对已有统计结果的重算。",
+      "limit": "部署者可关闭第二个来源。这里只记录代码和文档中的默认行为。",
+      "id": "devstats",
+      "category": "infrastructure",
+      "category_label": "基础设施",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#devstats",
+      "related_url": "https://www.x-lab.info/atlas/#hours",
+      "source_url": "https://github.com/cncf/devstats/blob/43efe7cb5c16065015520086e9febf837e3d90a7/USAGE.md#L140-L141",
+      "sources": [
+        {
+          "label": "导入说明",
+          "url": "https://github.com/cncf/devstats/blob/43efe7cb5c16065015520086e9febf837e3d90a7/USAGE.md#L140-L141"
+        },
+        {
+          "label": "代码变更",
+          "url": "https://github.com/cncf/devstatscode/commit/1df57a782b9947d5457b67568d78db967488346d"
+        },
+        {
+          "label": "维护者讨论",
+          "url": "https://github.com/igrigorik/gharchive.org/issues/326#issuecomment-6522921118"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "蚂蚁开源与 InclusionAI",
+      "evidence": "数据复用与社区提案",
+      "period": "2025–2026",
+      "work": "OpenRank · OpenDigger",
+      "observation": "蚂蚁开源用 OpenRank 分析大模型生态。随后，Agentic AI Landscape 使用 OpenDigger 数据更新榜单。",
+      "context": "2026 年 5 月的英文报告列出了 GitHub、OpenDigger 等数据来源。12 月，维护者向 Agentic AI Foundation 的分类与全景工作组提议，把这份图谱作为共同建设的起点。",
+      "limit": "工作组公开记录了这项提议。是否采纳需要另查决定。",
+      "id": "ant",
+      "category": "practice",
+      "category_label": "产业与政策",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#ant",
+      "related_url": "https://www.x-lab.info/atlas/#rank",
+      "source_url": "https://github.com/antgroup/agentic-ai-landscape/blob/main/insights/260527-agentic_landscape/260527_agentic_ai_en.md",
+      "sources": [
+        {
+          "label": "英文报告",
+          "url": "https://github.com/antgroup/agentic-ai-landscape/blob/main/insights/260527-agentic_landscape/260527_agentic_ai_en.md"
+        },
+        {
+          "label": "2025 年分析",
+          "url": "https://segmentfault.com/a/1190000047325412"
+        },
+        {
+          "label": "工作组提案",
+          "url": "https://github.com/aaif/ws-taxonomy-landscape/issues/117"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "subject": "美国与巴西的开源教育研究",
+      "evidence": "学术引用",
+      "period": "2024–2025",
+      "work": "OpenRank",
+      "observation": "研究学生参与开源的两篇论文，先后讨论了 X-lab 与合作者在阿里巴巴七个开源项目中研究的贡献榜。",
+      "context": "研究团队先调查了 115 名学生对不同激励方式的偏好，随后在 OSSDoorway 学习环境研究中再次讨论了这项工作。产业社区如何认可贡献，成了教育研究者关心的问题。",
+      "limit": "两篇论文有共同作者。可以确认学术引用，尚未证实教学系统部署了 OpenRank。",
+      "id": "education-research",
+      "category": "research",
+      "category_label": "学术研究",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#education-research",
+      "related_url": "https://www.x-lab.info/publications/#leaderboard",
+      "source_url": "https://arxiv.org/pdf/2407.04674",
+      "sources": [
+        {
+          "label": "2024 年论文",
+          "url": "https://arxiv.org/pdf/2407.04674"
+        },
+        {
+          "label": "OSSDoorway 论文",
+          "url": "https://arxiv.org/pdf/2502.07986"
+        },
+        {
+          "label": "产业现场研究",
+          "url": "https://oulurepo.oulu.fi/bitstream/handle/10024/52061/nbnfioulu-202409266076.pdf?isAllowed=y&sequence=1"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "subject": "ecosyste.ms",
+      "evidence": "下游代码",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "ecosyste.ms 在五个仓库中引入小时归档，用来更新议题、合并请求、资源清单和待同步的仓库。",
+      "context": "同一条推送事件会引出不同的动作。commits 服务据此安排优先同步，awesome 服务在默认分支有改动时刷新资源清单。另三处代码分别处理仓库导入、议题快照和自动依赖更新。",
+      "limit": "这五处改动属于同一个项目群。repos 的小时导入需要显式启用。",
+      "id": "ecosystems",
+      "category": "infrastructure",
+      "category_label": "基础设施",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#ecosystems",
+      "related_url": "https://www.x-lab.info/atlas/#hours",
+      "source_url": "https://github.com/ecosyste-ms/repos/commit/04ec2f15a378246f5af87bc71ae2d0b9783150e0",
+      "sources": [
+        {
+          "label": "repos",
+          "url": "https://github.com/ecosyste-ms/repos/commit/04ec2f15a378246f5af87bc71ae2d0b9783150e0"
+        },
+        {
+          "label": "issues",
+          "url": "https://github.com/ecosyste-ms/issues/commit/36488a1d518c3446c9b831f01c6f7c688b823b06"
+        },
+        {
+          "label": "commits",
+          "url": "https://github.com/ecosyste-ms/commits/commit/c1ef0f3e77fe39b86b788717a7f1ca10f6a3d475"
+        },
+        {
+          "label": "awesome",
+          "url": "https://github.com/ecosyste-ms/awesome/commit/6c03f3337fbdfb4eb9f1257d1bd50a77686de9d4"
+        },
+        {
+          "label": "dependabot",
+          "url": "https://github.com/ecosyste-ms/dependabot/commit/13f2ddea82afb8dab87c3f1e7ec02b3a972d370e"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "《中国科学院院刊》",
+      "evidence": "政策研究引用",
+      "period": "2025",
+      "work": "OpenRank",
+      "observation": "研究中国企业参与开源创新的学者，在讨论产业政策时引用全球企业 OpenRank 排名，比较了四家企业。",
+      "context": "研究团队在 2025 年第 3 期介绍了华为、阿里巴巴、蚂蚁和百度在 2024 年榜单中的位置，并讨论企业参与开源的挑战。",
+      "limit": "这一记录能确认方法进入政策研究，无法据此判断政府是否采用了该指标。",
+      "id": "academy",
+      "category": "practice",
+      "category_label": "产业与政策",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#academy",
+      "related_url": "https://www.x-lab.info/atlas/#rank",
+      "source_url": "https://www.peopleapp.com/rmharticle/30048986532",
+      "sources": [
+        {
+          "label": "文章全文（中文转载）",
+          "url": "https://www.peopleapp.com/rmharticle/30048986532"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "subject": "Wuhan2020",
+      "evidence": "志愿协作",
+      "period": "2020",
+      "work": "Wuhan2020",
+      "observation": "X-lab 学生参与组织 Wuhan2020 信息组。志愿者协作收集、核实和更新供需信息。",
+      "context": "华东师大记录了学生的具体分工。与此同时，Hack for Wuhan 组织者记录了这项活动收到的 902 份报名，报名者来自 33 个国家。《斯坦福社会创新评论》也记录了社区核实信息的做法。",
+      "limit": "报名数属于多方共同组织的活动，不能用来计算实验室的直接服务人数。",
+      "id": "wuhan2020",
+      "category": "people",
+      "category_label": "教育与社区",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#wuhan2020",
+      "related_url": "https://www.x-lab.info/stories/#wuhan",
+      "source_url": "https://dase.ecnu.edu.cn/2d/57/c41464a535895/page.htm",
+      "sources": [
+        {
+          "label": "校方记录",
+          "url": "https://dase.ecnu.edu.cn/2d/57/c41464a535895/page.htm"
+        },
+        {
+          "label": "活动组织者回顾",
+          "url": "https://medium.com/non-disclosure/hacking-for-wuhan-and-others-bc2d1f7d7feb"
+        },
+        {
+          "label": "Stanford Social Innovation Review",
+          "url": "https://ssir.org/articles/entry/covid_19_and_chinese_civil_societys_response"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "subject": "阿里巴巴集团",
+      "evidence": "企业公开披露",
+      "period": "2022–2023",
+      "work": "OpenRank",
+      "observation": "阿里巴巴连续两年在 ESG 报告中介绍开源工作。2022 年引用十年洞察报告，次年直接使用 OpenRank。",
+      "context": "阿里巴巴参与发布了《中国十年开源洞察报告》。集团的 2023 年报告在技术普惠章节中，用 OpenRank 与活跃度说明上一年的开源表现。",
+      "limit": "这是合作方的公开披露。公开报告未说明这些指标是否影响内部预算。",
+      "id": "alibaba",
+      "category": "practice",
+      "category_label": "产业与政策",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#alibaba",
+      "related_url": "https://www.x-lab.info/publications/#leaderboard",
+      "source_url": "https://data.alibabagroup.com/ecms-files/1509739361/6df96118-fe2b-4061-94f3-ac7bc57d55c5/2023%20Alibaba%20ESG%20Report.pdf#page=17",
+      "sources": [
+        {
+          "label": "2023 年 ESG 报告（英文）",
+          "url": "https://data.alibabagroup.com/ecms-files/1509739361/6df96118-fe2b-4061-94f3-ac7bc57d55c5/2023%20Alibaba%20ESG%20Report.pdf#page=17"
+        },
+        {
+          "label": "2022 年 ESG 报告",
+          "url": "https://data.alibabagroup.com/ecms-files/1452422558/8fea5ffb-19e0-415b-9a46-24f10ea18c03.pdf#page=57"
+        },
+        {
+          "label": "十年洞察报告发布记录",
+          "url": "https://developer.aliyun.com/article/795363"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "oss-discovery",
+      "evidence": "使用者独立对照",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "同一小时的两个归档有 127,195 个共同事件。使用者还在两边分别找到了另一份文件没有的事件。",
+      "context": "在标为 2026 年 9 月 14 日 03 时 UTC 的文件中，13,767 个事件只在 GH Archive 出现，426,154 个只在 OpenDigger 出现。这个对照说明保留两个来源的价值。",
+      "limit": "两个来源可能在不同时间看到同一事件。单个小时不能代表全年覆盖率。",
+      "id": "oss-discovery",
+      "category": "infrastructure",
+      "category_label": "基础设施",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#oss-discovery",
+      "related_url": "https://www.x-lab.info/atlas/#hours",
+      "source_url": "https://github.com/shoei03/oss-discovery/blob/fc85538392c2c452bb5d8530f8f93b1721d5e604/docs/github-trend-data.md#L47-L59",
+      "sources": [
+        {
+          "label": "对照方法与数据",
+          "url": "https://github.com/shoei03/oss-discovery/blob/fc85538392c2c452bb5d8530f8f93b1721d5e604/docs/github-trend-data.md#L47-L59"
+        },
+        {
+          "label": "归档说明",
+          "url": "https://open-digger.cn/en/blog/2026-12-04-github-hourly-archive"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "北京大学",
+      "evidence": "工具比较",
+      "period": "2025",
+      "work": "HyperCRX",
+      "observation": "北京大学研究者介绍 Package Dashboard 时，把 HyperCRX 列为理解 GitHub 社区活动的已有工具。",
+      "context": "实验室在 2024 年的 ICPC 会议上展示了这款浏览器扩展。后续论文在提出自己的软件包分析问题时，引导读者回看这一工作。",
+      "limit": "这里能核实论文中的比较，未核实工具的实际安装量。",
+      "id": "hypercrx",
+      "category": "research",
+      "category_label": "学术研究",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#hypercrx",
+      "related_url": "https://www.x-lab.info/publications/#hypercrx",
+      "source_url": "https://arxiv.org/pdf/2512.01630",
+      "sources": [
+        {
+          "label": "Package Dashboard，文献 11",
+          "url": "https://arxiv.org/pdf/2512.01630"
+        },
+        {
+          "label": "ICPC 2024 展示",
+          "url": "https://conf.researchr.org/details/icpc-2024/icpc-2024-tool-demonstration/4/Hypercrx-A-browser-extension-for-insights-into-GitHub-projects-and-developers"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "开放原子国际开源基金会",
+      "evidence": "研究报告引用",
+      "period": "2026",
+      "work": "全球开源发展报告",
+      "observation": "开放原子国际开源基金会引用全球开源发展报告，分别解读 OpenHarmony 和基金会自己的榜单结果。",
+      "context": "基金会在 2026 年 12 月的文章中，分别说明项目和基金会两个榜单，并区分了活跃开发者人数和通过协作网络衡量的影响力。",
+      "limit": "被评价的组织引用了榜单。该文章没有独立验证排名。",
+      "id": "openatom",
+      "category": "practice",
+      "category_label": "产业与政策",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#openatom",
+      "related_url": "https://www.x-lab.info/atlas/#gosd",
+      "source_url": "https://www.openatom.org/journalism/detail/t1I1Dg5wQpJP",
+      "sources": [
+        {
+          "label": "基金会文章（中文）",
+          "url": "https://www.openatom.org/journalism/detail/t1I1Dg5wQpJP"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "foresight"
+      ]
+    },
+    {
+      "subject": "中国科学院大学",
+      "evidence": "课程书目",
+      "period": "2018 年版",
+      "work": "《云计算原理与实践》",
+      "observation": "中国科学院大学的《云计算》课程将《云计算原理与实践》列为参考书。",
+      "context": "2018 年，X-lab 把章节资料与实验材料放在公开仓库里。另一所大学留下的课程大纲，让我们看到这本书怎样走出了原来的课堂。",
+      "limit": "2018 是教材版本年份。课程网页未标首次列入书目的学年，也没有学生实际选读人数。",
+      "id": "ucas",
+      "category": "people",
+      "category_label": "教育与社区",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/impact/#ucas",
+      "related_url": "https://www.x-lab.info/decade/#y2018",
+      "source_url": "https://jwba.ucas.ac.cn/sc/course/courseplan/235541",
+      "sources": [
+        {
+          "label": "国科大课程大纲",
+          "url": "https://jwba.ucas.ac.cn/sc/course/courseplan/235541"
+        },
+        {
+          "label": "教材配套资料",
+          "url": "https://github.com/X-lab2017/ppcloudcomputing/blob/master/README.md"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    }
+  ]
+}

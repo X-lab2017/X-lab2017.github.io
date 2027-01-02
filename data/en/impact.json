@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "language": "en",
+  "collection": "impact",
+  "url": "https://www.x-lab.info/data/en/impact.json",
+  "count": 17,
+  "page": "https://www.x-lab.info/en/impact/",
+  "feed_url": "https://www.x-lab.info/data/en/impact.atom",
+  "records": [
+    {
+      "subject": "ClickHouse",
+      "evidence": "Code and maintenance history",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "When rebuilding its GitHub events dataset, ClickHouse checks for an OpenDigger file first and falls back to GH Archive if it is missing.",
+      "context": "On 22 October the maintainers tried combining the archives. A day later, slow downloads led them to remove OpenDigger. After changes to delivery, they tested it again in November. The 23 December script records their choice.",
+      "limit": "This rule covers historical backfills for one dataset. Live event collection follows a separate path.",
+      "id": "clickhouse",
+      "category": "infrastructure",
+      "category_label": "Infrastructure",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#clickhouse",
+      "related_url": "https://www.x-lab.info/en/atlas/#hours",
+      "source_url": "https://github.com/ClickHouse/datasets/blob/8ca56ef60b4e6c2ee78498271e804ceb1156c836/github_events/lib.sh#L347-L358",
+      "sources": [
+        {
+          "label": "December source selection",
+          "url": "https://github.com/ClickHouse/datasets/blob/8ca56ef60b4e6c2ee78498271e804ceb1156c836/github_events/lib.sh#L347-L358"
+        },
+        {
+          "label": "First integration",
+          "url": "https://github.com/ClickHouse/datasets/commit/23be4ae6c2b5f4707e68a65b051b8a1881b3446a"
+        },
+        {
+          "label": "Why it was removed",
+          "url": "https://github.com/ClickHouse/datasets/commit/3e96af2ff581da03850391776c1e09cfd0176f80"
+        },
+        {
+          "label": "Delivery changes",
+          "url": "https://github.com/igrigorik/gharchive.org/issues/323#issuecomment-6385273255"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "University of Calgary",
+      "evidence": "Independent study",
+      "period": "2024–2025",
+      "work": "OpenDigger",
+      "observation": "Researchers used 17 OpenDigger metrics across 175 repositories in a study of software dependencies and vulnerabilities in the Maven ecosystem.",
+      "context": "Corey Yang-Smith and Ahmad Abdellatif wanted to relate project characteristics to software dependencies. They excluded 29 of 204 repositories with incomplete data and dropped metrics with too many missing values, retaining 17 of 27.",
+      "limit": "The exclusions concern this sample. The paper, conference record and replication files document one study.",
+      "id": "calgary",
+      "category": "research",
+      "category_label": "Research",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#calgary",
+      "related_url": "https://www.x-lab.info/en/publications/#opendigger",
+      "source_url": "https://aabdllatif.github.io/assets/pdf/corey_MSR2025.pdf#page=2",
+      "sources": [
+        {
+          "label": "Methods, p. 2",
+          "url": "https://aabdllatif.github.io/assets/pdf/corey_MSR2025.pdf#page=2"
+        },
+        {
+          "label": "Research files",
+          "url": "https://github.com/coreyyangsmith/msr2025/commit/e63ffd63008c4185c9d18102024986c118d22748"
+        },
+        {
+          "label": "MSR 2025",
+          "url": "https://2025.msrconf.org/details/msr-2025-mining-challenge/7/Tracing-Vulnerabilities-in-Maven-A-Study-of-CVE-lifecycles-and-Dependency-Networks"
+        }
+      ],
+      "themes": [
+        "data"
+      ]
+    },
+    {
+      "subject": "CHAOSS",
+      "evidence": "Community leadership",
+      "period": "2020–2022",
+      "work": "People and community roles",
+      "observation": "CHAOSS records document a path from contributing documentation to co-leading its Asia-Pacific community.",
+      "context": "In 2020, an X-lab student joined the CHAOSS Diversity and Inclusion Badging programme through Google Season of Docs and wrote guidance for applicants and reviewers. The 2022 community review recognised a regional leadership role and described the group’s work on metrics models and open source programme offices.",
+      "limit": "The record traces one student’s changing responsibilities. The wider work belongs to the community.",
+      "id": "chaoss",
+      "category": "people",
+      "category_label": "People & education",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#chaoss",
+      "related_url": "https://www.x-lab.info/en/people/#xia-xiaoya",
+      "source_url": "https://www.chaoss.community/chaoss-community-in-review-2022/",
+      "sources": [
+        {
+          "label": "CHAOSS 2022 review",
+          "url": "https://www.chaoss.community/chaoss-community-in-review-2022/"
+        },
+        {
+          "label": "2020 welcome note",
+          "url": "https://www.chaoss.community/chaoss-weekly-aug-17-21/"
+        },
+        {
+          "label": "Contributor account (Chinese)",
+          "url": "https://alc-beijing.github.io/alc-site/post/chaoss_meetup_sharing/"
+        }
+      ],
+      "feature": "Education & mentoring",
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "education"
+      ]
+    },
+    {
+      "subject": "OpenSODA",
+      "evidence": "Published award criteria",
+      "period": "2024",
+      "work": "OpenRank",
+      "observation": "OpenSODA made OpenRank a criterion for its open source contribution award in the second OpenAtom competition.",
+      "context": "The OpenAtom Foundation’s rules specify that the top 30 participants by OpenRank, calculated from collaboration during the competition, qualify for the award. East China Normal University was one of the co-organisers.",
+      "limit": "This documents one award in a jointly organised competition. Other prizes have separate criteria and the ranking does not establish long-term ability.",
+      "id": "opensoda",
+      "category": "practice",
+      "category_label": "Industry & policy",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#opensoda",
+      "related_url": "https://www.x-lab.info/en/atlas/#rank",
+      "source_url": "https://www.openatom.org/journalism/detail/qNEFvZuQbln7",
+      "sources": [
+        {
+          "label": "OpenAtom announcement and criteria",
+          "url": "https://www.openatom.org/journalism/detail/qNEFvZuQbln7"
+        }
+      ],
+      "feature": "Open source governance",
+      "themes": [
+        "data",
+        "open-source"
+      ],
+      "impact_areas": [
+        "governance"
+      ]
+    },
+    {
+      "subject": "Tongji University Computer Open Lab",
+      "evidence": "Course repository references",
+      "period": "2023–2024",
+      "work": "OSS101",
+      "observation": "Two course repositories at Tongji University linked to X-lab’s OSS101 introduction to open source software.",
+      "context": "A July 2023 discussion introducing computer science students to open source linked to OSS101. A similar recommendation appeared in an assembly language programming course repository in July 2024.",
+      "limit": "The posts document a recommendation. They do not establish syllabus adoption, enrolment or learning outcomes.",
+      "id": "tongji",
+      "category": "people",
+      "category_label": "People & education",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#tongji",
+      "related_url": "https://www.x-lab.info/en/learn/#oss101",
+      "source_url": "https://gitee.com/tjopenlab/computer_tech/issues/I7N5KR",
+      "sources": [
+        {
+          "label": "2023 course discussion",
+          "url": "https://gitee.com/tjopenlab/computer_tech/issues/I7N5KR"
+        },
+        {
+          "label": "2024 course discussion",
+          "url": "https://gitee.com/tjopenlab/computer_tech_2023-2024/issues/IADA59?skip_mobile=true"
+        },
+        {
+          "label": "OSS101 materials",
+          "url": "https://github.com/X-lab2017/oss101"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "education"
+      ]
+    },
+    {
+      "subject": "Europe–China Digital Commons Observatory",
+      "evidence": "Independent review",
+      "period": "2026",
+      "work": "OpenDigger · OpenShare",
+      "observation": "An independent project retrieved 3,409 files, then read OpenDigger’s code to ask how a developer and a project get assigned to a region.",
+      "context": "A developer may list a city on a profile, while a project may inherit a location from the organisation behind it. When the two differ, where should a contribution count? The team published its retrieval log, comparisons and concerns about attribution.",
+      "limit": "Of 3,445 requests, 36 pointed to the month still in progress and returned no file. The count measures distinct successful paths. The observatory is independent of EU institutions.",
+      "id": "digital-commons",
+      "category": "research",
+      "category_label": "Research",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#digital-commons",
+      "related_url": "https://www.x-lab.info/en/atlas/#tags",
+      "source_url": "https://github.com/fpietrosanti/eu-china-commons/blob/f1df665d609cd7f570eb01386b28cb8fca4eba10/docs/CONTRIBUTION-FLOWS.md#L58-L74",
+      "sources": [
+        {
+          "label": "Method review, §5.1",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/f1df665d609cd7f570eb01386b28cb8fca4eba10/docs/CONTRIBUTION-FLOWS.md#L58-L74"
+        },
+        {
+          "label": "Retrieval log",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/63ccf3e01d15e0bdc59a9d5ea8331de26d327723/data/external/kaiyuanshe/openshare-manifest.tsv"
+        },
+        {
+          "label": "Comparisons",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/63ccf3e01d15e0bdc59a9d5ea8331de26d327723/data/external/kaiyuanshe/derived/SUMMARY.md"
+        },
+        {
+          "label": "Project scope",
+          "url": "https://github.com/fpietrosanti/eu-china-commons/blob/fac7bd9d6dfbdd02e20e82edb27e16e001071ae4/README.md"
+        }
+      ],
+      "feature": "Technology foresight",
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "foresight"
+      ]
+    },
+    {
+      "subject": "CNCF DevStats",
+      "evidence": "Default configuration",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "For hours covered by both archives, the DevStats importer combines events from GH Archive and OpenDigger by default.",
+      "context": "A maintainer described gaps in project statistics in a public discussion. The December importer added a second archive. When events arrive late, DevStats can recalculate time series it has already produced.",
+      "limit": "Operators can disable the second source. Individual installations may use different settings.",
+      "id": "devstats",
+      "category": "infrastructure",
+      "category_label": "Infrastructure",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#devstats",
+      "related_url": "https://www.x-lab.info/en/atlas/#hours",
+      "source_url": "https://github.com/cncf/devstats/blob/43efe7cb5c16065015520086e9febf837e3d90a7/USAGE.md#L140-L141",
+      "sources": [
+        {
+          "label": "Importer documentation",
+          "url": "https://github.com/cncf/devstats/blob/43efe7cb5c16065015520086e9febf837e3d90a7/USAGE.md#L140-L141"
+        },
+        {
+          "label": "Implementation",
+          "url": "https://github.com/cncf/devstatscode/commit/1df57a782b9947d5457b67568d78db967488346d"
+        },
+        {
+          "label": "Maintainer discussion",
+          "url": "https://github.com/igrigorik/gharchive.org/issues/326#issuecomment-6522921118"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "Ant Open Source and InclusionAI",
+      "evidence": "Data reuse and proposal",
+      "period": "2025–2026",
+      "work": "OpenRank · OpenDigger",
+      "observation": "Ant Open Source used OpenRank to analyse language model projects. The Agentic AI Landscape later used OpenDigger to update its rankings.",
+      "context": "The May 2026 report lists OpenDigger alongside GitHub and other sources. In December, maintainers offered the landscape as a starting point for the Agentic AI Foundation’s Taxonomy and Landscape workstream.",
+      "limit": "The workstream has a public proposal. A decision to adopt it would require separate evidence.",
+      "id": "ant",
+      "category": "practice",
+      "category_label": "Industry & policy",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#ant",
+      "related_url": "https://www.x-lab.info/en/atlas/#rank",
+      "source_url": "https://github.com/antgroup/agentic-ai-landscape/blob/main/insights/260527-agentic_landscape/260527_agentic_ai_en.md",
+      "sources": [
+        {
+          "label": "Landscape report",
+          "url": "https://github.com/antgroup/agentic-ai-landscape/blob/main/insights/260527-agentic_landscape/260527_agentic_ai_en.md"
+        },
+        {
+          "label": "2025 analysis (Chinese)",
+          "url": "https://segmentfault.com/a/1190000047325412"
+        },
+        {
+          "label": "Workstream proposal",
+          "url": "https://github.com/aaif/ws-taxonomy-landscape/issues/117"
+        }
+      ],
+      "themes": [
+        "data",
+        "ai"
+      ]
+    },
+    {
+      "subject": "Open source education in the US and Brazil",
+      "evidence": "Scholarly citation",
+      "period": "2024–2025",
+      "work": "OpenRank",
+      "observation": "Two studies of student participation discussed X-lab’s joint research on contribution leaderboards in seven Alibaba open source projects.",
+      "context": "The authors surveyed 115 students about incentives, then returned to the leaderboard study in their paper on the OSSDoorway learning environment. A question from industry had reached a classroom research team.",
+      "limit": "The papers share authors. They document scholarly discussion. Whether the learning environment ran OpenRank remains unconfirmed.",
+      "id": "education-research",
+      "category": "research",
+      "category_label": "Research",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#education-research",
+      "related_url": "https://www.x-lab.info/en/publications/#leaderboard",
+      "source_url": "https://arxiv.org/pdf/2407.04674",
+      "sources": [
+        {
+          "label": "2024 paper",
+          "url": "https://arxiv.org/pdf/2407.04674"
+        },
+        {
+          "label": "OSSDoorway study",
+          "url": "https://arxiv.org/pdf/2502.07986"
+        },
+        {
+          "label": "Original field study",
+          "url": "https://oulurepo.oulu.fi/bitstream/handle/10024/52061/nbnfioulu-202409266076.pdf?isAllowed=y&sequence=1"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "subject": "ecosyste.ms",
+      "evidence": "Downstream code",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "Five repositories in ecosyste.ms added support for hourly event files to refresh issues, pull requests, curated lists and repository sync queues.",
+      "context": "A single push can serve several purposes. The commits service uses pushes to prioritise synchronisation. The awesome service refreshes a list when its default branch changes. Other services handle repository imports, issue snapshots and dependency updates.",
+      "limit": "These changes belong to one project family. Hourly imports in the repos service require an explicit opt-in.",
+      "id": "ecosystems",
+      "category": "infrastructure",
+      "category_label": "Infrastructure",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#ecosystems",
+      "related_url": "https://www.x-lab.info/en/atlas/#hours",
+      "source_url": "https://github.com/ecosyste-ms/repos/commit/04ec2f15a378246f5af87bc71ae2d0b9783150e0",
+      "sources": [
+        {
+          "label": "repos",
+          "url": "https://github.com/ecosyste-ms/repos/commit/04ec2f15a378246f5af87bc71ae2d0b9783150e0"
+        },
+        {
+          "label": "issues",
+          "url": "https://github.com/ecosyste-ms/issues/commit/36488a1d518c3446c9b831f01c6f7c688b823b06"
+        },
+        {
+          "label": "commits",
+          "url": "https://github.com/ecosyste-ms/commits/commit/c1ef0f3e77fe39b86b788717a7f1ca10f6a3d475"
+        },
+        {
+          "label": "awesome",
+          "url": "https://github.com/ecosyste-ms/awesome/commit/6c03f3337fbdfb4eb9f1257d1bd50a77686de9d4"
+        },
+        {
+          "label": "dependabot",
+          "url": "https://github.com/ecosyste-ms/dependabot/commit/13f2ddea82afb8dab87c3f1e7ec02b3a972d370e"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "Bulletin of the Chinese Academy of Sciences",
+      "evidence": "Policy research",
+      "period": "2025",
+      "work": "OpenRank",
+      "observation": "A policy study used global OpenRank rankings to compare four Chinese companies’ participation in open source.",
+      "context": "In the March 2025 issue, the authors cited the 2024 positions of Huawei, Alibaba, Ant and Baidu in a discussion of barriers to corporate participation.",
+      "limit": "The article documents academic use of the measure. Government adoption remains unverified.",
+      "id": "academy",
+      "category": "practice",
+      "category_label": "Industry & policy",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#academy",
+      "related_url": "https://www.x-lab.info/en/atlas/#rank",
+      "source_url": "https://www.peopleapp.com/rmharticle/30048986532",
+      "sources": [
+        {
+          "label": "Article in Chinese (reprint)",
+          "url": "https://www.peopleapp.com/rmharticle/30048986532"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ]
+    },
+    {
+      "subject": "Wuhan2020",
+      "evidence": "Civic collaboration",
+      "period": "2020",
+      "work": "Wuhan2020",
+      "observation": "An X-lab student helped organise the Wuhan2020 information team, where volunteers gathered, checked and updated requests and offers of help.",
+      "context": "East China Normal University documented the students’ roles. Organisers of the wider Hack for Wuhan event reported 902 registrations from 33 countries. Stanford Social Innovation Review also described how volunteers checked information.",
+      "limit": "The registrations belong to a joint event. They cannot establish how many people the lab reached.",
+      "id": "wuhan2020",
+      "category": "people",
+      "category_label": "People & education",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#wuhan2020",
+      "related_url": "https://www.x-lab.info/en/stories/#wuhan",
+      "source_url": "https://dase.ecnu.edu.cn/2d/57/c41464a535895/page.htm",
+      "sources": [
+        {
+          "label": "University account (Chinese)",
+          "url": "https://dase.ecnu.edu.cn/2d/57/c41464a535895/page.htm"
+        },
+        {
+          "label": "Organiser’s account",
+          "url": "https://medium.com/non-disclosure/hacking-for-wuhan-and-others-bc2d1f7d7feb"
+        },
+        {
+          "label": "Stanford Social Innovation Review",
+          "url": "https://ssir.org/articles/entry/covid_19_and_chinese_civil_societys_response"
+        }
+      ],
+      "themes": [
+        "open-source",
+        "public-knowledge"
+      ]
+    },
+    {
+      "subject": "Alibaba Group",
+      "evidence": "Corporate reporting",
+      "period": "2022–2023",
+      "work": "OpenRank",
+      "observation": "In successive ESG reports, Alibaba cited a ten-year study of open source and then used OpenRank to describe its own participation.",
+      "context": "Alibaba helped publish the ten-year study it referenced in 2022. Its 2023 report used OpenRank alongside activity measures to discuss the previous year’s performance in a section on access to technology.",
+      "limit": "These are disclosures by a collaborator. The reports do not establish how the company allocated its budget.",
+      "id": "alibaba",
+      "category": "practice",
+      "category_label": "Industry & policy",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#alibaba",
+      "related_url": "https://www.x-lab.info/en/publications/#leaderboard",
+      "source_url": "https://data.alibabagroup.com/ecms-files/1509739361/6df96118-fe2b-4061-94f3-ac7bc57d55c5/2023%20Alibaba%20ESG%20Report.pdf#page=17",
+      "sources": [
+        {
+          "label": "2023 ESG report",
+          "url": "https://data.alibabagroup.com/ecms-files/1509739361/6df96118-fe2b-4061-94f3-ac7bc57d55c5/2023%20Alibaba%20ESG%20Report.pdf#page=17"
+        },
+        {
+          "label": "2022 ESG report (Chinese)",
+          "url": "https://data.alibabagroup.com/ecms-files/1452422558/8fea5ffb-19e0-415b-9a46-24f10ea18c03.pdf#page=57"
+        },
+        {
+          "label": "Joint publication",
+          "url": "https://developer.aliyun.com/article/795363"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "oss-discovery",
+      "evidence": "Independent comparison",
+      "period": "2026",
+      "work": "OpenDigger",
+      "observation": "A maintainer compared the two archives for a single hour. They shared 127,195 event IDs, and each contained events missing from the other.",
+      "context": "For the files labelled 14 September 2026, 03:00 UTC, the maintainer found 13,767 IDs only in GH Archive and 426,154 only in OpenDigger. Keeping both sources preserved records either one alone would miss.",
+      "limit": "The same event can arrive in different hours. This comparison cannot establish annual coverage.",
+      "id": "oss-discovery",
+      "category": "infrastructure",
+      "category_label": "Infrastructure",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#oss-discovery",
+      "related_url": "https://www.x-lab.info/en/atlas/#hours",
+      "source_url": "https://github.com/shoei03/oss-discovery/blob/fc85538392c2c452bb5d8530f8f93b1721d5e604/docs/github-trend-data.md#L47-L59",
+      "sources": [
+        {
+          "label": "Comparison and counts",
+          "url": "https://github.com/shoei03/oss-discovery/blob/fc85538392c2c452bb5d8530f8f93b1721d5e604/docs/github-trend-data.md#L47-L59"
+        },
+        {
+          "label": "Archive documentation",
+          "url": "https://open-digger.cn/en/blog/2026-12-04-github-hourly-archive"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "Peking University",
+      "evidence": "Comparison in a paper",
+      "period": "2025",
+      "work": "HyperCRX",
+      "observation": "Researchers introducing Package Dashboard discussed HyperCRX as an existing tool for understanding community activity on GitHub.",
+      "context": "The lab presented the browser extension at ICPC in 2024. The later paper points readers back to that work as it motivates a different question about software packages.",
+      "limit": "The reference establishes a comparison in the literature. Installation figures remain unknown.",
+      "id": "hypercrx",
+      "category": "research",
+      "category_label": "Research",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#hypercrx",
+      "related_url": "https://www.x-lab.info/en/publications/#hypercrx",
+      "source_url": "https://arxiv.org/pdf/2512.01630",
+      "sources": [
+        {
+          "label": "Package Dashboard, ref. 11",
+          "url": "https://arxiv.org/pdf/2512.01630"
+        },
+        {
+          "label": "ICPC 2024 demonstration",
+          "url": "https://conf.researchr.org/details/icpc-2024/icpc-2024-tool-demonstration/4/Hypercrx-A-browser-extension-for-insights-into-GitHub-projects-and-developers"
+        }
+      ],
+      "themes": [
+        "data",
+        "open-source"
+      ]
+    },
+    {
+      "subject": "OpenAtom Foundation",
+      "evidence": "Report citation",
+      "period": "2026",
+      "work": "Global Open Source Development Report",
+      "observation": "The OpenAtom Foundation drew on X-lab’s global report to discuss the positions of OpenHarmony and the foundation itself.",
+      "context": "The foundation’s December article distinguished the project ranking from the foundation ranking. It also explained why a count of active developers and an indicator of network influence can tell different stories.",
+      "limit": "The organisation being assessed cited the rankings. It did not independently validate them.",
+      "id": "openatom",
+      "category": "practice",
+      "category_label": "Industry & policy",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#openatom",
+      "related_url": "https://www.x-lab.info/en/atlas/#gosd",
+      "source_url": "https://www.openatom.org/journalism/detail/t1I1Dg5wQpJP",
+      "sources": [
+        {
+          "label": "Foundation article (Chinese)",
+          "url": "https://www.openatom.org/journalism/detail/t1I1Dg5wQpJP"
+        }
+      ],
+      "themes": [
+        "data",
+        "public-knowledge"
+      ],
+      "impact_areas": [
+        "foresight"
+      ]
+    },
+    {
+      "subject": "University of Chinese Academy of Sciences",
+      "evidence": "Course reading list",
+      "period": "2018 edition",
+      "work": "Principles and Practice of Cloud Computing",
+      "observation": "A cloud computing course at the University of Chinese Academy of Sciences lists Cloud Computing Principles and Practice as a reference.",
+      "context": "Alongside the 2018 edition, X-lab shared chapter resources and lab exercises in a public repository. A syllabus at another university records a route the book took beyond its original classroom.",
+      "limit": "The year refers to the book. The syllabus gives neither the first year of use nor the number of readers.",
+      "id": "ucas",
+      "category": "people",
+      "category_label": "People & education",
+      "status": "documented",
+      "reviewed": "2027-01-01",
+      "updated": "2027-01-01",
+      "cite_url": "https://www.x-lab.info/en/impact/#ucas",
+      "related_url": "https://www.x-lab.info/en/decade/#y2018",
+      "source_url": "https://jwba.ucas.ac.cn/sc/course/courseplan/235541",
+      "sources": [
+        {
+          "label": "UCAS syllabus (Chinese)",
+          "url": "https://jwba.ucas.ac.cn/sc/course/courseplan/235541"
+        },
+        {
+          "label": "Teaching materials",
+          "url": "https://github.com/X-lab2017/ppcloudcomputing/blob/master/README.md"
+        }
+      ],
+      "themes": [
+        "public-knowledge"
+      ]
+    }
+  ]
+}
