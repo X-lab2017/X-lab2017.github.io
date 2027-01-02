@@ -42,4 +42,5 @@ jobs:
         run: |
           python3 -m mkdocs build --strict
           python3 portal/check.py
+          python3 portal/check_observatory.py
       - run: mkdocs gh-deploy --force

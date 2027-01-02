@@ -1,0 +1,12 @@
+# X-lab Impact Observatory · 2027
+Review prototype: https://www.x-lab.info/impact-observatory/ (synthetic, noindex).
+All numbers, scenario dates, milestones and actors are synthetic; they must not enter real metrics, sitemap, structured impact feeds, scholarly claims or public reporting. No data is uploaded by the prototype.
+## Run
+`python3 -m mkdocs build --strict && python3 portal/check.py && python3 portal/check_observatory.py`
+## Operating model (proposal)
+1. Reconstruct 2026 and earlier by month. Download `web/impact-observatory/historical-template.json`, fill missing values, distinguish monthly increment from cumulative/stock. Record definition version, source URL, scope, checked date and evidence; use null for unknown, not zero.
+2. Public, permission-cleared records should be reviewed by PR. Use GitHub Issues with stable topic IDs and a milestone acceptance checklist, and Projects to track owner role, due date, blocker and next action. Keep internal notes, personnel and nonpublic evidence in a separate restricted workspace.
+3. Use an immutable source snapshot and append-only revision history. Deduplicate external entity identifiers before counting the north star (first verified adoption/co-creation in the year), entity–artifact–action relations separately. Repeated use can be an event but does not create another new adopting entity. No summing the five layers or deriving conversion rates from unlike units.
+4. Action workflow: pull Releases/public repository metadata, approved OpenDigger public snapshots, DOI/publication catalogs and official privacy-filtered website aggregates separately. Respect API limits, access, source-specific cutoff and evidence; bots and auto-commits are not human activity. For policy, teaching and external adoption, require independent evidence and review. A missing source stays missing. No scraping private user records.
+5. Public dashboard should read a reviewed aggregate JSON, with period, coverage, methodology version, provenance, quality and revision. Existing /numbers/ and /impact/ use actual source data; connect only after the team approves metric definitions and snapshot. The prototype intentionally reads demo.json only. Local import is a structural preview, not truth validation or a public write.
+6. Weekly issue review (top three next actions); monthly evidence review and snapshots; quarterly resource decisions; yearly impact report. No automatic publication of unreviewed drafts.

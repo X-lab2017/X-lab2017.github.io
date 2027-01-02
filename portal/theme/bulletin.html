@@ -21,6 +21,7 @@
     </div>
   </section>
   {% if key=='numbers' %}
+  <p data-skip-md="true" style="margin:12px 0"><a href="/impact-observatory/?lang={{lang}}">{{t('2027 影响力观测站 · 评审原型（模拟数据） ↗~2027 Impact Observatory · Review prototype (synthetic data) ↗')}}</a></p>
   <div class="tabs" role="navigation" aria-label="{{T.numbers}}">
     {% for part,label in [('overview','总览~Overview'),('audience','网站访问~Web audience'),('digger','OpenDigger'),('outputs','科研与教学~Research & teaching'),('reuse','全球影响力~Impact'),('sources','数据说明~Sources')] %}
     <a href="#{{part}}" {% if loop.last %}class="linkend"{% endif %}>{{t(label)}}</a>
